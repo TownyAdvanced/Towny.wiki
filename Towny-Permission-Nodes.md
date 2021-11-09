@@ -308,7 +308,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	    -   towny.command.nation.set.spawncost
 	    -   towny.command.nation.set.spawn
 	    -   towny.command.nation.set.king
-	    -   towny.command.nation.set.capitol
+	    -   towny.command.nation.set.capital
 	    -   towny.command.nation.set.taxes
 	    -   towny.command.nation.set.name
 	    -   towny.command.nation.set.title
