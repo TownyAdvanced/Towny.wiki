@@ -63,4 +63,15 @@ Note: this plugin somewhat assumes you have the revert-on-unclaim feature deacti
 
 I've spent about a year re-doing Towny's EventWar into a whole new plugin with a ton of new features and solutions to old EventWar problems.
 
-My sponsors are getting early access to EventWar.
+Event War can be just for fun, a simple bout of PVP, or it can be configured to destroy towns and nations with long-lasting repercussions. 
+
+This list of features may be out-dated:
+<details><summary>Click for details</summary>
+
+- **5 War Types:** Riot, Town vs Town, Civil War, Nation vs Nation, World War.
+- **Hyper-configurability:** features individually configurable for each war type.
+- **Explosions-Rollback-In-Town:** Enjoy explosive action in towns without griefing.
+- **JailBreaks, Prisoners-of-war:** Jails play a key aspect in Event War.
+- **Take-over-territory:** Optional take-over of townblocks, towns, nations with/without TownBlockHP war system.
+- **Economy:** Optional economic repercussions.
+</details>
