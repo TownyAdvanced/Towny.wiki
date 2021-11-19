@@ -65,7 +65,7 @@ I've spent about a year re-doing Towny's EventWar into a whole new plugin with a
 
 Event War can be just for fun, a simple bout of PVP, or it can be configured to destroy towns and nations with long-lasting repercussions. 
 
-This list of features may be out-dated:
+This list of features may be out-dated, [see the EventWar page on the WarHub.](https://townyadvanced.github.io/eventwar.html)
 <details><summary>Click for details</summary>
 
 - **5 War Types:** Riot, Town vs Town, Civil War, Nation vs Nation, World War.
