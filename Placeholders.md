@@ -95,6 +95,12 @@ _Introduced as of v0.97.2.0_
 - `%townyadvanced_player_location_town_mayor_name%` - If there is a town present where the player stands, it will return the name of that town's mayor.
 - `%townyadvanced_player_location_town_nation_name%` - If there is a town present where the player stands, it will return the name of the nation, if the town has one.
 
+_Introduced as of v0.97.3.0_
+- `%townyadvanced_town_board%` - Displays a player's town's board message.
+- `%townyadvanced_nation_board%` - Displays a player's nation's board message.
+- `%townyadvanced_player_location_town_board%` - Displays the board message of the town where the player is stood.
+- `%townyadvanced_player_location_nation_board%` - Displays the board message of the nation where the player is stood.
+
 </details>
 
 <details>
@@ -150,7 +156,7 @@ _Introduced as of v0.97.2.0_
 - `%townyadvanced_town_postfix%` - Display the config-defined postfix of the player's nation (ex: ruins, settlement, ...)
 - `%townyadvanced_is_town_peaceful%` - If the player has a town which is peaceful the language string "status_town_title_peaceful" will be shown: "&b(Peaceful)".
 - `%townyadvanced_town_map_color_hex%` - Returns the colour set by the town.
-
+- `%townyadvanced_town_board%` - Displays a player's town's board message.
 
 #### Nation:
 - `%townyadvanced_nation_residents_amount%` - Number of residents in a resident's nation.
@@ -161,6 +167,7 @@ _Introduced as of v0.97.2.0_
 - `%townyadvanced_nation_postfix%` - Display the config-defined postfix of the player's nation (ex: lands, realms, ...)
 - `%townyadvanced_nation_map_color_hex%` - Returns the hex colour code of the nation's mapcolor set with /t set mapcolor (seen in dynmap-towny.)
 - `%townyadvanced_is_nation_peaceful%` - If the player has a nation which is peaceful the language string "status_town_title_peaceful" will be shown: "&b(Peaceful)".
+- `%townyadvanced_nation_board%` - Displays a player's nation's board message.
 
 
 #### Money:
@@ -184,6 +191,8 @@ _Introduced as of v0.97.2.0_
 - `%townyadvanced_player_location_town_resident_count%` - If there is a town present where the player stands, it will return the number representing the number of residents that town has.
 - `%townyadvanced_player_location_town_mayor_name%` - If there is a town present where the player stands, it will return the name of that town's mayor.
 - `%townyadvanced_player_location_town_nation_name%` - If there is a town present where the player stands, it will return the name of the nation, if the town has one.
+- `%townyadvanced_player_location_town_board%` - Displays the board message of the town where the player is stood.
+- `%townyadvanced_player_location_nation_board%` - Displays the board message of the nation where the player is stood.
 
 #### Relational:
 - `%rel_townyadvanced_color%` - Applies the colour codes set in the config.yml's new papi_relational_formatting section, used in TAB and other plugins which can do Relational placeholders.
