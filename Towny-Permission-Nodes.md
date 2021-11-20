@@ -42,6 +42,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.set.capital
         -   towny.command.townyadmin.set.title
         -   towny.command.townyadmin.set.surname
+        -   towny.command.townyadmin.set.nationzoneoverride
     -   towny.command.townyadmin.plot.*
         -   towny.command.townyadmin.plot.claim
     -   towny.command.townyadmin.resident.*
@@ -249,6 +250,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.toggle.mobs
         -   towny.command.town.toggle.taxpercent
         -   towny.command.town.toggle.open
+        -   towny.command.town.toggle.nationzone
     - towny.command.town.trust
     - towny.command.town.mayor
     - towny.command.town.delete : player can delete their town
@@ -435,6 +437,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 
   -   This can be useful for server operators who want to test if a player has a permission node to make sure they are part of a town.
   -   Examples could include an NPC that required a specific permission node to interact with.
+
+- towny.townless - Players with no Town will have this permission node given to them.
 
 -   TownyPerms feature: town/nation placeholder nodes
     -   You can now add placeholder permission nodes into Townyperms.
