@@ -41,11 +41,6 @@
     -   tree - Shows lots of stuff.
     -   universe - Shows full towny stats, resident/town/nation/world counts as well as townblocks claimed.
     -   v - Shows towny version.
-    -   war
-        -   stats
-        -   scores
-        -   hud
-        -   participants {page #}
     -   wildsblocks - Shows the blocks that are usable in wilds plots, and which are allowed to be farmed in the wilderness.
 
 []()/plot
@@ -199,9 +194,12 @@
         -   outpost - Used to unclaim glitched outposts on MySQL Towny servers pre-0.92.0.0
     -   withdraw {$} - Removes money from town bank.
     -   deposit {$} - Adds money from player to the town bank.
+    -   baltop {townname} - Opens a book displaying the richest players in a town.
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the town bank history.
     -   buy
         -   bonus {amount} - Buys available bonus townblocks.
+    -   allylist {townname} - Displays a list of allies for the Town.
+    -   enemylist {townname} - Displays a list of enemies for the Town.
     -   delete {town name} - Admin/Mayor command to delete a town from towny's data folder's files.
     -   merge {town name} - {town name} is the town which will be merged into the town owned by the mayor using the command.
     -   outlawlist {town} - Displays a list of outlaws for a town.
@@ -255,6 +253,7 @@
         -   public - Turn on/off public /town spawning and the co-ordinates of the town's homeblock in the /town screen.
         -   pvp - Turn on/off pvp in town.
         -   taxpercent - Turn on/off taxing by percent/flatrate.
+        -   nationzone - Turn on/off the town's NationZone.
         -   open - Turn on/off public joining to your town.
     -   join {townname} - Command to join a town that doesn't require invites.
     -   jail
@@ -290,6 +289,7 @@
     -   leave - Mayor command to leave the nation they are a part of.
     -   withdraw {$} - King command to remove money from the nation bank.
     -   deposit {$} - King command to add money to the nation bank.
+    -   baltop {nationname} - Opens a book displaying the richest players in a nation.
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the nation bank history.
     -   deposit {$} {townname} - King command to add money to the bank of a town who is in the nation.
     -   new
@@ -357,7 +357,6 @@
 
   - Shows Memory, Threads, War status, Health regen setting, Time, Whether daily-timer/taxes are on.
   - ? - Shows /ta commands.
-  - delete {playername} - Deletes a player's towny data.
   - tpplot {world} {x} {z} - Teleports an admin to the Towny chunk coordinates seen in the /towny map command. Be careful with large numbers, you could be teleported farther than you think and end up generating chunks.
   - plot
     - claim {playername} - Admin command to claim a plot for another player. Area must be a part of a town.
@@ -366,6 +365,7 @@
         - [add|remove] [key] - Adds or removes a metadata.
     - claimedat - Shows when the plot was claimed.
   - resident 
+    -   {residentname} delete - Admin command to delete a resident.
     -   {oldname} rename {newname} - Admin command to manually rename a resident to a new name. Not need if TownyNameUpdater.jar is present.
     -   {residentname} friend [add|remove|clear|list] - Allows admins to manipulate a resident's friends list.
     -   {residentname} unjail - Admin command to unjail any resident.
@@ -414,7 +414,6 @@
   - reset - resets the towny config.yml to its current default.
 
   - toggle
-    -   war - Turn on/off towny war.
     -   neutral - Turn on/off a nation's ability to declare neutrality.
     -   npc {residentname} - Toggles a player's resident file to isNPC=true, this exempts the player from taxes/upkeep.
     -   debug - Turns on/off debug mode.
@@ -433,10 +432,11 @@
         -   /ta set plot {town} {rect|circle} auto
     - title {name} {title} - A command for admins to be able to set a player's title.
     - surname {name} {surname} - A command for admins to be able to set a player's surname.
-    -   capital {townname} - A command for admins to be able to change a nations capital. Town to be set must already be a member of the nation.
-    -   mayor
+    - capital {townname} - A command for admins to be able to change a nations capital. Town to be set must already be a member of the nation.
+    - mayor
         -   {town} {resident} - Admin command to set a resident as mayor of a town.
         -   {town} npc - Admin command to set a town to have an npc mayor.
+    - nationzoneoverride [town] [size] - Sets a town's NationZone size.
 
   - givebonus {town} {#} - Gives extra townblocks to a town.
   - depositall {amount} - Deposits given amount to all town and nation banks.
