@@ -40,7 +40,7 @@ You may enter the text below into your pom.xml file:
 	<dependency>
 	    <groupId>com.github.TownyAdvanced</groupId>
 	    <artifactId>Towny</artifactId>
-	    <version>0.97.2.0</version>
+	    <version>0.97.3.0</version>
 	    <scope>provided</scope>
 	</dependency>
   </dependencies>  
@@ -53,7 +53,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.TownyAdvanced:Towny:0.97.2.0'
+    compileOnly 'com.github.TownyAdvanced:Towny:0.97.3.0'
 }
 
 ```
@@ -134,21 +134,19 @@ Any location is accepted.
 
 To find the town a player is standing in, you have to look at the TownBlock, which is what towns are made up of. Looking up a TownBlock from a player's location can return null if the player is standing in the wilderness, so it is recommended that you perform an isWilderness(Location loc) test [seen directly above on this page] before you look up the TownBlock.
 ```java
-try {
    Town town = TownyAPI.getInstance().getTownBlock(player.getLocation()).getTown();
-   if (resident.getTown().equals(town)) {
-   //Execute your code here
+   if (resident.getTownOrNull().equals(town)) {
+       //Execute your code here
    }
-} catch (NotRegisteredException e) {
-   //Code put here can also be code that ought to be run if the player is in the wilderness and not a town.
-   e.printStackTrace();
-}
+   //Or:
+   if (town.hasResident(player.getName()) {
+       //Execute your code here
+   }
 ```
 The above code will require the following imports:
 ```java
 import com.palmergames.bukkit.towny.object.Resident;
 import com.palmergames.bukkit.towny.object.Town;
-import com.palmergames.bukkit.towny.exceptions.NotRegisteredException;
 ```
 
 You've probably want to know how to get the resident so that you can use the above code, so here it is:
@@ -177,6 +175,8 @@ If you have a Resident object and you want to get the Bukkit Player object it is
 
 ```java
 Player player = Bukkit.getServer().getPlayer(resident.getName());
+// Or, if the player is online:
+Player player = resident.getPlayer();
 ```
 
 ### Getting a Town
