@@ -57,7 +57,7 @@ Use this page to learn how Towny works, how various settings affect the gameplay
 []()Nomads
 ----------
 
-Nomads are simply players who are not part of any town. They are landless and their permission nodes are configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml. Nomads can purchase [Embassy plots](#embassy-plots) if they have been given `towny.command.plot.claim` in the Townyperms.yml
+Nomads are simply players who are not part of any town. They are landless and their permission nodes are configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml. Nomads can purchase [Embassy plots](#embassy-plots) if they have been given `towny.command.plot.claim` in the Townyperms.yml. Nomads automatically receive the `towny.townless` permission node.
 
 []()Residents
 -------------
@@ -139,7 +139,7 @@ Also, as of 0.91.0.0, you may restrict who can create, join and maintain a natio
 
 As of 0.92.0.0, you may set a maximum distance between the nation capital and towns which are allowed to join the nation. See the Global Town Settings section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). 
 
-As of 0.93.0.0, nations can grant a NationZone which surrounds the towns which are members. This is enabled at `global_nation_settings.nationzone.enable` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). NationZones are just like normal wilderness except the only players which can modify the area are members of the nation. This can be useful to prevent greifing near to towns who have a nation. NationZones can be increased in size by increasing the population of the nation using the NationLevels in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), you can optionally make the capital town have a larger NationZone. NationZones can be disabled during war time in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_nation_settings.nationzone.war_disables`. 
+As of 0.93.0.0, nations can grant a NationZone which surrounds the towns which are members. This is enabled at `global_nation_settings.nationzone.enable` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). NationZones are just like normal wilderness except the only players which can modify the area are members of the nation. This can be useful to prevent greifing near to towns who have a nation. NationZones can be increased in size by increasing the population of the nation using the NationLevels in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), you can optionally make the capital town have a larger NationZone. NationZones can be disabled during war time in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_nation_settings.nationzone.war_disables`. As of 0.97.3.0 NationZones can be toggled off by a mayor using `/t toggle nationzone`, and admins can set a specific size of NationZone for a Town using `/ta town set nationzoneoverride #`.
 
 As of 0.96.2.0 you can configure a maximum number of residents per-town if they do not have a nation, at `global_town_settings.maximum_number_residents_without_nation`. When set above 0 towns will have to form nations to add more residents.
 
@@ -349,7 +349,7 @@ As of 0.96.3.0 you can set the maximum price that the `economy.new_expand.price_
 
 ### []()Setting How Many Town Blocks A Town Receives
 
-You can change how many town blocks a town gets to claim. This is done in two places. Towny checks first in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at ` town_block_ratio: 8 ` and by default gives a town 8 townblocks per resident. You can override this by setting ` town_block_ratio: 0 ` and using the town_level section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) More information on the town_level line and how to configure it is [here.](#configuring-town_level-and-nation_level)
+You can change how many town blocks a town gets to claim. This is done in two places. Towny checks first in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at ` town_block_ratio: 8 ` and by default gives a town 8 townblocks per resident. You can override this by setting ` town_block_ratio: 0 ` and using the town_level section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) More information on the town_level line and how to configure it is [here.](#configuring-town_level-and-nation_level) The config setting `town.town_block_limit` determines the absolute maximum number of TownBlocks a Town can accrue, when the setting is larger than 0.
 
 ### []()Buying Townblocks
 
@@ -792,6 +792,8 @@ As of 0.95.1.0 Villagers are protected from evil-doers.
 
 As of 0.96.2.0 Lighting Nether Portals will now require a player to place Portal Blocks. This means that servers who want players to be able to make nether portals to a world where they do not grant towny.wild permissions will be able to build a portal. The node required to build a portal that would connect into the wilderness would be `towny.wild.build.NETHER_PORTAL`. This means servers that do not grant wild permissions do not have to give `towny.wild.build.OBSIDIAN`, which would mean players could place obsidian anywhere in the wild.
 
+As of 0.97.3.0 Towny can provide a period of invulnerability from PVP combat when a player respawns. This is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_town_settings.respawn_protection`.
+
 ------------------------------------------------------------------------
 
 []()How Towny Controls PVP Combat
@@ -902,6 +904,8 @@ Upkeep can be modified in the [config.yml](https://github.com/TownyAdvanced/Town
 As of 0.95.0.0 you may now charge nations upkeep per-town at `economy.daily_taxes.nation_pertown_upkeep`. Uses total number of towns in the nation to determine upkeep instead of nation level (Number of Residents), calculated by (`number of towns in nation` X `price_nation_upkeep`). If `economy.daily_taxes.nation_pertown_upkeep_affected_by_nation_level_modifier` is true, the nation levels upkeep modifier will have an affect.
 
 As of 0.95.0.0 you may now penalize towns which have claimed more townblocks than they are allowed. By setting `price_town_overclaimed_upkeep_penalty_plotbased` to true and putting an amount at `economy.daily_taxes.price_town_overclaimed_upkeep_penalty` towns will be charged this amount per townblock they are overclaimed by, in addition to their normal upkeep.
+
+As of 0.97.3.0 a nation can be charged upkeep per-plot, using the `economy.daily_taxes.nation_perplot_upkeep` setting. This uses the total number of plots which a nation has across all of its towns to determine upkeep instead of nation_pertown_upkeep and instead of nation level (number of residents.) Calculated by (price_nation_upkeep X number of plots owned by the nation's towns.)
 
 []()Town and Nation Banks
 -------------------------
@@ -1190,7 +1194,7 @@ Important: Making any changes to the files in the `towny\settings\lang\reference
 []()Towny War
 =============
 
-There are a number of war systems which are both built-in and available as add-ons to Towny, check them out at the [War Hub.](https://townyadvanced.github.io/wars.html)
+There are a number of war systems available as add-ons to Towny, check them out at the [War Hub.](https://townyadvanced.github.io/wars.html)
 
 ------------------------------------------------------------------------
 
