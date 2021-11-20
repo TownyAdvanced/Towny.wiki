@@ -1,14 +1,15 @@
 ```
 version:
   # This is the current version of Towny.  Please do not edit.
-  version: 0.97.2.0
+  version: 0.97.3.0
   # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: 0.97.2.0
+  last_run_version: 0.97.3.0
 # The language file you wish to use
-# Available languages: da-DK.yml, en-US.yml, es-419.yml, es-ES.yml, fr-FR.yml,
-# de-DE.yml, he-IL.yml, id-ID.yml, it-IT.yml, ko-KR.yml, nl-NL.yml, no-NO.yml,
-# pl-PL.yml, pt-BR.yml, ro-RO.yml, ru-RU.yml, sv-SE.yml, tr-TR.yml, vi-VN.yml,
-# zh-CN.yml, zh-TW.yml
+# Available languages: bg-BG.yml, cz-CZ.yml, da-DK.yml, de-DE.yml, en-US.yml,
+# es-419.yml, es-ES.yml, fr-FR.yml, he-IL.yml, id-ID.yml, it-IT.yml, ja-JO.yml,
+# ko-KR.yml, nl-NL.yml, no-NO.yml, pl-PL.yml, pt-BR.yml, pt-PT.yml, ro-RO.yml,
+# ru-RU.yml, sv-SE.yml, th-TH.yml, tl-PH.yml, tr-TR.yml, vi-VN.yml, zh-CN.yml,
+# zh-TW.yml
 language: en-US.yml
  
  
@@ -309,6 +310,10 @@ town:
   # Setting this value to 0 will instead use the level based jump values determined in the town level config.
   town_block_ratio: '8'
  
+  # The maximimum amount of townblocks a town can have, if town_block_ratio is 0 the max size will be decided by the town_levels.
+  # Set to 0 to have no size limit.
+  town_block_limit: '0'
+ 
   # The size of the square grid cell. Changing this value is suggested only when you first install Towny.
   # Doing so after entering data will shift things unwantedly. Using smaller value will allow higher precision,
   # at the cost of more work setting up. Also, extremely small values will render the caching done useless.
@@ -545,8 +550,13 @@ global_town_settings:
   # plots having their PVP toggled using /plot toggle pvp.
   pvp_cooldown_time: '30'
  
-  # Respawn the player at his town spawn point when he/she dies
+  # When true Towny will handle respawning, with town or resident spawns.
   town_respawn: 'false'
+ 
+  # When greater than 0s, the amount of time a player who has respawned is considered invulnerable.
+  # Invulnerable players who attack other players will lose their invulnerability.
+  # Invulnerable players who teleport after respawn will also lose their invulnerability.
+  respawn_protection: 10s
  
   # Town respawn only happens when the player dies in the same world as the town's spawn point.
   town_respawn_same_world_only: 'false'
@@ -646,7 +656,7 @@ global_town_settings:
   # If Towny should show players the townboard when they login
   display_board_onlogin: 'true'
  
-  # If set to true, Towny will prevent a town from toggling PVP while an outsider is within the town's boundaries.
+  # If set to true, Towny will prevent a town or plot from toggling PVP while an outsider is within the town's or plot's boundaries.
   # When active this feature can cause a bit of lag when the /t toggle pvp command is used, depending on how many players are online.
   outsiders_prevent_pvp_toggle: 'false'
  
@@ -677,6 +687,10 @@ global_town_settings:
   # If People should keep their experience on death in a town.
   # Is not guaranteed to work with other keep experience plugins!
   keep_experience_on_death_in_town: 'false'
+ 
+  # If People should keep their experience on death in an arena townblock.
+  # Is not guaranteed to work with other keep experience plugins!
+  keep_experience_on_death_in_arena: 'false'
  
   # Maximum amount that a town can set their plot, embassy, shop, etc plots' prices to.
   # Setting this higher can be dangerous if you use Towny in a mysql database. Large numbers can become shortened to scientific notation. 
@@ -722,7 +736,7 @@ global_town_settings:
     # Commands have to be on town_command_blacklisting.town_blacklisted_commands, else this is not going to be checked.
     own_town_and_wilderness_limited_commands: sethome,home
  
-  # When enabled, town names will automatically be capitalised upon creation.
+  # When enabled, town (and nation) names will automatically be capitalised upon creation.
   automatic_capitalisation: 'false'
  
   # This setting determines the list of allowed town map colors.
@@ -766,6 +780,9 @@ global_nation_settings:
   # If Towny should show players the nationboard when they login.
   display_board_onlogin: 'true'
  
+  # If true the capital city of nation cannot be neutral/peaceful.
+  capitals_cannot_be_neutral: 'false'
+ 
   # If enabled, only allow the nation spawn to be set in the capital city.
   capital_spawn: 'true'
  
@@ -808,10 +825,6 @@ global_nation_settings:
 plugin:
   # See database.yml file for flatfile/mysql settings.
   database:
- 
-    # When true Towny will use a background task to gather UUIDs for residents who do not have UUIDs.
-    # This process will greatly improve your database's ability to convert from playernames to UUIDs in the future.
-    gather_resident_uuids: 'true'
  
     # Flatfile backup settings.
     daily_backups: 'true'
@@ -1316,9 +1329,6 @@ invite_system:
  
 resident_settings:
  
-  # player is flagged as inactive after 1 hour (default)
-  inactive_after_time: 1h
- 
   # if enabled old residents will be deleted, losing their town, townblocks, friends
   # after Two months (default) of not logging in
   delete_old_residents:
@@ -1527,6 +1537,11 @@ economy:
     # The server's daily charge on each nation. If a nation fails to pay this upkeep
     # all of it's member town are kicked and the Nation is removed.
     price_nation_upkeep: '100.0'
+ 
+    # Uses the total number of plots which a nation has across all of its towns to determine upkeep
+    # instead of nation_pertown_upkeep and instead of nation level (number of residents.)
+    # Calculated by (price_nation_upkeep X number of plots owned by the nation's towns.)
+    nation_perplot_upkeep: 'false'
  
     # Uses total number of towns in the nation to determine upkeep instead of nation level (Number of Residents)
     # calculated by (number of towns in nation X price_nation_upkeep).
@@ -1764,142 +1779,5 @@ town_ruining:
     # If this is true, when a town becomes a ruin they also receive public status,
     # meaning anyone can use /t spawn NAME to teleport to that town.
     ruins_become_public: 'false'
- 
- 
-############################################################
-# +------------------------------------------------------+ #
-# |                     War settings                     | #
-# +------------------------------------------------------+ #
-############################################################
- 
-war:
- 
-  #This setting allows you disable the ability for a nation to pay to remain neutral during a war.
-  nation_can_be_neutral: 'true'
- 
-  #By setting this to true, nations will receive a prompt for alliances and alliances will show on both nations.
-  disallow_one_way_alliance: 'true'
- 
- 
-  ############################################################
-  # +------------------------------------------------------+ #
-  # |                 War Event settings                   | #
-  # +------------------------------------------------------+ #
-  ############################################################
- 
-  # This is started with /townyadmnin toggle war
- 
-  # In peace time War spoils are accumulated from towns and nations being
-  # deleted with any money left in the bank.
-  #
-  # These funds are increased during a war event upon a player death.
-  # An additional bonus to the war chest is set in base_spoils.
-  #
-  # During the event a town losing a townblock pays the wartime_town_block_loss_price to the attacking town.
-  # The war is won when the only nations left in the battle are allies, or only a single nation.
-  #
-  # The winning nations share half of the war spoils.
-  # The remaining half is paid to the town which took the most town blocks, and lost the least.
- 
-  event:
- 
-    warning_delay: '30'
- 
-    #If false all towns not in nations can be attacked during a war event.
-    towns_are_neutral: 'true'
- 
-    enemy:
- 
-      # If true, enemy's can only attack the edge plots of a town in war.
-      only_attack_borders: 'true'
- 
-    plots:
- 
-      # If true, nation members and allies can regen health on plots during war.
-      healable: 'true'
- 
-      # If true, fireworks will be launched at plots being attacked or healed in war every war tick.
-      firework_on_attacked: 'true'
- 
-    # If true and the monarch/king dies the nation is removed from the war.
-    # Also removes a town from the war event when the mayor dies.
-    remove_on_monarch_death: 'false'
- 
-    # If enabled players will be able to break/place any blocks in enemy plots during a war.
-    # This setting SHOULD NOT BE USED unless you want the most chaotic war possible.
-    # The editable_materials list in the Warzone Block Permission section should be used instead.
-    allow_block_griefing: 'false'
- 
-    # A townblock takes damage every 5 seconds that an enemy is stood in it.
-    block_hp:
-      town_block_hp: '60'
-      home_block_hp: '120'
- 
-    eco:
-      # This amount is new money injected into the economy with a war event.
-      base_spoils: '100.0'
- 
-      # This amount is taken from the losing town for each plot lost.
-      wartime_town_block_loss_price: '100.0'
- 
-      # This amount is taken from the player if they die during the event
-      price_death_wartime: '200.0'
- 
-    # If set to true when a town drops an enemy townblock's HP to 0, the attacking town gains a bonus townblock,
-    # and the losing town gains a negative (-1) bonus townblock.
-    costs_townblocks: 'false'
- 
-    # If set to true when a town drops an enemy townblock's HP to 0, the attacking town takes full control of the townblock.
-    # One available (bonus) claim is given to the victorious town, one available (bonus) claim is removed from the losing town.
-    # Will not have any effect if war.event.winner_takes_ownership_of_town is set to true.
-    winner_takes_ownership_of_townblocks: 'false'
- 
-    # If set to true when a town knocks another town out of the war, the losing town will join the winning town's nation.
-    # The losing town will enter a conquered state and be unable to leave the nation until the conquered time has passed.
-    winner_takes_ownership_of_town: 'false'
- 
-    # Number of Towny new days until a conquered town loses its conquered status.
-    conquer_time: '7'
- 
-    points:
-      points_townblock: '1'
-      points_town: '10'
-      points_nation: '100'
-      points_kill: '1'
- 
-    # The minimum height at which a player must stand to count as an attacker.
-    min_height: '60'
- 
- 
-  ############################################################
-  # +------------------------------------------------------+ #
-  # |              Warzone Block Permissions               | #
-  # |                                                      | #
-  # |                  Used in Event Wars                  | #
-  # +------------------------------------------------------+ #
-  ############################################################
- 
-  warzone:
- 
-    # List of materials that can be modified in a warzone.
-    # '*' = Allow all materials.
-    # Prepend a '-' in front of a material to remove it. Used in conjunction with when you use '*'.
-    # Eg: '*,-chest,-furnace'
-    editable_materials: tnt,oak_fence,birch_fence,spruce_fence,jungle_fence,dark_oak_fence,acacia_fence,ladder,oak_door,birch_door,spruce_door,jungle_door,dark_oak_door,acacia_fence,iron_door,fire
-    item_use: 'true'
-    switch: 'true'
- 
-    # Add '-fire' to editable materials for complete protection when setting is false. This prevents fire to be created and spread.
-    fire: 'true'
-    explosions: 'true'
-    explosions_break_blocks: 'true'
- 
-    # Only under affect when explosions_break_blocks is true.
-    explosions_regen_blocks: 'true'
- 
-    # A list of blocks that will not be exploded, mostly because they won't regenerate properly.
-    # These blocks will also protect the block below them, so that blocks like doors do not dupe themselves.
-    # Only under affect when explosions_break_blocks is true.
-    explosions_ignore_list: WOODEN_DOOR,ACACIA_DOOR,DARK_OAK_DOOR,JUNGLE_DOOR,BIRCH_DOOR,SPRUCE_DOOR,IRON_DOOR,CHEST,TRAPPED_CHEST,FURNACE,BURNING_FURNACE,DROPPER,DISPENSER,HOPPER,ENDER_CHEST,WHITE_SHULKER_BOX,ORANGE_SHULKER_BOX,MAGENTA_SHULKER_BOX,LIGHT_BLUE_SHULKER_BOX,YELLOW_SHULKER_BOX,LIME_SHULKER_BOX,PINK_SHULKER_BOX,GRAY_SHULKER_BOX,SILVER_SHULKER_BOX,CYAN_SHULKER_BOX,PURPLE_SHULKER_BOX,BLUE_SHULKER_BOX,BROWN_SHULKER_BOX,GREEN_SHULKER_BOX,RED_SHULKER_BOX,BLACK_SHULKER_BOX,NOTE_BLOCK,LEVER,STONE_PLATE,IRON_DOOR_BLOCK,WOOD_PLATE,JUKEBOX,DIODE_BLOCK_OFF,DIODE_BLOCK_ON,FENCE_GATE,GOLD_PLATE,IRON_PLATE,REDSTONE_COMPARATOR_OFF,REDSTONE_COMPARATOR_ON,BEACON
 
 ```
