@@ -35,11 +35,8 @@ Towny includes a wide variety of features to offer instant enhancements to your 
     -   Nations can declare other nations to be allies or enemies, further splitting players into even larger teams.
     -   PVP can be turned on/off in wilderness, towns and worlds. (Optional)
 -   Towny War!
-    -   War pits nation against nation.
-    -   Fight for money and optionally land.
-    -   Collect Prisoners of War, break POWs out of Jails.
-    -   Highly-customizable options for what can and cannot be destroyed and built during war.
-    -   Explosions can be safely used in towns and revert automatically.
+    -   Towny has 3 supporting plugins providing different types of war for servers that want it:
+    -   Visit the [WarHub](https://townyadvanced.github.io/wars.html) for more information.
 -   Teleporting/Warping and Spawning (Optional)
     -   Players can spawn to their town upon death.
     -   Players can spawn to their town or a town that is within their nation/allied with their nation.
@@ -56,7 +53,7 @@ Towny includes a wide variety of features to offer instant enhancements to your 
     -   Flexible tax system.
     -   Upkeep to remove money from the economy, stopping rampant inflation.
 -   All Permissions Plugins supported. (Optional)
-    -   Perms 2/3, GroupManager, BukkitPermissions, bPermissions, PermissionsEx, etc.
+    -   GroupManager, Luckperms, etc.
 -   Multiworld Support
     -   Flexible settings for every world.
     -   Enable/disable Towny in as many worlds as you like.
