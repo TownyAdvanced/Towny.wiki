@@ -1,9 +1,9 @@
 ```
 version:
   # This is the current version of Towny.  Please do not edit.
-  version: '0.90'
+  version: '0.91'
   # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: '0.90'
+  last_run_version: '0.91'
  
 ############################################################
 # +------------------------------------------------------+ #
@@ -115,5 +115,4 @@ modify_chat:
  
 # If true players will see [Towny] Modes set: general when they log in.
 display_modes_set_on_join: 'true'
-
 ```
