@@ -492,7 +492,7 @@
         -   revertunclaim - Turn on/off the revert on unclaim feature for that world.
         -   revertentityexpl - Turn on/off the reverting of explosions by entities in the wilderness feature for that world.
         -   revertblockexpl - Turn on/off the reverting of explosions by blocks in the wilderness feature for that world.
-        -   warallowed - Turn on/off whether EventWar affects the world.
+        -   warallowed - Turn on/off whether war plugins should operate in this world.
         -   plotcleardelete - Turn on/off whether the `/plot clear` command can be used.
         -   unclaimblockdelete {on|off} - Turns on/off the delete-blocks-on-unclaim feature in the world.
     -   set
