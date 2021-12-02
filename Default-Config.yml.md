@@ -1,9 +1,9 @@
 ```
 version:
   # This is the current version of Towny.  Please do not edit.
-  version: 0.97.3.0
+  version: 0.97.4.0
   # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: 0.97.3.0
+  last_run_version: 0.97.4.0
 # The language file you wish to use
 # Available languages: bg-BG.yml, cz-CZ.yml, da-DK.yml, de-DE.yml, en-US.yml,
 # es-419.yml, es-ES.yml, fr-FR.yml, he-IL.yml, id-ID.yml, it-IT.yml, ja-JO.yml,
@@ -851,15 +851,24 @@ plugin:
     # If enabled, Towny contexts will be available in LuckPerms.
     # https://luckperms.net/wiki/Context
     luckperms_contexts: 'false'
+    web_map:
+ 
+      # If enabled, players will be prompted to open a url when clicking on coordinates in towny status screens.
+      enabled: 'false'
+ 
+      # The url that players will be prompted to open when clicking on a coordinate in a status screen.
+      # Valid placeholders are {world}, {x}, and {y}, for the world name, x, and y coordinates respectively.
+      url: https://example.com/map/?worldname={world}&mapname=flat&zoom=5&x={x}&y=64&z={z}
  
   day_timer:
  
-    # The number of hours in each "day".
-    # You can configure for 10 hour days. Default is 24 hours.
+    # The time for each "towny day", used for tax and upkeep collection and other daily timers.
+    # Default is 24 hours. Cannot be set for greater than 1 day, but can be set lower.
     day_interval: 1d
  
     # The time each "day", when taxes will be collected.
-    # MUST be less than day_interval. Default is 12h (midday).
+    # Only used when less than day_interval. Default is 12h (midday).
+    # If day_interval is set to something like 20m, the new_day_time is not used, day_interval will be used instead.
     new_day_time: 12h
  
     # Whether towns with no claimed townblocks should be deleted when the new day is run.
