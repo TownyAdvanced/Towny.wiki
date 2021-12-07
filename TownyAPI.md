@@ -39,8 +39,8 @@ You may enter the text below into your pom.xml file:
   <dependencies>
 	<dependency>
 	    <groupId>com.github.TownyAdvanced</groupId>
-	    <artifactId>Towny</artifactId>
-	    <version>0.97.3.0</version>
+	    <artifactId>towny</artifactId>
+	    <version>0.97.5.0</version>
 	    <scope>provided</scope>
 	</dependency>
   </dependencies>  
