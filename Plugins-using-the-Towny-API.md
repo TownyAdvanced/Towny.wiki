@@ -44,6 +44,9 @@ The following plugins have used the Towny API to use their features according to
 
 **[Towny-Info](https://github.com/honnisha/towny-info)** - Sign-based Town and Nation leaderboards with teleportation and more, by Honnisha.
 
+**[NotQuests](https://www.spigotmc.org/resources/1-17-x-1-18-x-notquests-%E2%9A%A1-solid-quest-system-%E2%9C%85.95872/)** - Quest plugin with Towny integration (currently, you can require players to be in a certain nation in order to accept a quest. This enables you to create quests for each nation)
+
+
 ## Plugins using Metadata
 
 **[Floristics](https://github.com/JayAvery/floristics)** - A plugin that applies natural plant growth to Minecraft 
