@@ -160,7 +160,7 @@ This can be done in several ways:
 import com.palmergames.bukkit.towny.object.Resident;
 
 //By a Player's UUID
-Resident resident = TownyUniverse.getInstance().getResident(player.getUniqueID());
+Resident resident = TownyUniverse.getInstance().getResident(player.getUniqueId());
 
 //or, by the Player's name.
 resident = TownyUniverse.getInstance().getResident(player.getName());
