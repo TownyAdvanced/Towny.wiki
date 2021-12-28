@@ -395,6 +395,8 @@
     -   withdraw [amount] - Withdraw money from a town's bank.
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the town bank history.
     -   unruin - Un-ruins a ruined town.
+    -   merge {townname} - Send a merge request to the other town.
+    -   forcemerge {townname} - Merge two towns instantly, no confirmation from the owners needed.
 
   - nation {nationname}
     -   add {town} - Admin command to invite/add a town to a nation.
@@ -410,6 +412,8 @@
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the nation bank history.
     -   ally [add|remove] {nationname} - Adds/Remove an ally for a nation.
     -   enemy [add|remove] {nationname} - Adds/Remove an enemy for a nation.
+    -   merge {nationname} - Send a merge request to the other nation.
+    -   forcemerge {nationname} - Merge two nations instantly, no confirmation from the owners needed.
     
   - reset - resets the towny config.yml to its current default.
 
