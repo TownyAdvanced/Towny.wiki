@@ -1261,7 +1261,7 @@ As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfil
 ------------------------------
 
 1.  Stop your server
-2   Open the \towny\settings\\database.yml.
+2.  Open the \towny\settings\\database.yml.
 3.  Find the `database_load`, make sure it's set to mysql.
 4.  Find the `database_save`, set it to flatfile
 5.  Save the config and start your server.
