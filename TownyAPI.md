@@ -53,7 +53,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.TownyAdvanced:Towny:0.97.3.0'
+    compileOnly 'com.github.TownyAdvanced:Towny:0.97.5.0'
 }
 
 ```
