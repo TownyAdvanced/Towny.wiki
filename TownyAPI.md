@@ -22,13 +22,18 @@ Using the Towny API in your plugins is quite simple. There are two versions of t
 
 The new API supports the old API calls although they will appear as deprecated. It is recommended that authors do switch to the new API.
 
-## Getting started with Towny and your IDE
+# Getting started with Towny and your IDE
 
 The builds of Towny beyond version 0.94.0.12 are available on Maven.
 
-As of 0.96.1.11 Towny can be accessed via the [jitpack.io repo](https://jitpack.io/#TownyAdvanced/Towny).
+## Add Towny to your pom.xml file.
 
-You may enter the text below into your pom.xml file:
+### Option 1: jitpack.io
+[![](https://jitpack.io/v/TownyAdvanced/Towny.svg)](https://jitpack.io/#TownyAdvanced/Towny) Jitpack.io hosts all github projects on their website and on a good day Towny can be accessed via the [jitpack.io repo](https://jitpack.io/#TownyAdvanced/Towny). Jitpack has been having issues as of late, if the badge is green go ahead and use the following in your pom.xml file:
+
+<details>
+<summary>Jitpack details</summary>
+
 ```xml
   <repositories>
 	<repository>
@@ -57,9 +62,33 @@ dependencies {
 }
 
 ```
+</details>
+
+### Option 2: Glare's repo
+As of Towny 0.97.5.7, Towny's has been available at Glare's repo:
+```
+  <repositories>
+    <repository>
+      <id>glaremasters repo</id>
+      <url>https://repo.glaremasters.me/repository/towny/</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.palmergames.bukkit.towny</groupId>
+      <artifactId>Towny</artifactId>
+      <version>0.97.5.8</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+```
+
+### Option 3: GitHub packages
+GitHub packages is only updated on each major release of Towny, ie: 0.97.0.0, 0.97.1.0, 0.97.2.0 and will not see pre-release updates. Use Github Packages if you don't mind the hassle of having to authenticate with Github and you don't want to use the cutting edge builds.
 
 <details>
-<summary>For versions before 0.96.1.11 you will have to use the Github Packages which has a fair bit more setup required:</summary>
+<summary>GitHub Packages details</summary>
 
 ___
 Developers may use the following after [setting up their github token as shown here.](https://help.github.com/en/articles/configuring-apache-maven-for-use-with-github-package-registry#authenticating-to-github-package-registry)
@@ -97,7 +126,7 @@ After you've configured your settings.xml file above you may enter the text belo
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>Towny</artifactId>
-      <version>0.96.3.0</version>
+      <version>0.97.5.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>  
@@ -105,7 +134,9 @@ After you've configured your settings.xml file above you may enter the text belo
 ___
 </details>
 
-Note again that the API changed after 0.94.0.2 and your version number should be set for that or newer. Once it is added you can put Towny into your plugin.yml's depend or softdepend list (depending on whether your plugin needs Towny present to function all of the time, or if you want to support Towny features when present.) Lastly you will need to add the following to your pre's import section:
+## Add Towny to your plugin's plugin.yml file.
+
+Note again that the API changed after 0.94.0.2 and your version number should be set for that or newer. Once it is added you can put Towny into your plugin.yml's depend or softdepend list (depending on whether your plugin needs Towny present to function all of the time, or if you want to support Towny features when present.) Lastly you will need to add the following to your project's import section:
 ```java
 import com.palmergames.bukkit.towny.TownyAPI;
 ```
@@ -119,7 +150,7 @@ Press shift twice to access the hot menu, and type "download", click the option 
 <img width="699" alt="Screen Shot 2020-06-02 at 2 10 41 PM" src="https://user-images.githubusercontent.com/11075493/83555034-ad451400-a4db-11ea-830b-00aa9d5a3170.png">
 
 ___
-## Common API uses
+# Common API uses
 
 ### Checking if a player is in the wilderness
 
@@ -232,16 +263,18 @@ boolean bBuild = PlayerCacheUtil.getCachePermission(player, block.getLocation(),
 
 A common use of the API in magic/combat/rpg plugins is needing to know if Towny would prevent PVP combat. This is simple using our CombatUtil: While using Bukkit's EntityDamageByEntityEvent doing the following:
 
+```java
 import com.palmergames.bukkit.towny.utils.CombatUtil;
 
 private Towny towny = (Towny) Bukkit.getServer().getPluginManager().getPlugin("Towny");
-```java
+
 @EventHandler(priority = EventPriority.LOWEST)
 private void playerPVPEvent (EntityDamageByEntityEvent event) { 
     Entity attacker = event.getDamager();
     Entity defender = event.getEntity();
+    DamageCause cause = DamageCause.ENTITY_ATTACK;
         
-    if (CombatUtil.preventDamageCall(towny, attacker, defender))
+    if (CombatUtil.preventDamageCall(towny, attacker, defender, cause))
             return;
 }
 ```
@@ -283,7 +316,7 @@ myCommand.setTabCompletion(1, Arrays.asList("suggestions", "for", "second", "arg
 TownyCommandAddonAPI.addSubCommand(myCommand);
 ```
 
-## Some useful events
+# Some useful events
 
 Events thrown by Towny can be imported here: 
 ```java
@@ -291,7 +324,7 @@ import com.palmergames.bukkit.towny.event.*EventNameHere*
 ```
 [For a full list of Events check out the github.](https://github.com/TownyAdvanced/Towny/tree/master/src/com/palmergames/bukkit/towny/event)
 
-## Towny Action Events
+# Towny Action Events
 
 [Towny's action events](https://javadoc.jitpack.io/com/github/TownyAdvanced/Towny/0.96.4.0/javadoc/com/palmergames/bukkit/towny/event/actions/package-summary.html) are events that Towny throws when something is decided via the Towny plot permissions. When someone builds, destroy, switches, uses an item. Or when something blows up or burns.
 
@@ -326,16 +359,16 @@ Of note: event.setMessage() will use Towny's internal messaging to send your can
 [Check out the javadoc for more information.](https://javadoc.jitpack.io/com/github/TownyAdvanced/Towny/0.96.4.0/javadoc/com/palmergames/bukkit/towny/event/actions/package-summary.html)
 
 
-## Of use to Shop Plugin developers:
+# Of use to Shop Plugin developers:
 
 -   Our [ShopPlotUtil](https://github.com/TownyAdvanced/Towny/blob/master/src/com/palmergames/bukkit/towny/utils/ShopPlotUtil.java) provides easy-to-use tests to query if a player can make a shop at a location.
 
-## Working with Town and TownBlock MetaData
+# Working with Town and TownBlock MetaData
 
 Visit [this](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) page for instructions on manipulating MetaData Towny can save for you.
 
 
-## Example plugins using the TownyAPI:
+# Example plugins using the TownyAPI:
 
 -   [TownyFlight](https://github.com/TownyAdvanced/TownyFlight)
 
