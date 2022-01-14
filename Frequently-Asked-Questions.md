@@ -4,12 +4,6 @@ A: Use `/ta toggle wildernessuse`.
 
 ----
 
-Q: Where did the notifications for entering/exiting towns and the wilderness go?
-
-A: If you are on MC 1.17.* you have to update your Towny to the [latest pre-release version](https://github.com/TownyAdvanced/Towny/releases).
-
-----
-
 Q: When towns fall or unclaim land all the blocks start to disappear back into wilderness. How do I stop this?
 
 A: Using `/tw toggle revertunclaim` in each world. 
