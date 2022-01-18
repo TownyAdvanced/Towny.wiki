@@ -65,8 +65,10 @@ dependencies {
 </details>
 
 ### Option 2: Glare's repo
-As of Towny 0.97.5.7, Towny's has been available at Glare's repo:
-```
+As of Towny 0.97.5.7, Towny's has been available at Glare's repo.
+
+**Maven:**
+```xml
   <repositories>
     <repository>
       <id>glaremasters repo</id>
@@ -82,6 +84,19 @@ As of Towny 0.97.5.7, Towny's has been available at Glare's repo:
       <scope>provided</scope>
     </dependency>
   </dependencies>
+```
+**Gradle:**
+```groovy
+repositories {
+    maven {
+        name = 'glaremasters repo'
+        url = 'https://repo.glaremasters.me/repository/towny/'
+    }
+
+dependencies {
+    compileOnly 'com.palmergames.bukkit.towny:towny:0.97.5.8'
+}
+
 ```
 
 ### Option 3: GitHub packages
