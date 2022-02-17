@@ -222,7 +222,7 @@ Towny gives you the ability to customize the naming scheme applied to Mayors, Ki
 
 These are read as follows:
 | variable | description | 
-| ---- | ---- | 
+|:----:|:---- | 
 |`numresidents: 1` | This is how many residents a town needs to reach the town_level.|
 |`namePrefix: ''`| This is added to the front of the town name. | 
 |`namePostfix: ' (Settlement)'` | This is added to the end of the town name.| 
@@ -270,7 +270,7 @@ These are read as follows:
 
 These are read as follows:
 | variable | description | 
-| ---- | ---- | 
+|:----:|:---- | 
 |`numResidents: 10`| This is how many residents a nation must have to reach the nation level.|
 |`capitalPrefix: ''`| This is added to the front of the capital city of the nation.|
 |`capitolPostfix: ''`| This is added to the end of the capital city of the nation.|
@@ -341,7 +341,7 @@ Towns' residents can claim townblocks for the town as long as they have the righ
 
 Using the `/town` command will list how many townblocks are available to be claimed. 
 
-As of 0.95.0.0 you may set a refund amount for unclaiming townblocks at `economy.new_expand.price_claim_townblock_refund`, it is not recommended that this be set at or higher than the cost to claim a townblock.
+As of 0.95.0.0 you may set a refund amount for unclaiming townblocks at `economy.new_expand.price_claim_townblock_refund`, it is not recommended that this be set at or higher than the cost to claim a townblock. As of 0.98.0.0 you may set the refund amount to a negative number, allowing you to charge players to unclaim their land.
 
 As of 0.95.0.0 you may make the cost of claiming townblocks increase at `economy.new_expand.price_claim_townblock_increase`. When set to 1 this is deactivated. 1.3 means +30% to every bonus claim block cost. Cost increase can be seen in `/towny prices` output.
 
@@ -350,6 +350,8 @@ As of 0.96.3.0 you can set the maximum price that the `economy.new_expand.price_
 ### []()Setting How Many Town Blocks A Town Receives
 
 You can change how many town blocks a town gets to claim. This is done in two places. Towny checks first in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at ` town_block_ratio: 8 ` and by default gives a town 8 townblocks per resident. You can override this by setting ` town_block_ratio: 0 ` and using the town_level section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) More information on the town_level line and how to configure it is [here.](#configuring-town_level-and-nation_level) The config setting `town.town_block_limit` determines the absolute maximum number of TownBlocks a Town can accrue, when the setting is larger than 0.
+
+As of Towny 0.98.0.0 it is possible for a town to receieve an unlimited amount of townblocks. This is done via the config, by setting the `town_block_ratio` to -1 (affecting all towns,) or via the `/ta town TOWNNAME toggle unlimitedclaims` command (affecting just one town.)
 
 ### []()Buying Townblocks
 
@@ -373,9 +375,23 @@ Most of the other commands used to manipulate plots are the same with one except
 <p><a href="https://www.youtube.com/watch?v=7nB8kUDkV-A"><img alt="Click here for Major Graft's Video about Plot Types" src="https://img.youtube.com/vi/7nB8kUDkV-A/0.jpg" align=right height="200"></a>
 Players can use `/town plots {townname}` to view the counts of various plot types in a town. Towny post-0.75 has added plot types besides the default. This is to give mayors more control over their towns. 
 
-As of Towny 0.95.1.0 you can configure costs to set plot types at `plot_type_costs` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+A plot's cost to create (using the `/plot set {plottype}` command,) and the plot tax paid by the player to keep ownership of the plot are set in the `townblocktypes.types` section of the config.
 
-The plot types are as follows:
+As of Towny 0.98.0.0 you can create any number of TownBlock Types! Your config contains a townblocktypes section. In it you will find the below plot types, but you can add your own as well. It is not recommended that you remove any types added by default though.
+
+### []() Custom Plot Types
+A custom plot type consists of 7 elements:
+| key | explanation | 
+|:----:|:---- | 
+| `name` | the name used for this townblock, in-game and in the database.|
+| `cost` | Cost a player pays to set a townblock to the type. |
+| `tax` | The amount a player has to pay city each day to continue owning the plot. If tax is set to 0, the towns' plot tax will be used instead. |
+| `mapKey` | The character that shows on the `/towny map` commands.|
+| `itemUseIds` | If empty, will use values defined in the `protection.item_use_ids`. If not empty this defines what items are considered item_use actions when stood in the plot type.|
+| `switchIds` | If empty, will use values defined in the `protection.switch_ids`. If not empty this defines what blocks are considered switch actions when stood in the plot type.|
+| `allowedBlocks` | A list which will make it so players with build or destroy permissions are only able to affect those blocks, see the farm type for an example. When empty, the normal build/destroy blocks apply.| 
+
+The plot types that Towny provides are as follows:
 
 ### []()Default Plots
 
@@ -467,7 +483,7 @@ Players which are jailed will receive a nice book explaining to them how they ca
 
 Farm plots are designated with `/plot set farm`. A Farm plot players to only build/destroy blocks designated in the Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_town_settings.farm_plot_allow_blocks`. By default this list includes: ```BAMBOO,BAMBOO_SAPLING,JUNGLE_LOG,JUNGLE_SAPLING,JUNGLE_LEAVES,OAK_LOG,OAK_SAPLING,OAK_LEAVES,BIRCH_LOG,BIRCH_SAPLING,BIRCH_LEAVES,ACACIA_LOG,ACACIA_SAPLING,ACACIA_LEAVES,DARK_OAK_LOG,DARK_OAK_SAPLING,DARK_OAK_LEAVES,SPRUCE_LOG,SPRUCE_SAPLING,SPRUCE_LEAVES,BEETROOTS,COCOA,CHORUS_PLANT,CHORUS_FLOWER,SWEET_BERRY_BUSH,KELP,SEAGRASS,TALL_SEAGRASS,GRASS,TALL_GRASS,FERN,LARGE_FERN,CARROTS,WHEAT,POTATOES,PUMPKIN,PUMPKIN_STEM,ATTACHED_PUMPKIN_STEM,NETHER_WART,COCOA,VINE,MELON,MELON_STEM,ATTACHED_MELON_STEM,SUGAR_CANE,CACTUS,ALLIUM,AZURE_BLUET,BLUE_ORCHID,CORNFLOWER,DANDELION,LILAC,LILY_OF_THE_VALLEY,ORANGE_TULIP,OXEYE_DAISY,PEONY,PINK_TULIP,POPPY,RED_TULIP,ROSE_BUSH,SUNFLOWER,WHITE_TULIP,WITHER_ROSE,CRIMSON_FUNGUS,CRIMSON_STEM,CRIMSON_HYPHAE,CRIMSON_ROOTS,MUSHROOM_STEM,NETHER_WART_BLOCK,BROWN_MUSHROOM,BROWN_MUSHROOM_BLOCK,RED_MUSHROOM,RED_MUSHROOM_BLOCK,SHROOMLIGHT,WARPED_FUNGUS,WARPED_HYPHAE,WARPED_ROOTS,WARPED_STEM,WARPED_WART_BLOCK,WEEPING_VINES_PLANT,WEEPING_VINES,NETHER_SPROUTS``` 
 
-Players can use `/towny farmblocks` to see a list of a server's farmblocks.
+Players can use `/towny allowedblocks` to see a list of a server's farmblocks.
 
 Who can build/destroy these blocks is still determined by the plot's perm line seen in the `/plot perm` screen. This means that if B=rnao, anyone can plant/place the allowed blocks in the plot. If the B=r--- then only town residents can plant/place the allowed blocks. 
 
@@ -1260,7 +1276,7 @@ As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfil
 []()Converting SQL to Flatfile
 ------------------------------
 
-1.  Stop your server
+1.  Stop your server.
 2.  Open the \towny\settings\\database.yml.
 3.  Find the `database_load`, make sure it's set to mysql.
 4.  Find the `database_save`, set it to flatfile
