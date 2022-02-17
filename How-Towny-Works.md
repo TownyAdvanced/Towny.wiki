@@ -1245,13 +1245,13 @@ As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfil
 []()Converting Flatfile to SQL
 ------------------------------
 
-1.  Stop your server
-2   Open the \towny\settings\\database.yml.
+1.  Stop your server.
+2.  Open the \towny\settings\\database.yml.
 3.  Find the `database_load`, make sure it's set to flatfile.
 4.  Find the `database_save`, set it to mysql.
 5.  Save the config and start your server.
 6.  While your server is running:
-    -   Set the database_load to mysql.
+    -   Set the `database_load` to mysql.
     -   Type `/ta reload all` ingame.
 
 7.  Open the Towny\Data\ folder and remove all but the plot-block-data folder. This folder contains the plot-snapshots used in the revert-on-unclaim feature. If you do not use that feature you may delete the entire Towny\data\ folder.
@@ -1266,7 +1266,7 @@ As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfil
 4.  Find the `database_save`, set it to flatfile
 5.  Save the config and start your server.
 6.  While your server is running:
-    -   Set the database_load to flatfile
+    -   Set the `database_load` to flatfile
     -   Type `/ta reload all` ingame.
 
 
