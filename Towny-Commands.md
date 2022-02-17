@@ -26,7 +26,7 @@
 -   /towny
     -   - Shows basic towny commands.
     -   ? - Shows more towny commands.
-    -   farmblocks - Shows the blocks usable in farm plots.
+    -   allowedblocks - Opens a menu where you can check what blocks might be allowed to be built/destroyed in 
     -   itemuse - Shows the items in the item_use_ids list.
     -   map - Shows the towny map.
         - hud - Activates the map in the player's scoreboard.
@@ -266,6 +266,7 @@
     -   trust 
         -   add {name} - Adds a player as Trusted to the entire town.
         -   remove {name} - Removes a player from being Trusted by the entire town.
+        -   list - Displays a list of trusted players for the town.
 
 
 []()/nation
@@ -385,6 +386,7 @@
     -   rank {add/remove} {name} {rank} - Admin command to give/remove a rank to a town member.
     -   toggle [any /t toggle command]... - Use a town's toggles for them.
         - forcepvp - Set the town's AdminEnabledPVP setting to true or false.
+        - unlimitedclaims - Removes the townblock limit for the given town.
     -   set [any /t set command]... - Use a town's set command for them.
     -   meta - used to view a town's metadata.
         - set [key] [value] - Sets a metadata.
@@ -396,7 +398,7 @@
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the town bank history.
     -   unruin - Un-ruins a ruined town.
     -   merge {townname} - Send a merge request to the other town.
-    -   forcemerge {townname} - Merge two towns instantly, no confirmation from the owners needed.
+    -   forcemerge [townname] - Forcefully merges the 2nd town into the first, without a confirmation.
 
   - nation {nationname}
     -   add {town} - Admin command to invite/add a town to a nation.
@@ -413,7 +415,8 @@
     -   ally [add|remove] {nationname} - Adds/Remove an ally for a nation.
     -   enemy [add|remove] {nationname} - Adds/Remove an enemy for a nation.
     -   merge {nationname} - Send a merge request to the other nation.
-    -   forcemerge {nationname} - Merge two nations instantly, no confirmation from the owners needed.
+    -   forcemerge {nationname} - Forcefully merges the 2nd nation into the first, without a confirmation.
+    -   transfer [townname] - Places the given town into the given nation, removing any old nation if needed.
     
   - reset - resets the towny config.yml to its current default.
 
