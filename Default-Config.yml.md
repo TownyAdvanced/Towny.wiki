@@ -1,16 +1,35 @@
 ```
+ 
 version:
-  # This is the current version of Towny.  Please do not edit.
-  version: 0.97.4.0
-  # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: 0.97.4.0
-# The language file you wish to use
-# Available languages: bg-BG.yml, cz-CZ.yml, da-DK.yml, de-DE.yml, en-US.yml,
-# es-419.yml, es-ES.yml, fr-FR.yml, he-IL.yml, id-ID.yml, it-IT.yml, ja-JO.yml,
-# ko-KR.yml, nl-NL.yml, no-NO.yml, pl-PL.yml, pt-BR.yml, pt-PT.yml, ro-RO.yml,
-# ru-RU.yml, sv-SE.yml, th-TH.yml, tl-PH.yml, tr-TR.yml, vi-VN.yml, zh-CN.yml,
-# zh-TW.yml
-language: en-US.yml
+  # This is the current version of Towny. Please do not edit.
+  version: 0.98.0.0
+  # This is for showing the changelog on updates. Please do not edit.
+  last_run_version: 0.98.0.0
+ 
+language:
+  # The language file you wish to use for your default locale. Your default locale is what
+  # will be shown in your console and for any player who doesn't use one of the locales below.
+  # Available languages: bg-BG.yml, cz-CZ.yml, da-DK.yml, de-DE.yml, en-US.yml,
+  # es-419.yml, es-CL.yml, es-EC.yml, es-ES.yml, es-MX.yml, es-UY.yml, es-VE.yml,
+  # fr-FR.yml, he-IL.yml, id-ID.yml, it-IT.yml, ja-JP.yml, ko-KR.yml, nl-NL.yml,
+  # no-NO.yml, pl-PL.yml, pt-BR.yml, pt-PT.yml, ro-RO.yml, ru-RU.yml, sv-SE.yml,
+  # th-TH.yml, tl-PH.yml, tr-TR.yml, vi-VN.yml, zh-CN.yml, zh-TW.yml
+  #
+  # If you want to override any of the files above with your own translations you must:
+  # - Copy the file from the towny\settings\lang\reference\ folder 
+  #   into the lang\override\ folder and do your edits to that file.
+  # If you want to override ALL locales, to change colouring for instance, you must:
+  # - Copy the language strings you want to override into 
+  #   the towny\settings\lang\global.yml file.
+  #
+  # Your players will select what locale that Towny shows them 
+  # by changing their Minecraft client's locale.
+  language: en-US.yml
+ 
+  # The languages you wish to have enabled. Set to '*' to use all available languages.
+  # If you would like to only allow 4 languages use: en-US,ru-RU,es-ES,fr-FR
+  # If a player's locale isn't enabled or isn't available it will use the language above instead.
+  enabled_languages: '*'
  
  
 ############################################################
@@ -283,11 +302,13 @@ town:
   min_distances_ignored_for_towns_in_allied_nation: 'false'
  
   # Minimum number of plots any towns plot must be from the next town's own plots.
+  # Put in other words: the buffer area around every claim that no other town can claim into.
   # Does not affect towns which are in the same nation.
   # This will prevent town encasement to a certain degree.
   min_plot_distance_from_town_plot: '5'
  
   # Minimum number of plots any towns home plot must be from the next town.
+  # Put in other words: the buffer area around every homeblock that no other town can claim into.
   # Does not affect towns which are in the same nation.
   # This will prevent someone founding a town right on your doorstep
   min_distance_from_town_homeblock: '5'
@@ -301,6 +322,8 @@ town:
   # Setting this to any value above 0 will stop outposts being made off-world from the town's homeworld.
   # Do not set lower than min_distance_for_outpost_from_plot above.
   max_distance_for_outpost_from_town_plot: '0'
+  # Minimum distance between homeblocks.
+  min_distance_between_homeblocks: '0'
  
   # Maximum distance between homeblocks.
   # This will force players to build close together.
@@ -308,6 +331,7 @@ town:
  
   # The maximum townblocks available to a town is (numResidents * ratio).
   # Setting this value to 0 will instead use the level based jump values determined in the town level config.
+  # Setting this to -1 will result in every town having unlimited claims.
   town_block_ratio: '8'
  
   # The maximimum amount of townblocks a town can have, if town_block_ratio is 0 the max size will be decided by the town_levels.
@@ -317,7 +341,8 @@ town:
   # The size of the square grid cell. Changing this value is suggested only when you first install Towny.
   # Doing so after entering data will shift things unwantedly. Using smaller value will allow higher precision,
   # at the cost of more work setting up. Also, extremely small values will render the caching done useless.
-  # Each cell is (town_block_size * town_block_size * 256) in size, with 256 being from bedrock to clouds.
+  # Each cell is (town_block_size * town_block_size * height-of-the-world) in size, with height-of-the-world
+  # being from the bottom to the top of the build-able world.
   town_block_size: '16'
  
  
@@ -406,9 +431,6 @@ new_world_settings:
   # Do new worlds prevent Endermen from picking up and placing blocks, by default?
   enderman_protect: 'true'
  
-  # Do new worlds disable players trampling crops, by default?
-  disable_player_crop_trampling: 'true'
- 
   # Do new worlds disable creatures trampling crops, by default?
   disable_creature_crop_trampling: 'true'
  
@@ -449,7 +471,7 @@ new_world_settings:
  
       # These block types will NOT be regenerated by the revert-on-unclaim
       # or revert-explosion features.
-      block_ignore: GOLD_ORE,LAPIS_ORE,LAPIS_BLOCK,GOLD_BLOCK,IRON_ORE,IRON_BLOCK,MOSSY_COBBLESTONE,TORCH,SPAWNER,DIAMOND_ORE,DIAMOND_BLOCK,ACACIA_SIGN,BIRCH_SIGN,DARK_OAK_SIGN,JUNGLE_SIGN,OAK_SIGN,SPRUCE_SIGN,ACACIA_WALL_SIGN,BIRCH_WALL_SIGN,DARK_OAK_WALL_SIGN,JUNGLE_WALL_SIGN,OAK_WALL_SIGN,SPRUCE_WALL_SIGN,GLOWSTONE,EMERALD_ORE,EMERALD_BLOCK,WITHER_SKELETON_SKULL,WITHER_SKELETON_WALL_SKULL,SHULKER_BOX,WHITE_SHULKER_BOX,ORANGE_SHULKER_BOX,MAGENTA_SHULKER_BOX,LIGHT_BLUE_SHULKER_BOX,LIGHT_GRAY_SHULKER_BOX,YELLOW_SHULKER_BOX,LIME_SHULKER_BOX,PINK_SHULKER_BOX,GRAY_SHULKER_BOX,CYAN_SHULKER_BOX,PURPLE_SHULKER_BOX,BLUE_SHULKER_BOX,BROWN_SHULKER_BOX,GREEN_SHULKER_BOX,RED_SHULKER_BOX,BLACK_SHULKER_BOX,BEACON,NETHER_GOLD_ORE,ANCIENT_DEBRIS,SOUL_TORCH,SOUL_WALL_TORCH,CRIMSON_SIGN,CRIMSON_WALL_SIGN,WARPED_SIGN,WARPED_WALL_SIGN,LODESTONE,RESPAWN_ANCHOR,NETHER_PORTAL,FURNACE,BLAST_FURNACE,SMOKER,BREWING_STAND,TNT,AIR,FIRE,NETHER_QUARTZ_ORE,ANCIENT_DEBRIS,NETHERITE_BLOCK,GILDED_BLACKSTONE,DEEPSLATE_IRON_ORE,DEEPSLATE_GOLD_ORE,DEEPSLATE_COAL_ORE,DEEPSLATE_REDSTONE_ORE,DEEPSLATE_DIAMOND_ORE,DEEPSLATE_EMERALD_ORE,DEEPSLATE_LAPIS_ORE,RAW_IRON_BLOCK,RAW_GOLD_ORE
+      block_ignore: GOLD_ORE,LAPIS_ORE,LAPIS_BLOCK,GOLD_BLOCK,IRON_ORE,IRON_BLOCK,MOSSY_COBBLESTONE,TORCH,SPAWNER,DIAMOND_ORE,DIAMOND_BLOCK,ACACIA_SIGN,BIRCH_SIGN,DARK_OAK_SIGN,JUNGLE_SIGN,OAK_SIGN,SPRUCE_SIGN,ACACIA_WALL_SIGN,BIRCH_WALL_SIGN,DARK_OAK_WALL_SIGN,JUNGLE_WALL_SIGN,OAK_WALL_SIGN,SPRUCE_WALL_SIGN,GLOWSTONE,EMERALD_ORE,EMERALD_BLOCK,WITHER_SKELETON_SKULL,WITHER_SKELETON_WALL_SKULL,SHULKER_BOX,WHITE_SHULKER_BOX,ORANGE_SHULKER_BOX,MAGENTA_SHULKER_BOX,LIGHT_BLUE_SHULKER_BOX,LIGHT_GRAY_SHULKER_BOX,YELLOW_SHULKER_BOX,LIME_SHULKER_BOX,PINK_SHULKER_BOX,GRAY_SHULKER_BOX,CYAN_SHULKER_BOX,PURPLE_SHULKER_BOX,BLUE_SHULKER_BOX,BROWN_SHULKER_BOX,GREEN_SHULKER_BOX,RED_SHULKER_BOX,BLACK_SHULKER_BOX,BEACON,NETHER_GOLD_ORE,ANCIENT_DEBRIS,SOUL_TORCH,SOUL_WALL_TORCH,CRIMSON_SIGN,CRIMSON_WALL_SIGN,WARPED_SIGN,WARPED_WALL_SIGN,LODESTONE,RESPAWN_ANCHOR,NETHER_PORTAL,FURNACE,BLAST_FURNACE,SMOKER,BREWING_STAND,TNT,AIR,FIRE,NETHER_QUARTZ_ORE,ANCIENT_DEBRIS,NETHERITE_BLOCK,GILDED_BLACKSTONE,DEEPSLATE_IRON_ORE,DEEPSLATE_GOLD_ORE,DEEPSLATE_COAL_ORE,DEEPSLATE_REDSTONE_ORE,DEEPSLATE_DIAMOND_ORE,DEEPSLATE_EMERALD_ORE,DEEPSLATE_LAPIS_ORE,RAW_IRON_BLOCK,RAW_GOLD_BLOCK,PLAYER_HEAD,PLAYER_WALL_HEAD,SKELETON_SKULL,SKELETON_WALL_SKULL,CREEPER_HEAD,CREEPER_WALL_HEAD,ZOMBIE_HEAD,ZOMBIE_WALL_HEAD,DRAGON_HEAD,DRAGON_WALL_HEAD
  
     # This section is applied to new worlds as default settings when new worlds are detected.
     wild_revert_on_mob_explosion:
@@ -466,7 +488,7 @@ new_world_settings:
       # wilderness by exploding blocks like beds.
       enabled: 'true'
       # The list of blocks whose explosions should be reverted.
-      blocks: WHITE_BED,ORANGE_BED,MAGENTA_BED,LIGHT_BLUE_BED,YELLOW_BED,LIME_BED,PINK_BED,GRAY_BED,LIGHT_GRAY_BED,CYAN_BED,PURPLE_BED,BLUE_BED,BROWN_BED,GREEN_BED,RED_BED,BLACK_BED
+      blocks: WHITE_BED,ORANGE_BED,MAGENTA_BED,LIGHT_BLUE_BED,YELLOW_BED,LIME_BED,PINK_BED,GRAY_BED,LIGHT_GRAY_BED,CYAN_BED,PURPLE_BED,BLUE_BED,BROWN_BED,GREEN_BED,RED_BED,BLACK_BED,RESPAWN_ANCHOR
     # The list of blocks to regenerate. (if empty all blocks will regenerate)
     wild_revert_on_explosion_block_whitelist: ''
  
@@ -550,6 +572,9 @@ global_town_settings:
   # plots having their PVP toggled using /plot toggle pvp.
   pvp_cooldown_time: '30'
  
+  # Number of seconds that must pass before peacfulness can be toggled by a town or nation.
+  peaceful_cooldown_time: '30'
+ 
   # When true Towny will handle respawning, with town or resident spawns.
   town_respawn: 'false'
  
@@ -599,6 +624,9 @@ global_town_settings:
   # It is recommended to set this to true only if you're using outlaw teleporting with a warmup of 0 seconds.
   warn_town_on_outlaw: 'false'
  
+  # How many seconds in between warning messages, to prevent spam.
+  warn_town_on_outlaw_message_cooldown_in_seconds: '30'
+ 
   # If set to true, when a player is made into an outlaw using /t outlaw add NAME, and that new
   # outlaw is within the town's borders, the new outlaw will be teleported away using the outlaw_teleport_warmup.
   outlaw_teleport_away_on_becoming_outlawed: 'false'
@@ -638,10 +666,6 @@ global_town_settings:
   # If the number is 0, towns will not a proximity to a nation.
   nation_requires_proximity: '0.0'
  
-  # List of blocks which can be modified on farm plots, as long as player is also allowed in the plot's '/plot perm' line.
-  # Not included by default but some servers add GRASS_BLOCK,FARMLAND,DIRT,NETHERRACK,CRIMSON_NYLIUM,WARPED_NYLIUM to their list.
-  farm_plot_allow_blocks: BAMBOO,BAMBOO_SAPLING,JUNGLE_LOG,JUNGLE_SAPLING,JUNGLE_LEAVES,OAK_LOG,OAK_SAPLING,OAK_LEAVES,BIRCH_LOG,BIRCH_SAPLING,BIRCH_LEAVES,ACACIA_LOG,ACACIA_SAPLING,ACACIA_LEAVES,DARK_OAK_LOG,DARK_OAK_SAPLING,DARK_OAK_LEAVES,SPRUCE_LOG,SPRUCE_SAPLING,SPRUCE_LEAVES,BEETROOTS,COCOA,CHORUS_PLANT,CHORUS_FLOWER,SWEET_BERRY_BUSH,KELP,SEAGRASS,TALL_SEAGRASS,GRASS,TALL_GRASS,FERN,LARGE_FERN,CARROTS,WHEAT,POTATOES,PUMPKIN,PUMPKIN_STEM,ATTACHED_PUMPKIN_STEM,NETHER_WART,COCOA,VINE,MELON,MELON_STEM,ATTACHED_MELON_STEM,SUGAR_CANE,CACTUS,ALLIUM,AZURE_BLUET,BLUE_ORCHID,CORNFLOWER,DANDELION,LILAC,LILY_OF_THE_VALLEY,ORANGE_TULIP,OXEYE_DAISY,PEONY,PINK_TULIP,POPPY,RED_TULIP,ROSE_BUSH,SUNFLOWER,WHITE_TULIP,WITHER_ROSE,CRIMSON_FUNGUS,CRIMSON_STEM,CRIMSON_HYPHAE,CRIMSON_ROOTS,MUSHROOM_STEM,NETHER_WART_BLOCK,BROWN_MUSHROOM,BROWN_MUSHROOM_BLOCK,RED_MUSHROOM,RED_MUSHROOM_BLOCK,SHROOMLIGHT,WARPED_FUNGUS,WARPED_HYPHAE,WARPED_ROOTS,WARPED_STEM,WARPED_WART_BLOCK,WEEPING_VINES_PLANT,WEEPING_VINES,NETHER_SPROUTS,SHEARS
- 
   # List of animals which can be killed on farm plots by town residents.
   farm_animals: PIG,COW,CHICKEN,SHEEP,MOOSHROOM
  
@@ -656,7 +680,7 @@ global_town_settings:
   # If Towny should show players the townboard when they login
   display_board_onlogin: 'true'
  
-  # If set to true, Towny will prevent a town or plot from toggling PVP while an outsider is within the town's or plot's boundaries.
+  # If set to true, Towny will prevent a town or plot from enabling PVP while an outsider is within the town's or plot's boundaries.
   # When active this feature can cause a bit of lag when the /t toggle pvp command is used, depending on how many players are online.
   outsiders_prevent_pvp_toggle: 'false'
  
@@ -727,7 +751,6 @@ global_town_settings:
     # inside of town-owned land. This would include mayors, assistants and possibly a builder rank.
     # Players with the towny.claimed.owntown.* permission node (given to mayors/assistants usually,)
     # will also not be limited by this command blacklist.
-    # Commands have to be on town_command_blacklisting.town_blacklisted_commands, else this is not going to be checked.
     player_owned_plot_limited_commands: sethome,home
  
     # This allows the usage of blacklisted commands only in the player's town 
@@ -741,7 +764,15 @@ global_town_settings:
  
   # This setting determines the list of allowed town map colors.
   # The color codes are in hex format.
-  allowed_map_colors: aqua:00ffff, azure:f0ffff, beige:f5f5dc, black:000000, blue:0000ff, brown:a52a2a, cyan:00ffff, darkblue:00008b, darkcyan:008b8b, darkgrey:a9a9a9, darkgreen:006400, darkkhaki:bdb76b, darkmagenta:8b008b, darkolivegreen:556b2f, darkorange:ff8c00, darkorchid:9932cc, darkred:8b0000, darksalmon:e9967a, darkviolet:9400d3, fuchsia:ff00ff, gold:ffd700, green:008000, indigo:4b0082, khaki:f0e68c, lightblue:add8e6, lightcyan:e0ffff, lightgreen:90ee90, lightgrey:d3d3d3, lightpink:ffb6c1, lightyellow:ffffe0, lime:00ff00, magenta:ff00ff, maroon:800000, navy:000080, olive:808000, orange:ffa500, pink:ffc0cb, purple:800080, violet:800080, red:ff0000, silver:c0c0c0, white:ffffff, yellow:ffff00
+  allowed_map_colors: aqua:00ffff, azure:f0ffff, beige:f5f5dc, black:000000, blue:0000ff,
+    brown:a52a2a, cyan:00ffff, darkblue:00008b, darkcyan:008b8b, darkgrey:a9a9a9,
+    darkgreen:006400, darkkhaki:bdb76b, darkmagenta:8b008b, darkolivegreen:556b2f,
+    darkorange:ff8c00, darkorchid:9932cc, darkred:8b0000, darksalmon:e9967a, darkviolet:9400d3,
+    fuchsia:ff00ff, gold:ffd700, green:008000, indigo:4b0082, khaki:f0e68c, lightblue:add8e6,
+    lightcyan:e0ffff, lightgreen:90ee90, lightgrey:d3d3d3, lightpink:ffb6c1, lightyellow:ffffe0,
+    lime:00ff00, magenta:ff00ff, maroon:800000, navy:000080, olive:808000, orange:ffa500,
+    pink:ffc0cb, purple:800080, violet:800080, red:ff0000, silver:c0c0c0, white:ffffff,
+    yellow:ffff00
  
  
 ############################################################
@@ -810,7 +841,15 @@ global_nation_settings:
  
   # This setting determines the list of allowed nation map colors.
   # The color codes are in hex format.
-  allowed_map_colors: aqua:00ffff, azure:f0ffff, beige:f5f5dc, black:000000, blue:0000ff, brown:a52a2a, cyan:00ffff, darkblue:00008b, darkcyan:008b8b, darkgrey:a9a9a9, darkgreen:006400, darkkhaki:bdb76b, darkmagenta:8b008b, darkolivegreen:556b2f, darkorange:ff8c00, darkorchid:9932cc, darkred:8b0000, darksalmon:e9967a, darkviolet:9400d3, fuchsia:ff00ff, gold:ffd700, green:008000, indigo:4b0082, khaki:f0e68c, lightblue:add8e6, lightcyan:e0ffff, lightgreen:90ee90, lightgrey:d3d3d3, lightpink:ffb6c1, lightyellow:ffffe0, lime:00ff00, magenta:ff00ff, maroon:800000, navy:000080, olive:808000, orange:ffa500, pink:ffc0cb, purple:800080, violet:800080, red:ff0000, silver:c0c0c0, white:ffffff, yellow:ffff00
+  allowed_map_colors: aqua:00ffff, azure:f0ffff, beige:f5f5dc, black:000000, blue:0000ff,
+    brown:a52a2a, cyan:00ffff, darkblue:00008b, darkcyan:008b8b, darkgrey:a9a9a9,
+    darkgreen:006400, darkkhaki:bdb76b, darkmagenta:8b008b, darkolivegreen:556b2f,
+    darkorange:ff8c00, darkorchid:9932cc, darkred:8b0000, darksalmon:e9967a, darkviolet:9400d3,
+    fuchsia:ff00ff, gold:ffd700, green:008000, indigo:4b0082, khaki:f0e68c, lightblue:add8e6,
+    lightcyan:e0ffff, lightgreen:90ee90, lightgrey:d3d3d3, lightpink:ffb6c1, lightyellow:ffffe0,
+    lime:00ff00, magenta:ff00ff, maroon:800000, navy:000080, olive:808000, orange:ffa500,
+    pink:ffc0cb, purple:800080, violet:800080, red:ff0000, silver:c0c0c0, white:ffffff,
+    yellow:ffff00
  
   # The maximum amount of allies that a nation can have, set to -1 to have no limit.
   max_allies: '-1'
@@ -848,8 +887,8 @@ plugin:
     # If neither Vault/Reserve or supported economy are present it will not be possible to create towns or do any operations that require money.
     using_economy: 'true'
  
-    # If enabled, Towny contexts will be available in LuckPerms.
-    # https://luckperms.net/wiki/Context
+    # If enabled, Towny contexts will be available in LuckPerms. https://luckperms.net/wiki/Context
+    # Towny will supply for LuckPerms: townyperms' ranks contexts, as well as location-based contexts.
     luckperms_contexts: 'false'
     web_map:
  
@@ -996,7 +1035,7 @@ protection:
   # A list of items, that are held in the hand, which can be protected against.
   # Group names you can use in this list: BOATS, MINECARTS
   # A full list of proper names can be found here https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html 
-  item_use_ids: MINECARTS,BOATS,ENDER_PEARL,FIREBALL,CHORUS_FRUIT,LEAD
+  item_use_ids: MINECARTS,BOATS,ENDER_PEARL,FIREBALL,CHORUS_FRUIT,LEAD,EGG
  
   # Blocks that are protected via town/plot flags.
   # These are blocks in the world that will be protected by a town/resident/plot's switch setting.
@@ -1051,8 +1090,8 @@ protection:
   # Animals, Chicken, Cow, Creature, Creeper, Flying, Ghast, Giant, Monster, Pig, 
   # PigZombie, Sheep, Skeleton, Slime, Spider, Squid, WaterMob, Wolf, Zombie
  
-  # Protect living entities within a town's boundaries from being killed by players.
-  mob_types: Animals,WaterMob,NPC,Snowman,ArmorStand,Villager
+  # Protect living entities within a town's boundaries from being killed by players or mobs.
+  mob_types: Animals,WaterMob,NPC,Snowman,ArmorStand,Villager,Hanging
  
   # permitted Potion Types https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html
   # ABSORPTION, BLINDNESS, CONFUSION, DAMAGE_RESISTANCE, FAST_DIGGING, FIRE_RESISTANCE, HARM, HEAL, HEALTH_BOOST, HUNGER, 
@@ -1064,6 +1103,10 @@ protection:
  
   # When set to true, players with the Frost Walker enchant will need to be able to build where they are attempting to freeze.
   prevent_frost_walker_freezing: 'false'
+ 
+  # When set to true, players will never trample crops. When false, players will still
+  # have to be able to break the crop by hand in order to be able to trample crops.
+  prevent_player_crop_trample: 'true'
  
  
 ############################################################
@@ -1097,12 +1140,12 @@ unclaimed:
   # Can players use items listed in the above protection.item_use_ids in the wilderness without restriction?
   unclaimed_zone_item_use: 'false'
  
-  # Can players interact with switch blocks listed in the above protectection.switch_ids in the wilderness without restriction?
+  # Can players interact with switch blocks listed in the above protection.switch_ids in the wilderness without restriction?
   unclaimed_zone_switch: 'false'
  
   # A list of blocks that will bypass the above settings and do not require the towny.wild.* permission node.
   # These blocks are also used in determining which blocks can be interacted with in Towny Wilds plots in towns.
-  unclaimed_zone_ignore: SAPLING,GOLD_ORE,IRON_ORE,COAL_ORE,LOG,LEAVES,LAPIS_ORE,LONG_GRASS,YELLOW_FLOWER,RED_ROSE,BROWN_MUSHROOM,RED_MUSHROOM,TORCH,DIAMOND_ORE,LADDER,RAILS,REDSTONE_ORE,GLOWING_REDSTONE_ORE,CACTUS,CLAY,SUGAR_CANE_BLOCK,PUMPKIN,GLOWSTONE,LOG_2,VINE,NETHER_WARTS,COCOA
+  unclaimed_zone_ignore: GOLD_ORE,IRON_ORE,COAL_ORE,COPPER_ORE,REDSTONE_ORE,EMERALD_ORE,LAPIS_ORE,DIAMOND_ORE,DEEPSLATE_COAL_ORE,DEEPSLATE_IRON_ORE,DEEPSLATE_COPPER_ORE,DEEPSLATE_GOLD_ORE,DEEPSLATE_EMERALD_ORE,DEEPSLATE_REDSTONE_ORE,DEEPSLATE_LAPIS_ORE,DEEPSLATE_DIAMOND_ORE,NETHER_GOLD_ORE,NETHER_QUARTZ_ORE,ANCIENT_DEBRIS,OAK_LOG,SPRUCE_LOG,BIRCH_LOG,JUNGLE_LOG,ACACIA_LOG,DARK_OAK_LOG,CRIMSON_STEM,WARPED_STEM,ACACIA_LEAVES,OAK_LEAVES,DARK_OAK_LEAVES,JUNGLE_LEAVES,BIRCH_LEAVES,SPRUCE_LEAVES,CRIMSON_HYPHAE,WARPED_HYPHAE,ACACIA_SAPLING,BAMBOO_SAPLING,BIRCH_SAPLING,DARK_OAK_SAPLING,JUNGLE_SAPLING,OAK_SAPLING,SPRUCE_SAPLING,TALL_GRASS,BROWN_MUSHROOM,RED_MUSHROOM,CACTUS,ALLIUM,AZURE_BLUET,BLUE_ORCHID,CORNFLOWER,DANDELION,LILAC,LILY_OF_THE_VALLEY,ORANGE_TULIP,OXEYE_DAISY,PEONY,PINK_TULIP,POPPY,RED_TULIP,ROSE_BUSH,SUNFLOWER,WHITE_TULIP,WITHER_ROSE,CRIMSON_FUNGUS,LARGE_FERN,TORCH,LADDER,CLAY,PUMPKIN,GLOWSTONE,VINE,NETHER_WART_BLOCK,COCOA
  
  
 ############################################################
@@ -1353,9 +1396,8 @@ resident_settings:
  
   # If true, players can only use beds in plots they personally own.
   deny_bed_use: 'false'
- 
-  # If true, players who join the server for the first time will cause the msg_registration message in the language files to be shown server-wide.
-  is_showing_welcome_message: 'true'
+  # If true, players who join the server for the first time will be informed about their locale, and about Towny translatable system.
+  is_showing_locale_message: 'true'
  
  
 ############################################################
@@ -1447,6 +1489,7 @@ economy:
     # The amount refunded to a town when they unclaim a townblock.
     # Warning: do not set this higher than the cost to claim a townblock.
     # It is advised that you do not set this to the same price as claiming either, otherwise towns will get around using outposts to claim far away.
+    # Optionally, set this to a negative amount if you want towns to pay money to unclaim their land.
     price_claim_townblock_refund: '0.0'
  
     # How much it costs a player to buy extra blocks.
@@ -1542,6 +1585,11 @@ economy:
  
     # The maximum amount of money that can be taken from a balance when using a percent tax, this is the default for all new towns.
     max_town_tax_percent_amount: '10000'
+ 
+    # When true, a nation's capital will pay the nation tax from the capital's town bank.
+    # This feature is a bit redundant because the king can withdraw from both banks anyways,
+    # but it might keep nation's from being deleted for not paying their upkeep.
+    do_nation_capitals_pay_nation_tax: 'false'
  
     # The server's daily charge on each nation. If a nation fails to pay this upkeep
     # all of it's member town are kicked and the Nation is removed.
@@ -1644,32 +1692,6 @@ economy:
       # Does a conquered town which cannot pay the nation tax get deleted?
       does_nation_tax_delete_conquered_towns_that_cannot_pay: 'false'
  
-  plot_type_costs:
- 
-    # Cost to use /plot set shop to change a normal plot to a shop plot.
-    set_commercial: '0.0'
- 
-    # Cost to use /plot set arena to change a normal plot to a arena plot.
-    set_arena: '0.0'
- 
-    # Cost to use /plot set embassy to change a normal plot to a embassy plot.
-    set_embassy: '0.0'
- 
-    # Cost to use /plot set wilds to change a normal plot to a wilds plot.
-    set_wilds: '0.0'
- 
-    # Cost to use /plot set inn to change a normal plot to a inn plot.
-    set_inn: '0.0'
- 
-    # Cost to use /plot set jail to change a normal plot to a jail plot.
-    set_jail: '0.0'
- 
-    # Cost to use /plot set farm to change a normal plot to a farm plot.
-    set_farm: '0.0'
- 
-    # Cost to use /plot set bank to change a normal plot to a bank plot.
-    set_bank: '0.0'
- 
  
 ############################################################
 # +------------------------------------------------------+ #
@@ -1682,12 +1704,107 @@ bank_history:
   # This allows you to modify the style displayed via bankhistory commands.
   book: |-
     {time}
-
     {type} of {amount} {to-from} {name}
-
     Reason: {reason}
-
     Balance: {balance}
+ 
+ 
+############################################################
+# +------------------------------------------------------+ #
+# |                   Town Block Types                   | #
+# |                                                      | #
+# | You may add your own custom townblocks to this       | #
+# | section of the config. Removing the townblocks       | #
+# | supplied by Towny from this configuration is not     | #
+# | recommended.                                         | #
+# |                                                      | #
+# | name: The name used for this townblock, in-game and  | #
+# |    in the database.                                  | #
+# | cost: Cost a player pays to set a townblock to the   | #
+# |    type.                                             | #
+# | tax: The amount a player has to pay city each day to | #
+# |    continue owning the plot. If tax is set to 0, the | #
+# |    towns' plot tax will be used instead.             | #
+# | mapKey: The character that shows on the /towny map   | #
+# |    commands.                                         | #
+# | itemUseIds: If empty, will use values defined in     | #
+# |    protection.item_use_ids. If not empty this defines| #
+# |    what items are considered item_use.               | #
+# | switchIds: If empty, will use values defined in      | #
+# |    protection.switch_ids. If not empty this defines  | #
+# |    what blocks are considered switches in the type.  | #
+# | allowedBlocks: Will make it so players with build or | #
+# |    destroy permissions are only able to affect those | #
+# |    blocks, see the farm type for an example.         | #
+# |                                                      | #
+# +------------------------------------------------------+ #
+############################################################
+ 
+townblocktypes:
+  types:
+  - name: default
+    cost: 0.0
+    tax: 0.0
+    mapKey: +
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: ''
+  - name: shop
+    cost: 0.0
+    tax: 0.0
+    mapKey: C
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: ''
+  - name: arena
+    cost: 0.0
+    tax: 0.0
+    mapKey: A
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: ''
+  - name: embassy
+    cost: 0.0
+    tax: 0.0
+    mapKey: E
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: ''
+  - name: wilds
+    cost: 0.0
+    tax: 0.0
+    mapKey: W
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: GOLD_ORE,IRON_ORE,COAL_ORE,COPPER_ORE,REDSTONE_ORE,EMERALD_ORE,LAPIS_ORE,DIAMOND_ORE,DEEPSLATE_COAL_ORE,DEEPSLATE_IRON_ORE,DEEPSLATE_COPPER_ORE,DEEPSLATE_GOLD_ORE,DEEPSLATE_EMERALD_ORE,DEEPSLATE_REDSTONE_ORE,DEEPSLATE_LAPIS_ORE,DEEPSLATE_DIAMOND_ORE,NETHER_GOLD_ORE,NETHER_QUARTZ_ORE,ANCIENT_DEBRIS,OAK_LOG,SPRUCE_LOG,BIRCH_LOG,JUNGLE_LOG,ACACIA_LOG,DARK_OAK_LOG,CRIMSON_STEM,WARPED_STEM,ACACIA_LEAVES,OAK_LEAVES,DARK_OAK_LEAVES,JUNGLE_LEAVES,BIRCH_LEAVES,SPRUCE_LEAVES,CRIMSON_HYPHAE,WARPED_HYPHAE,ACACIA_SAPLING,BAMBOO_SAPLING,BIRCH_SAPLING,DARK_OAK_SAPLING,JUNGLE_SAPLING,OAK_SAPLING,SPRUCE_SAPLING,TALL_GRASS,BROWN_MUSHROOM,RED_MUSHROOM,CACTUS,ALLIUM,AZURE_BLUET,BLUE_ORCHID,CORNFLOWER,DANDELION,LILAC,LILY_OF_THE_VALLEY,ORANGE_TULIP,OXEYE_DAISY,PEONY,PINK_TULIP,POPPY,RED_TULIP,ROSE_BUSH,SUNFLOWER,WHITE_TULIP,WITHER_ROSE,CRIMSON_FUNGUS,LARGE_FERN,TORCH,LADDER,CLAY,PUMPKIN,GLOWSTONE,VINE,NETHER_WART_BLOCK,COCOA
+  - name: inn
+    cost: 0.0
+    tax: 0.0
+    mapKey: I
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: ''
+  - name: jail
+    cost: 0.0
+    tax: 0.0
+    mapKey: J
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: ''
+  - name: farm
+    cost: 0.0
+    tax: 0.0
+    mapKey: F
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: BAMBOO,BAMBOO_SAPLING,JUNGLE_LOG,JUNGLE_SAPLING,JUNGLE_LEAVES,OAK_LOG,OAK_SAPLING,OAK_LEAVES,BIRCH_LOG,BIRCH_SAPLING,BIRCH_LEAVES,ACACIA_LOG,ACACIA_SAPLING,ACACIA_LEAVES,DARK_OAK_LOG,DARK_OAK_SAPLING,DARK_OAK_LEAVES,SPRUCE_LOG,SPRUCE_SAPLING,SPRUCE_LEAVES,BEETROOTS,COCOA,CHORUS_PLANT,CHORUS_FLOWER,SWEET_BERRY_BUSH,KELP,SEAGRASS,TALL_SEAGRASS,GRASS,TALL_GRASS,FERN,LARGE_FERN,CARROTS,WHEAT,POTATOES,PUMPKIN,PUMPKIN_STEM,ATTACHED_PUMPKIN_STEM,NETHER_WART,COCOA,VINE,MELON,MELON_STEM,ATTACHED_MELON_STEM,SUGAR_CANE,CACTUS,ALLIUM,AZURE_BLUET,BLUE_ORCHID,CORNFLOWER,DANDELION,LILAC,LILY_OF_THE_VALLEY,ORANGE_TULIP,OXEYE_DAISY,PEONY,PINK_TULIP,POPPY,RED_TULIP,ROSE_BUSH,SUNFLOWER,WHITE_TULIP,WITHER_ROSE,CRIMSON_FUNGUS,CRIMSON_STEM,CRIMSON_HYPHAE,CRIMSON_ROOTS,MUSHROOM_STEM,NETHER_WART_BLOCK,BROWN_MUSHROOM,BROWN_MUSHROOM_BLOCK,RED_MUSHROOM,RED_MUSHROOM_BLOCK,SHROOMLIGHT,WARPED_FUNGUS,WARPED_HYPHAE,WARPED_ROOTS,WARPED_STEM,WARPED_WART_BLOCK,WEEPING_VINES_PLANT,WEEPING_VINES,NETHER_SPROUTS,SHEARS
+  - name: bank
+    cost: 0.0
+    tax: 0.0
+    mapKey: B
+    itemUseIds: ''
+    switchIds: ''
+    allowedBlocks: ''
  
  
 ############################################################
@@ -1788,5 +1905,9 @@ town_ruining:
     # If this is true, when a town becomes a ruin they also receive public status,
     # meaning anyone can use /t spawn NAME to teleport to that town.
     ruins_become_public: 'false'
-
+ 
+    # If this is true, when a town becomes a ruin they also become open to join,
+    # meaning any townless player could join the town and reclaim it.
+    # You should expect this to be abused by players who will reclaim a town to prevent someone else reclaiming it.
+    ruins_become_open: 'false'
 ```
