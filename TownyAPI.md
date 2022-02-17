@@ -9,6 +9,7 @@
     * [Checking if a player can build/destroy somewhere](#checking-if-a-player-can-builddestroy-somewhere)
     * [Checking if Towny would prevent PVP damage](#checking-if-towny-would-prevent-pvp-damage)
     * [Adding your own subcommands](#adding-your-own-subcommands)
+    * [Adding your own language strings](#adding-your-own-language-strings)
  * [Some useful events](#some-useful-events)
  * [Towny Action Events](#towny-action-events)
  * [Of use to Shop Plugin developers](#of-use-to-shop-plugin-developers)
@@ -319,7 +320,7 @@ TownyCommandAddonAPI.addSubCommand(CommandType.TOWN, "mycommand", new CustomComm
 
 <details>
 <summary>List of currently available CommandTypes:</summary>
-RESIDENT, RESIDENT_SET, RESIDENT_TOGGLE, NATION, NATION_SET, NATION_TOGGLE, TOWN, TOWN_SET, TOWN_TOGGLE, PLOT, PLOT_SET, PLOT_TOGGLE, TOWNY, TOWNYADMIN, TOWNYADMIN_SET, TOWNYADMIN_TOGGLE, TOWNYWORLD, TOWNYWORLD_SET, TOWNYWORLD_TOGGLE
+RESIDENT, RESIDENT_SET, RESIDENT_TOGGLE, NATION, NATION_SET, NATION_TOGGLE, TOWN, TOWN_SET, TOWN_TOGGLE, PLOT, PLOT_SET, PLOT_TOGGLE, TOWNY, TOWNYADMIN, TOWNYADMIN_RELOAD, TOWNYADMIN_SET, TOWNYADMIN_TOGGLE, TOWNYWORLD, TOWNYWORLD_SET, TOWNYWORLD_TOGGLE
 </details>
 
 Adding your own tab completions is possible too:
@@ -329,6 +330,44 @@ AddonCommand myCommand = new AddonCommand(CommandType.TOWN, "mycommand", new Cus
 myCommand.setTabCompletion(0, Arrays.asList("suggestions", "for", "first", "argument"));
 myCommand.setTabCompletion(1, Arrays.asList("suggestions", "for", "second", "argument"));
 TownyCommandAddonAPI.addSubCommand(myCommand);
+```
+
+### Adding your own language strings
+
+As of version 0.98.0.0, you can inject language strings into Towny, which you can then display to players (in their own locale,) using TownyMessaging.
+
+This is accomplished using Towny's TranslationLoader:
+
+An object which allows a plugin to load language files into Towny's
+translations hashmap. Enabling the given plugin to use Towny's built-in
+messaging and translating so that messages will display in the player's own
+Locale (determined by the client's locale setting.)
+
+Language files should be saved in your plugin's resources\lang\ folder, using
+valid Locale file names ie: en-US.yml, de-DE.yml. Locales which do not appear
+in Minecraft will not be used.
+
+You may opt to provide a global.yml file in your plugin's resources folder,
+which will allow an admin to globally override language strings for all
+locales.
+
+Example: 
+```java
+    Plugin plugin = Towny.getPlugin();                                                     // replace Towny with your plugin's main Class.
+    Path langFolderPath = Paths.get(plugin.getDataFolder().getPath()).resolve("lang");
+    TranslationLoader loader = new TranslationLoader(langFolderPath, plugin, Towny.class); // replace Towny with your plugin's main Class.
+    loader.load();
+    TownyAPI.addTranslations(plugin, loader.getTranslations());
+````
+
+And that's it, your language files will be injected into Towny! You can begin to use them like so:
+
+``` java
+   import com.palmergames.bukkit.towny.object.Translatable;
+   
+   player.sendMessage(Translatable.of("your_language_key_here").forLocale(player));
+   //or
+   TownyMessaging.sendMsg(player, Translatable.of("your_language_key_here"));
 ```
 
 # Some useful events
