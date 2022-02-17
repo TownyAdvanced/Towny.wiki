@@ -284,6 +284,9 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	-   towny.nation.spawn.public : Ability to spawn to unaffilated public nations.
 
 - towny.command.nation.*
+        -   towny.command.nation.default
+            - A collection of nodes for nation sub commands which are given to everyone by default.
+            - Each node doesn't do anything as there are further subcommands with more permission tests.
 	-   towny.command.nation.list
 	    -   towny.command.nation.list.residents
 	    -   towny.command.nation.list.towns
@@ -356,6 +359,10 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.command.towny.map
     -   towny.command.towny.prices
     -   towny.command.towny.top
+        -    towny.command.towny.top.*
+             -    towny.command.towny.top.residents
+             -    towny.command.towny.top.land
+             -    towny.command.towny.top.balance
     -   towny.command.towny.tree
     -   towny.command.towny.time
     -   towny.command.towny.universe
