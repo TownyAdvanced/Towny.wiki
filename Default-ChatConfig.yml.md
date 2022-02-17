@@ -1,9 +1,10 @@
 ```
+ 
 version:
   # This is the current version of Towny.  Please do not edit.
-  version: '0.91'
+  version: '0.95'
   # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: '0.91'
+  last_run_version: '0.95'
  
 ############################################################
 # +------------------------------------------------------+ #
@@ -74,13 +75,17 @@ chatconfigcomments: ''
 channel_formats:
   # This is the format which will be used for GLOBAL chat/channels.
   # This is also the format used when you have modify_chat.enable: true, but use other plugins to handle chat.
-  global: '{channelTag} {worldname}{townytagoverride}{townycolor}{permprefix}{group} {townyprefix}{modplayername}{townypostfix}{permsuffix}&f:{msgcolour} {msg}'
+  global: '{channelTag} {worldname}{townytagoverride}{townycolor}{permprefix}{group}
+    {townyprefix}{modplayername}{townypostfix}{permsuffix}&f:{msgcolour} {msg}'
   # TOWN channel types.
-  town: '{channelTag} {townycolor}{permprefix}{townyprefix}{playername}{townypostfix}{permsuffix}&f:{msgcolour} {msg}'
+  town: '{channelTag} {townycolor}{permprefix}{townyprefix}{playername}{townypostfix}{permsuffix}&f:{msgcolour}
+    {msg}'
   # NATION channel types.
-  nation: '{channelTag} {towntagoverride}{townycolor}{permprefix}{townyprefix}{playername}{townypostfix}{permsuffix}&f:{msgcolour} {msg}'
+  nation: '{channelTag} {towntagoverride}{townycolor}{permprefix}{townyprefix}{playername}{townypostfix}{permsuffix}&f:{msgcolour}
+    {msg}'
   # ALLIANCE channel types.
-  alliance: '{channelTag} {towntagoverride}{townycolor}{permprefix}{townyprefix}{playername}{townypostfix}{permsuffix}&f:{msgcolour} {msg}'
+  alliance: '{channelTag} {towntagoverride}{townycolor}{permprefix}{townyprefix}{playername}{townypostfix}{permsuffix}&f:{msgcolour}
+    {msg}'
   # DEFAULT channel types.
   default: '{channelTag} {permprefix}{playername}{permsuffix}&f:{msgcolour} {msg}'
  
@@ -113,6 +118,6 @@ modify_chat:
   # This allows you to set your alone message.
   alone_message_string: No one in range can hear you or you are alone in this channel.
  
-# If true players will see [Towny] Modes set: general when they log in.
-display_modes_set_on_join: 'true'
+# If true players will see You have joined channel {channel} message on joining the server.
+display_channel_join_message_on_joining_the_server: 'true'
 ```
