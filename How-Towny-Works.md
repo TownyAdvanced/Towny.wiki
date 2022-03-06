@@ -290,7 +290,7 @@ These are read as follows:
 []()How Towny's Wilderness Works
 ==================
 
-Any place that isn't claimed by a Town is Wildnerness. There are build/destroy/switch/itemuse permissions in the wilderness, just like there are in Towns. By default, Towny has these permissions off, except for a list of `unclaimedZoneIgnoreIds` which can be used regardless, (these are things like trees, ores and plants.)
+Any place that isn't claimed by a Town is Wilderness. There are build/destroy/switch/itemuse permissions in the wilderness, just like there are in Towns. By default, Towny has these permissions off, except for a list of `unclaimedZoneIgnoreIds` which can be used regardless, (these are things like trees, ores and plants.)
 
 If you would like to turn on the use of the Wilderness by your players you have three methods:
 
