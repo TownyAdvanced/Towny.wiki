@@ -11,6 +11,7 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Configuring Townyperms.yml and the Roles of the Ranks Within](#configuring-townypermsyml-and-the-roles-of-the-ranks-within)
     -   [Configuring Mayor and King Titles, Town and Nation Names](#configuring-mayor-and-king-titles-town-and-nation-names)
     -   [Configuring town_level and nation_level](#configuring-town_level-and-nation_level)
+-   [How Towny's Wilderness Works](#how-townys-wilderness-works)
 -   [How Towns Grow](#how-towns-grow)
     -   [Starting a Town](#starting-a-town)
     -   [Joining Towns](#joining-towns)
@@ -283,6 +284,25 @@ These are read as follows:
 |`nationTownUpkeepModifier: 1.0`| Joining a nation will lower/raise how much town upkeep your town pays. This multiplier is calculated after all other multipliers have their effect on the town upkeep cost. When set at 1.0, there is no change to upkeep.|
 |`nationZonesSize: 2`| How many plots wide the NationZone is surrounding a town.|
 |`nationBonusOutpostLimit: 2`| How many outposts more that the town can claim on top of it's usual limit.|
+
+------------------------------------------------------------------------
+
+[]()How Towny's Wilderness Works
+==================
+
+Any place that isn't claimed by a Town is Wildnerness. There are build/destroy/switch/itemuse permissions in the wilderness, just like there are in Towns. By default, Towny has these permissions off, except for a list of `unclaimedZoneIgnoreIds` which can be used regardless, (these are things like trees, ores and plants.)
+
+If you would like to turn on the use of the Wilderness by your players you have three methods:
+
+- Using `/ta toggle wildernessuse on`, which will turn on wildernessuse in every Towny world.
+- Using `/tw toggle wildernessuse on`, which will turn on wildernessuse in the world you are standing in.
+- Giving players the `towny.wild.*` permission node, either in the Townyperms.yml's nomad section or in your permission plugin of choice.
+
+You can make your Towny worlds non-claimable using `/tw toggle claimable`. This will allow Towny to provide many services, such as assigning permissions, combat rules, teleports and townychat features, while disallowing the creation of Towns and claiming of land.
+
+You can make Towny ignore your worlds entirely by using `/tw toggle usingtowny`. Towny will ignore this world until the same command is run again.
+
+Towny can revert explosions in the wilderness, both from entities (creepers, tnt,) and from blocks (beds in the nether, respawn anchors in the overworld.) If you want to turn these on or off use the `/tw toggle revertentityexpl` or `/tw toggle revertblockexpl` commands.
 
 ------------------------------------------------------------------------
 
@@ -1178,13 +1198,13 @@ Towny can be turned off in a world in-game. While standing in a world type `/tow
 -   townmobs - Used to turn off mobremoval in all towns. Restricted mobs are listed in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_mob_removal_entities`.
 -   worldmobs - Toggles mobremoval over the entire world. Restricted mobs are listed in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `world_mob_removal_entities`.
 -   wildernessmobs - Toggles mobremoval in the wilderness. Restricted mobs are listed in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `wilderness_mob_removal_entities`.
-
+-   wildernessuse - Toggle the ability to build/destroy/switch/itemuse in the world.
 -   revertunclaim - toggles the revert-on-unclaim setting for that world.
 -   revertentityexpl - toggles the revert-on-explosion (caused by entity explosions) in the wilderness setting for that world.
 -   revertblockexpl - toggles the revert-on-explosion (caused by block explosions) in the wilderness setting for that world.
 -   plotcleardelete - toggles the ability of players to use `/plot clear` in plots they own.
 -   unclaimblockdelete {on|off} - Turns on/off the delete-blocks-on-unclaim feature in the world.
--   warallowed - toggles whether event war is allowed in the world.
+-   warallowed - toggles whether eventwar or siegewar are allowed in the world.
 
 ------------------------------------------------------------------------
 
