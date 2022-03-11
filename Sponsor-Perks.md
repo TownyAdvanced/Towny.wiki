@@ -69,9 +69,9 @@ This list of features may be out-dated, [see the EventWar page on the WarHub.](h
 <details><summary>Click for details</summary>
 
 - **5 War Types:** Riot, Town vs Town, Civil War, Nation vs Nation, World War.
-- **Hyper-configurability:** features individually configurable for each war type.
-- **Explosions-Rollback-In-Town:** Enjoy explosive action in towns without griefing.
+- **Hyper-configurability:** features individually configurable for each war type and over 100 config settings in total.
+- **Explosions-Rollback-In-Town:** Enjoy explosive action in towns without greifing.
 - **JailBreaks, Prisoners-of-war:** Jails play a key aspect in Event War.
-- **Take-over-territory:** Optional take-over of townblocks, towns, nations with/without TownBlockHP war system.
+- **Take-over-territory:** Optional take-over of TownBlocks, towns, nations with/without TownBlockHP war system.
 - **Economy:** Optional economic repercussions.
 </details>
