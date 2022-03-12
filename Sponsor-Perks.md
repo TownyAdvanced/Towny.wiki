@@ -6,7 +6,7 @@ LlmDl
 
 ## TownyCamps
 
-TownyCamps allows a player to place down a campfire in the wilderness which will then "claim" a camp, providing them 1 plot for a configured amount of time.
+TownyCamps allows a town-less player to place down a campfire in the wilderness which will then "claim" a camp, providing them 1 plot for a configured amount of time.
 
 <details><summary>Click for details</summary>
 A town-less player is able to place a campfire in the wilderness to "claim" a chunk of land. They do need the townycamps.campfire permission node. 
@@ -55,6 +55,8 @@ Ruins display an actionbar message when they are entered into.
 Ruins appear on Towny's ASCII map.
 
 Ruins' townblocks which are claimed by a town are removed from the ruin. If a ruin's homeblock is claimed by a town the ruin is removed entirely.
+
+Admins can optionally resurrect deleted towns.
 
 Note: this plugin somewhat assumes you have the revert-on-unclaim feature deactivated. This is not a hard-restriction, but future features will likely mean restoring the ruin would be detrimental.
 </details>
