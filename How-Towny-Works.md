@@ -21,7 +21,7 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Plot Types](#plot-types)
     -   [Outposts](#outposts)
     -   [Buying and Selling Land](#buying-and-selling-land)
-    -   [Preventing areas from being claimed](Preventing-areas-from-being-claimed)
+    -   [Preventing areas from being claimed](#preventing-areas-from-being-claimed)
     -   [Using the Maps](#using-the-maps)
     -   [Plot Regeneration & Unclaimed Plots](#plot-regeneration--unclaimed-plots)
 -   [How Towny Lets Players Protect Their Blocks](#how-towny-lets-players-protect-their-blocks)
