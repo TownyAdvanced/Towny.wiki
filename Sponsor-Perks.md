@@ -77,3 +77,23 @@ This list of features may be out-dated, [see the EventWar page on the WarHub.](h
 - **Take-over-territory:** Optional take-over of TownBlocks, towns, nations with/without TownBlockHP war system.
 - **Economy:** Optional economic repercussions.
 </details>
+
+## TownyRTP
+
+*Helping your new players get a home in a town quick!*
+
+A town-less player is able to use the command `/town rtp` which will teleport them to a random town where they can purchase a for-sale plot.
+
+<details><summary>Click for details</summary>
+
+The Town must be open, public, have plots for sale and the player must be able to afford the plot they're being teleported to.
+
+The player will be limited by Towny's features:
+  - They must be able to pay the spawn cost if the Town has one (public spawn cost.)
+  - They cannot be an outlaw of the Town.
+  - They will be limited by Towny's Teleport Warmups and Cooldowns.
+  - They will be limited by Towny's config's prevent_town_spawn_in settings.
+  
+Additionally, the plugin will throw both a TownSpawnEvent that may be cancelled by other plugins, making this a seamless addition when other plugins are limiting Towny's town spawning.
+TownyRTP also fires it's own TownyRTPEvent if you want to specifically target RTP teleport events.
+</details>
