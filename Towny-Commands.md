@@ -526,16 +526,20 @@
 -----------------
 
 -   /townychat reload - Reloads chatconfig.yml and channels.yml
--   /townchat, /tc
+-   /tc
     -   Put in from of text to speak with members of your town only, or without text afterwards to enter the channel.
--   /nationchat, /nc
+-   /nc
     -   Put in from of text to speak with members of your nation only, or without text afterwards to enter the channel.
--   /global, /g
+-   /ac
+    -   Put in from of text to speak with members of your nation and your nation's allies, or without text afterwards to enter the channel.
+-   /g
     -   Put in from of text to speak in globalchat, or without text afterwards to enter the channel.
+-   /l, /lc
+    -   Put in from of text to speak in localchat, or without text afterwards to enter the channel.
 -   /res set mode reset
     -   Reset chat mode to default chat.
--   /a - admin chat.
--   /m - moderator chat.
+-   /a, /admin - admin chat.
+-   /m, /mod - moderator chat.
 
 <!-- -->
 
