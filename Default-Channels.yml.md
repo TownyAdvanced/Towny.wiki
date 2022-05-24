@@ -98,5 +98,4 @@ Channels:
         messagecolour: '&f'
         permission: 'towny.chat.local'
         range: '100'
-
 ```
