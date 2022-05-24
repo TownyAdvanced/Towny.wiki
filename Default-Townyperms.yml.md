@@ -1,13 +1,22 @@
 ```
 #############################################################################################
 # This file contains custom permission sets which will be assigned to your players          #
-# depending on their current status.                                                        #
+# depending on their current status. This file uses YAML formatting. Do not include tabs    #
+# and be very careful to align the spacing preceding the - symbols. Improperly editing this #
+# file will prevent Towny from loading correctly.                                           #
 #                                                                                           #
-# This is all managed by towny and pushed directly to CraftBukkits SuperPerms.              #
-# These will be in addition to any you manually assign in your specific permission plugin.  #
+# This is all managed by towny and pushed directly to CraftBukkit's SuperPerms.             #
+# These will be give in addition to any you manually assign in your specific permission     #
+# plugin. Note: You do not need to assign any Towny permission nodes to your players in     #
+# your server's permission plugin, ie: LuckPerms.                                           #
 #                                                                                           #
 # You may assign any Permission nodes here, including those from other plugins.             #
-# You may also create any custom ranks you require.                                         #
+#                                                                                           #
+# You may also create any custom ranks you require. Creating ranks can be done using the    #
+# /ta townyperms townrank addrank [name] or by carefully editing this file.                 #
+# You can add permission to a rank/group using the                                          #
+# /ta townyperms group [name] addperm [node] command.                                       #
+#                                                                                           #
 # You may change the names of any of the ranks except: nomad, default, mayor, king, ranks.  #
 #                                                                                           #
 # If you want to, you can negate permissions nodes from nodes by doing the following:       #
@@ -15,10 +24,10 @@
 #    - towny.command.plot.*                                                                 #
 #    - -towny.command.plot.set.jail                                                         #
 # In this example the user is given full rights to all of the /plot command nodes,          #
-# but has had their ability to set a plot to a Jail plot type.                              #
+# but has had their ability to set a plot to a Jail plot type disabled.                     #
 #############################################################################################
- 
- 
+  
+  
 # The 'nomad' permissions are given to all players in all Towny worlds, townless and players who are part of a town.
 nomad:
 - towny.command.towny.map
@@ -48,10 +57,10 @@ nomad:
 - towny.town.spawn.public
 - towny.chat.general
 - towny.command.towny.war.hud
- 
+  
 # This section of permissions covers players who are members of a town.
 towns:
- 
+  
   # 'default' is the permission set which is auto assigned to any normal town member.
   default:
   - towny.command.resident.*
@@ -68,7 +77,7 @@ towns:
   - towny.command.town.reclaim
   - towny.town.spawn.town
   - towny.chat.town
- 
+  
   # Mayors get these permissions in addition to the default set.
   mayor:
   - towny.tax_exempt
@@ -80,11 +89,11 @@ towns:
   - towny.outlaw.jailer
   - towny.command.nation.join
   - towny.command.nation.leave
- 
+  
   # Ranks contain additional permissions residents will be
   # granted if they are assigned that specific rank.
   ranks:
- 
+  
     # assistants are able to grant VIP and helper rank.
     assistant:
     - towny.tax_exempt
@@ -98,23 +107,25 @@ towns:
     - towny.outlaw.jailer
     helper:
     - towny.claimed.townowned.switch.*
- 
+  
     # Currently only an example rank holder with no extra permissions.
     donator:
     - foo.bar
- 
+  
     # Currently only an example rank holder with no extra permissions.
     vip:
     - foo.bar
- 
+  
     # Sheriff rank is able to jail other town members.
     sheriff:
-    - towny.command.town.toggle.jail
+    - towny.command.town.jail
+    - towny.command.town.unjail
+    - towny.command.town.jail.list
     - towny.outlaw.jailer
- 
+  
 # This section of permissions covers players who are members of any town in a nation.
 nations:
- 
+  
   # All nation members get these permissions.
   default:
   - towny.command.nation.online
@@ -126,7 +137,7 @@ nations:
   - towny.town.spawn.ally
   - towny.chat.nation
   - towny.chat.alliance
- 
+  
   # Kings get these permissions in addition to the default set.
   king:
   - towny.command.nation.*
