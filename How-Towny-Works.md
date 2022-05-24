@@ -7,11 +7,10 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Mayors](#mayors)
     -   [Outlaws](#outlaws)
     -   [Nations](#nations)
-    -   [Kings](#kings)
+    -   [Nation Leaders](#nation-leaders)
     -   [Configuring Townyperms.yml and the Roles of the Ranks Within](#configuring-townypermsyml-and-the-roles-of-the-ranks-within)
-    -   [Configuring Mayor and King Titles, Town and Nation Names](#configuring-mayor-and-king-titles-town-and-nation-names)
+    -   [Configuring Mayor and Nation leader Titles, Town and Nation Names](#configuring-mayor-and-nation-leader-titles-town-and-nation-names)
     -   [Configuring town_level and nation_level](#configuring-town_level-and-nation_level)
--   [How Towny's Wilderness Works](#how-townys-wilderness-works)
 -   [How Towns Grow](#how-towns-grow)
     -   [Starting a Town](#starting-a-town)
     -   [Joining Towns](#joining-towns)
@@ -38,7 +37,7 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Townychat.jar](#townychatjar)
     -   [Chatconfig.yml](#chatconfigyml)
     -   [Chat Channels](#chat_channels)
-    -   [Kings' minions' prefixes and suffixes](##kings-minions-prefixes-and-suffixes)
+    -   [Nation Leaders' minions' prefixes and suffixes](##nation-leaders-minions-prefixes-and-suffixes)
     -   [Spying on chat channels](#spying-on-chat-channels)
 -   [Multiworld](#multiworld)
     -   [World Toggles](#world-toggles)
@@ -130,7 +129,7 @@ As of Towny 0.96.4.0 you can optionally have outlaws teleport away from the town
 []()Nations
 -----------
 <p><a href="https://www.youtube.com/watch?v=A8DD8050SUI"><img alt="Click here for Major Graft's Towns & Nations Video" src="https://img.youtube.com/vi/A8DD8050SUI/0.jpg" align=right height="200"></a>
-A nation is a collection of towns (or just one town) with one town as the capital. The mayor of that capital is the king. A nation can join the war event, as well as ally other nations. A nation also has it's own bank. It can also tax the towns that belong to it. 
+A nation is a collection of towns (or just one town) with one town as the capital. The mayor of that capital is the nation leader. A nation can join the war event, as well as ally other nations. A nation also has it's own bank. It can also tax the towns that belong to it. 
 
 Nations can also have a spawn reached using `/nation spawn` which if the nation is considered 'Public' can be reached by nearly any non-enemy players. The nation spawn can be restricted to the capital in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_nation_settings.capital_spawn` otherwise the spawn point can be anywhere in the nation. 
 
@@ -151,12 +150,12 @@ Nations can grant many perks to their towns which can increase as the nation pop
 -   Larger surrounding NationZones.
 -   An increased outpost limit.
 
-[]()Kings
+[]()Nation Leaders
 ---------
 
-Kings lead Nations and are the mayor of the capital city. Kings have their permission nodes configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml. Kings can decide which ranks their residents fall into, in their nation. This can be a Nation Assistant or any other custom ranks created by the server admin in the townyperms.yml file. Kings can see the available ranks using `/nation ranklist` command. Players are ranked using `/nation rank {add|remove} {playername} {rankname}`. A player can have more than one rank assigned, allowing admins to create diverse nation-roles such as bankers, inviters for the king to choose for their trusted residents. 
+Nation Leaders lead Nations and are the mayor of the capital city. Leaders have their permission nodes configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml. Leaders can decide which ranks their residents fall into, in their nation. This can be a Nation Assistant or any other custom ranks created by the server admin in the townyperms.yml file. Leaders can see the available ranks using `/nation ranklist` command. Players are ranked using `/nation rank {add|remove} {playername} {rankname}`. A player can have more than one rank assigned, allowing admins to create diverse nation-roles such as bankers, inviters for the leader to choose for their trusted residents. 
 
-Kings have the ability to set titles (prefixes) and surnames (postfixes) to the residents of the towns they have in their nation. This is done with:
+Leaders have the ability to set titles (prefixes) and surnames (postfixes) to the residents of the towns they have in their nation. This is done with:
 
 -   `/nation set title {name} titlegoeshere`
 -   `/nation set surname {name} surnamegoeshere`
@@ -185,10 +184,10 @@ A resident of a town can see the ranks within their town using `/town ranklist`.
 
 As of Towny 0.97.1.0 admins are able to edit the townyperms.yml ingame using the `/ta townyperms` command. See `/ta townyperms ?` for commands and information.
 
-[]()Configuring Mayor and King Titles, Town and Nation Names
+[]()Configuring Mayor and Nation Leader Titles, Town and Nation Names
 ------------------------------------------------------------
 
-Towny gives you the ability to customize the naming scheme applied to Mayors, Kings, Towns, Capital Cities and Nations. This is done with two sections in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) 
+Towny gives you the ability to customize the naming scheme applied to Mayors, Nation Leaders, Towns, Capital Cities and Nations. This is done with two sections in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) 
 
 []()Configuring town_level and nation_level
 ------------------------------------------------------------
@@ -284,25 +283,6 @@ These are read as follows:
 |`nationTownUpkeepModifier: 1.0`| Joining a nation will lower/raise how much town upkeep your town pays. This multiplier is calculated after all other multipliers have their effect on the town upkeep cost. When set at 1.0, there is no change to upkeep.|
 |`nationZonesSize: 2`| How many plots wide the NationZone is surrounding a town.|
 |`nationBonusOutpostLimit: 2`| How many outposts more that the town can claim on top of it's usual limit.|
-
-------------------------------------------------------------------------
-
-[]()How Towny's Wilderness Works
-==================
-
-Any place that isn't claimed by a Town is Wilderness. There are build/destroy/switch/itemuse permissions in the wilderness, just like there are in Towns. By default, Towny has these permissions off, except for a list of `unclaimedZoneIgnoreIds` which can be used regardless, (these are things like trees, ores and plants.)
-
-If you would like to turn on the use of the Wilderness by your players you have three methods:
-
-- Using `/ta toggle wildernessuse on`, which will turn on wildernessuse in every Towny world.
-- Using `/tw toggle wildernessuse on`, which will turn on wildernessuse in the world you are standing in.
-- Giving players the `towny.wild.*` permission node, either in the Townyperms.yml's nomad section or in your permission plugin of choice.
-
-You can make your Towny worlds non-claimable using `/tw toggle claimable`. This will allow Towny to provide many services, such as assigning permissions, combat rules, teleports and townychat features, while disallowing the creation of Towns and claiming of land.
-
-You can make Towny ignore your worlds entirely by using `/tw toggle usingtowny`. Towny will ignore this world until the same command is run again.
-
-Towny can revert explosions in the wilderness, both from entities (creepers, tnt,) and from blocks (beds in the nether, respawn anchors in the overworld.) If you want to turn these on or off use the `/tw toggle revertentityexpl` or `/tw toggle revertblockexpl` commands.
 
 ------------------------------------------------------------------------
 
@@ -946,10 +926,10 @@ As of 0.97.3.0 a nation can be charged upkeep per-plot, using the `economy.daily
 []()Town and Nation Banks
 -------------------------
 
-Towns and Nations both have banks, to which any resident can deposit money but only town mayors and nation kings (and assistants) can withdraw from. Any money collected via taxes is deposited to the nation/town bank. When a town needs money, to claim a townblock or an outpost, it is taken from the townbank. Since mayors and kings can deposit money to their respective banks, some servers will find that mayors and kings shield their wealth from plugins that take a players money for dying from pvp combat. To prevent townbanks from being exploited an admin can use two options:
+Towns and Nations both have banks, to which any resident can deposit money but only town mayors and nation leaders (and assistants) can withdraw from. Any money collected via taxes is deposited to the nation/town bank. When a town needs money, to claim a townblock or an outpost, it is taken from the townbank. Since mayors and nation leaders can deposit money to their respective banks, some servers will find that mayors and nation leaders shield their wealth from plugins that take a players money for dying from pvp combat. To prevent townbanks from being exploited an admin can use two options:
 
 -   Admins can set a cap on a town/nation banks at `town_bank_cap` and `nation_bank_cap` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
--   Admins can use '/ta toggle withdraw' to prevent mayors and kings from removing money from their bank.
+-   Admins can use '/ta toggle withdraw' to prevent mayors and nation leaders from removing money from their bank.
 
 As of Towny 0.82.0.0 and on-wards the cap on banks is a hard cap and does not allow any money to be added to the town/nation banks if it would put the bank over the limit. This does not remove money from town/nation banks which are already over the limit.
 
@@ -1083,7 +1063,7 @@ These are the pieces which can be used to make the Channel_format lines.
   {townyprefix} - Towny resident title, or townynameprefix if no title exists
   {townypostfix} - Towny resident surname, or townynamepostfix if no surname exists
    
-  {townycolor} - Towny name colour for king/mayor/resident
+  {townycolor} - Towny name colour for nation leader/mayor/resident
   {group} - Players group name pulled from your permissions plugin
   {permprefix} - Permission group prefix
   {permsuffix} - Permission group suffix.
@@ -1098,7 +1078,7 @@ These are the pieces which can be used to make the Channel_format lines.
   {msgcolour} - Defined in the channels entry in Channels.yml
 ```
 
-Message spam control is set at spam_time: 0.5 The channel_formats section determines what each chat channel will look like. The tag_formats section determines what the tags will appear as. The colour section determines colours applied with {townycolor} for mayors, kings and residents. The modify_chat section is where you can disable all chat additions from Towny. You can also set per_world to true if you'd like to use the worlds: section to change chat lines' channels on a per-world basis.
+Message spam control is set at spam_time: 0.5 The channel_formats section determines what each chat channel will look like. The tag_formats section determines what the tags will appear as. The colour section determines colours applied with {townycolor} for mayors, nation leaders and residents. The modify_chat section is where you can disable all chat additions from Towny. You can also set per_world to true if you'd like to use the worlds: section to change chat lines' channels on a per-world basis.
 
 []()Chat Channels
 -----------------
@@ -1158,10 +1138,10 @@ Using the info|option|meta nodes provided by GroupManger, PEX and bPermissions i
                       towny_default_modes: 'admin'
 ```
 
-[]()Kings' minions' prefixes and suffixes
+[]()Nation Leaders' minions' prefixes and suffixes
 -----------------------------------------
 
-Kings of nations can use two commands to change the displayed chat names of their minions:
+Leaders of nations can use two commands to change the displayed chat names of their minions:
 
 -   `/nation set title {resident} {text of prefix} `
     -   Adds a prefix to the player.
@@ -1198,13 +1178,13 @@ Towny can be turned off in a world in-game. While standing in a world type `/tow
 -   townmobs - Used to turn off mobremoval in all towns. Restricted mobs are listed in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_mob_removal_entities`.
 -   worldmobs - Toggles mobremoval over the entire world. Restricted mobs are listed in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `world_mob_removal_entities`.
 -   wildernessmobs - Toggles mobremoval in the wilderness. Restricted mobs are listed in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `wilderness_mob_removal_entities`.
--   wildernessuse - Toggle the ability to build/destroy/switch/itemuse in the world.
+
 -   revertunclaim - toggles the revert-on-unclaim setting for that world.
 -   revertentityexpl - toggles the revert-on-explosion (caused by entity explosions) in the wilderness setting for that world.
 -   revertblockexpl - toggles the revert-on-explosion (caused by block explosions) in the wilderness setting for that world.
 -   plotcleardelete - toggles the ability of players to use `/plot clear` in plots they own.
 -   unclaimblockdelete {on|off} - Turns on/off the delete-blocks-on-unclaim feature in the world.
--   warallowed - toggles whether eventwar or siegewar are allowed in the world.
+-   warallowed - toggles whether event war is allowed in the world.
 
 ------------------------------------------------------------------------
 
