@@ -139,6 +139,7 @@
         -   townclaim - Turns on mode where /town claim is automatically used when moving across plot borders.
         -   plotborder - Turns on smokey plot-border view. Border shows when players cross to different townblocks.
         -   constantplotborder - Turns on smokey plot-border view. Border doesn't disappear.
+        -   bordertitles - Turns on/off the Title messages seen when entering/leaving town, when using_titles is true in the config.
         -   spy - Admins can turn on chat-channel spying.
         -   ignoreplots - Turns on/off plot notifications in town.
         -   reset - This turns off all modes that are active.
@@ -399,6 +400,7 @@
     -   unruin - Un-ruins a ruined town.
     -   merge {townname} - Send a merge request to the other town.
     -   forcemerge [townname] - Forcefully merges the 2nd town into the first, without a confirmation.
+    -   checkoutposts - Checks the outpost spawns of a single town, removing any that aren't within the town.
 
   - nation {nationname}
     -   add {town} - Admin command to invite/add a town to a nation.
@@ -455,6 +457,7 @@
     - lang - Reloads the language file.    
   - backup - Creates a backup.
   - checkperm {player} {node} - Quick test of whether a player has a permission node.
+  - checkoutposts - Checks all the towns on the server for invalid outposts spawns, removing any that aren't within the town.
   - newday - Causes a new day to happen, this does not stop the next new day from happening when it was already scheduled.
   - unclaim
     -   rect {radius} - Admin command to unclaim an area.
