@@ -107,6 +107,15 @@ _Introduced as of v0.98.0.0_
 - `%townyadvanced_is_town_public%` - Shows (Public) lang string when the player's town is public.
 - `%townyadvanced_is_town_open%` - Shows (Open) lang string when the player's town is open. 
 
+_Introduced as of v0.98.2.0_
+- `%townyadvanced_time_until_new_day_hours_raw%` - Display the raw number of hours until new day.
+- `%townyadvanced_time_until_new_day_minutes_raw%` - Display the raw number of minutesuntil new day.
+- `%townyadvanced_time_until_new_day_seconds_raw%` - Display the raw number of seconds until new day.
+- `%townyadvanced_time_until_new_day_formatted%` - Display the amount of time until a new day, formatted and translated.
+- `%townyadvanced_time_until_new_day_hours_formatted%` - Display the amount of hours until a new day, formatted and translated.
+- `%townyadvanced_time_until_new_day_minutes_formatted%` - Display the amount of minutes until a new day, formatted and translated.
+- `%townyadvanced_time_until_new_day_seconds_formatted%` - Display the amount of seconds until a new day, formatted and translated.
+
 </details>
 
 <details>
@@ -177,6 +186,14 @@ _Introduced as of v0.98.0.0_
 - `%townyadvanced_is_nation_peaceful%` - If the player has a nation which is peaceful the language string "status_town_title_peaceful" will be shown: "&b(Peaceful)".
 - `%townyadvanced_nation_board%` - Displays a player's nation's board message.
 
+#### New Day-related:
+- `%townyadvanced_time_until_new_day_hours_raw%` - Display the raw number of hours until new day.
+- `%townyadvanced_time_until_new_day_minutes_raw%` - Display the raw number of minutesuntil new day.
+- `%townyadvanced_time_until_new_day_seconds_raw%` - Display the raw number of seconds until new day.
+- `%townyadvanced_time_until_new_day_formatted%` - Display the amount of time until a new day, formatted and translated.
+- `%townyadvanced_time_until_new_day_hours_formatted%` - Display the amount of hours until a new day, formatted and translated.
+- `%townyadvanced_time_until_new_day_minutes_formatted%` - Display the amount of minutes until a new day, formatted and translated.
+- `%townyadvanced_time_until_new_day_seconds_formatted%` - Display the amount of seconds until a new day, formatted and translated.
 
 #### Money:
 - `%townyadvanced_town_balance%` - Displays town bank value.
