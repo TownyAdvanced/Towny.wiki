@@ -37,7 +37,7 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Townychat.jar](#townychatjar)
     -   [Chatconfig.yml](#chatconfigyml)
     -   [Chat Channels](#chat_channels)
-    -   [Nation Leaders' minions' prefixes and suffixes](##nation-leaders-minions-prefixes-and-suffixes)
+    -   [Nation Leaders' minions' prefixes and suffixes](#nation-leaders-minions-prefixes-and-suffixes)
     -   [Spying on chat channels](#spying-on-chat-channels)
 -   [Multiworld](#multiworld)
     -   [World Toggles](#world-toggles)
