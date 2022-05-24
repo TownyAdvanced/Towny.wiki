@@ -54,6 +54,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.town.delete
         -   towny.command.townyadmin.town.rename
         -   towny.command.townyadmin.town.bankhistory
+        -   towny.command.townyadmin.town.checkoutposts
         -   towny.admin.spawn
             -   towny.command.townyadmin.town.spawn.freecharge
     -   towny.command.townyadmin.nation.* - Allows a player to use '/ta nation add/kick'
@@ -80,7 +81,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.command.townyadmin.newday - Run a new day event for taxes.
     -   towny.command.townyadmin.purge - Remove old resident files 'ta purge 30'
     -   towny.command.townyadmin.unclaim - Unclaims the plot you are standing in.
-    -   towny.command.townyadmin.resident.delete - Deletes a specific resident '/ta res delete {name}'
+    -   towny.command.townyadmin.resident.delete - Deletes a specific resident '/ta res delete {name}'.
+    -   towny.command.townyadmin.checkoutposts - Allows the use of `/ta checkoutposts`.
 
 -   towny.claimed.* : User can build/destroy/switch/item_use in all towns. **This node should be given to moderator ranks only in most cases.**
     > This node should only be given to server staff/moderators/admins. It should not be put into the townyperms.yml
@@ -112,6 +114,13 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   Toggle perms and plot settings on any plot in the town.
         -   Put plots up for sale and take them down again.
         -   Mayors and Assistants can still set plots for sale without the node.
+    -   towny.command.plot.asmayorinunowned - Meanth for an assistant-like rank, allowing them permission to complete mayor-like tasks, but only in town-owned plots with no resident owning said plots.
+        - These tasks include:
+            -    managing plot groups,
+	    -    putting plots for sale, not for sale,
+	    -    altering jail cells,
+	    -    using /plot perm add|remove,
+            -    using /plot trust add|remove
     -   towny.command.plot.claim
     -   towny.command.plot.unclaim
     -   towny.command.plot.notforsale
