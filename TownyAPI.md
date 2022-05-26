@@ -46,7 +46,7 @@ The builds of Towny beyond version 0.94.0.12 are available on Maven.
 	<dependency>
 	    <groupId>com.github.TownyAdvanced</groupId>
 	    <artifactId>towny</artifactId>
-	    <version>0.98.1.0</version>
+	    <version>0.98.2.0</version>
 	    <scope>provided</scope>
 	</dependency>
   </dependencies>  
@@ -59,7 +59,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.TownyAdvanced:Towny:0.98.1.0'
+    compileOnly 'com.github.TownyAdvanced:Towny:0.98.2.0'
 }
 
 ```
@@ -81,7 +81,7 @@ As of Towny 0.97.5.7, Towny's has been available at Glare's repo.
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>towny</artifactId>
-      <version>0.98.1.0</version>
+      <version>0.98.2.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
@@ -95,7 +95,7 @@ repositories {
     }
 
 dependencies {
-    compileOnly 'com.palmergames.bukkit.towny:towny:0.98.1.0'
+    compileOnly 'com.palmergames.bukkit.towny:towny:0.98.2.0'
 }
 
 ```
@@ -142,7 +142,7 @@ After you've configured your settings.xml file above you may enter the text belo
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>Towny</artifactId>
-      <version>0.98.0.0</version>
+      <version>0.98.1.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>  
