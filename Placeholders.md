@@ -118,10 +118,10 @@ _Introduced as of v0.98.2.0_
 
 </details>
 
-<details>
+<details open>
 <summary> Available Tags in Order of Type</summary>
 
-#### Town&Nation Prefixes/Tags
+#### Town & Nation Prefixes/Tags
 - `%townyadvanced_town%` - Displays town name (if they have one.)
 - `%townyadvanced_town_formatted%` - Displays long-form town name (if they have one.)
 - `%townyadvanced_town_tag%` - Displays town tag (if they have one.)
