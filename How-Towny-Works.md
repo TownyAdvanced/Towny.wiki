@@ -1,4 +1,4 @@
-Use this page to learn how Towny works, how various settings affect the gameplay, what you can do to customize Towny to your liking.
+Use this page to learn how Towny works, how various settings affect the game play, what you can do to customize Towny to your liking.
 
 -   [The Hierarchy](#the-hierarchy)
     -   [Nomads](#nomads)
@@ -8,7 +8,6 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Outlaws](#outlaws)
     -   [Nations](#nations)
     -   [Nation Leaders](#nation-leaders)
-    -   [Configuring Townyperms.yml and the Roles of the Ranks Within](#configuring-townypermsyml-and-the-roles-of-the-ranks-within)
     -   [Configuring Mayor and Nation leader Titles, Town and Nation Names](#configuring-mayor-and-nation-leader-titles-town-and-nation-names)
     -   [Configuring town_level and nation_level](#configuring-town_level-and-nation_level)
 -   [How Towns Grow](#how-towns-grow)
@@ -32,6 +31,7 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Town and Nation Banks](#town-and-nation-banks)
     -   [Town Bankruptcy](#town-bankruptcy)
 -   [Town Ruins](#town-ruins)
+-   [Towny War](#towny-war)
 -   [Chat](#chat)
     -   [PlaceholderAPI Support](#placeholderapi-support)
     -   [Townychat.jar](#townychatjar)
@@ -41,10 +41,11 @@ Use this page to learn how Towny works, how various settings affect the gameplay
     -   [Spying on chat channels](#spying-on-chat-channels)
 -   [Multiworld](#multiworld)
     -   [World Toggles](#world-toggles)
+-   [Permission Nodes](#permission-nodes)
+    -   [Configuring Townyperms.yml and the Roles of the Ranks Within](#configuring-townypermsyml-and-the-roles-of-the-ranks-within)
 -   [Multi Language](#multi-language)
--   [Towny War](#towny-war)
 -   [Towny Regex Settings](#towny-regex-settings)
--   [Using SQL instead of Flatfile](#using-sql-instead-of-flatfile)
+-   [Towny's Database](#townys-database)
     -   [Configuring SQL](#configuring-sql)
     -   [Converting Flatfile to SQL](#converting-flatfile-to-sql)
     -   [Converting SQL to Flatfile](#converting-sql-to-flatfile)
@@ -161,28 +162,6 @@ Leaders have the ability to set titles (prefixes) and surnames (postfixes) to th
 -   `/nation set surname {name} surnamegoeshere`
 
 Typing the commands with nothing after the player's name resets the title or surname to blank.
-
-[]()Configuring Townyperms.yml and the Roles of the Ranks Within
-----------------------------------------------------------------
-
-As of Towny 0.82.0.0 Towny has a permission configuration file, [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml, located in the towny\settings\ folder. This system pushes permissions directly to Bukkit and works along side all other perms plugins. It allows you to define sets of permissions based upon a players status (nomad/resident/mayor/king). You can also assign additional permissions based upon any assigned town/nation ranks (assistant/vip etc). This system is not limited to Towny permission nodes. You can assign any permissions for any plugins in its groups. This file allows admins to decide what each player-rank can do. Some ranks are assigned automatically:
-
--   Players without towns are Nomads.
--   Players in towns are Residents.
--   Owners of towns are Mayors.
--   Owners of nations are Kings.
-
-Some ranks are assigned by Mayors or Kings, and supplement the ranks the players already have:
-
--   Mayors can make a resident a Town Assistant.
--   Kings can make a resident a Nation Assistant.
--   Mayors and kings can grant admin-created ranks, allowing for diverse customization.
-    -   A player can attain many Supplemental ranks from their mayor or king, allowing for diverse nation/town-roles.
-    -   Examples of this would be town-builders, town-bankers, nation-bankers, town-inviters, etc.
-
-A resident of a town can see the ranks within their town using `/town ranklist`. A mayor can use `/town rank {add|remove} {playername} {rankname}` to give a player a new rank within their town. A king can use `/nation rank {add|remove} {playername} {rankname}` to give a player a new rank within their nation.
-
-As of Towny 0.97.1.0 admins are able to edit the townyperms.yml ingame using the `/ta townyperms` command. See `/ta townyperms ?` for commands and information.
 
 []()Configuring Mayor and Nation Leader Titles, Town and Nation Names
 ------------------------------------------------------------
@@ -998,6 +977,12 @@ Town reclaiming is enabled in the [config.yml](https://github.com/TownyAdvanced/
 
 Town reclamation can be limited to only be allowed after an amount of time has passed, configured at `town_ruining.town_ruins.min_duration_hours` which by default is set to 4 hours.
   
+------------------------------------------------------------------------
+
+[]()Towny War
+=============
+
+There are a number of war systems available as add-ons to Towny, check them out at the [War Hub.](https://townyadvanced.github.io/wars.html)
 
 
 ------------------------------------------------------------------------
@@ -1188,6 +1173,41 @@ Towny can be turned off in a world in-game. While standing in a world type `/tow
 
 ------------------------------------------------------------------------
 
+[]()Permission Nodes
+==============
+
+Towny has a permission plugin built-in, called TownyPerms. This system is configured in the `towny\settings\townyperms.yml` file. Permission nodes are given out based on a player's role.
+
+Towny will give out these permission nodes to all players based on their roles and ranks, **as long as they are in a world with Towny turned on.** 
+
+If you're going to have a resource world with no claims, instead of turning Towny off in the world (using `/tw toggle usingtowny`,) make the world unclaimable (using `/tw toggle claimable`.) This will ensure that player will still receive permissions from TownyPerms while being unable to claim land in your resource world(s).
+
+If you're curious about what permission nodes are part of TownyPerms you can check out the [Permission Nodes](https://github.com/TownyAdvanced/Towny/wiki/Towny-Permission-Nodes) wiki page.
+
+[]()Configuring Townyperms.yml and the Roles of the Ranks Within
+----------------------------------------------------------------
+
+This system pushes permissions directly to Bukkit and works along side all other perms plugins. It allows you to define sets of permissions based upon a players status (nomad/resident/mayor/king). You can also assign additional permissions based upon any assigned town/nation ranks (assistant/vip etc). This system is not limited to Towny permission nodes. You can assign any permissions for any plugins in its groups. This file allows admins to decide what each player-rank can do. Some ranks are assigned automatically:
+
+-   Players without towns are Nomads.
+-   Players in towns are Residents.
+-   Owners of towns are Mayors.
+-   Owners of nations are Kings.
+
+Some ranks are assigned by Mayors or Kings, and supplement the ranks the players already have:
+
+-   Mayors can make a resident a Town Assistant.
+-   Kings can make a resident a Nation Assistant.
+-   Mayors and kings can grant admin-created ranks, allowing for diverse customization.
+    -   A player can attain many Supplemental ranks from their mayor or king, allowing for diverse nation/town-roles.
+    -   Examples of this would be town-builders, town-bankers, nation-bankers, town-inviters, etc.
+
+A resident of a town can see the ranks within their town using `/town ranklist`. A mayor can use `/town rank {add|remove} {playername} {rankname}` to give a player a new rank within their town. A king can use `/nation rank {add|remove} {playername} {rankname}` to give a player a new rank within their nation.
+
+As of Towny 0.97.1.0 admins are able to edit the townyperms.yml ingame using the `/ta townyperms` command. See `/ta townyperms ?` for commands and information.
+
+------------------------------------------------------------------------
+
 []()Multi Language
 ==============
 
@@ -1205,12 +1225,6 @@ Server admins can override the default language files in a number of ways:
 
 Important: Making any changes to the files in the `towny\settings\lang\reference\` folder will have no effect in-game.
 
-------------------------------------------------------------------------
-
-[]()Towny War
-=============
-
-There are a number of war systems available as add-ons to Towny, check them out at the [War Hub.](https://townyadvanced.github.io/wars.html)
 
 ------------------------------------------------------------------------
 
@@ -1242,7 +1256,7 @@ As of Towny 0.97.2.0, Towny will automatically rename towns and nations which ha
 
 ------------------------------------------------------------------------
 
-[]()Using SQL instead of Flatfile
+[]()Towny's Database
 =================================
 
 As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfile.
