@@ -29,6 +29,8 @@ Read the steps here carefully and you'll save yourself a lot of head-scratching 
 
 As of Towny 0.97.2.0 you can take advantage of the `/ta install` command.
 
+In order to use this command you will either have to be OP, or have either permission nodes: `towny.admin` or `towny.command.townyadmin.install`.
+
 Using the command will prompt the admin who ran it to answer how they want the following settings configured. If you use this command you will not have to run the individual commands found later in this install guide.
 
 - Whether the wilderness should be usable.
