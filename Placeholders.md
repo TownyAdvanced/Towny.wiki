@@ -116,6 +116,14 @@ _Introduced as of v0.98.2.0_
 - `%townyadvanced_time_until_new_day_minutes_formatted%` - Display the amount of minutes until a new day, formatted and translated.
 - `%townyadvanced_time_until_new_day_seconds_formatted%` - Display the amount of seconds until a new day, formatted and translated.
 
+_Introduced as of v0.98.3.0_
+- `%townyadvanced_town_creation_cost%` - Shows the cost of a town.
+- `%townyadvanced_nation_creation_cost%` - Shows the cost of a nation.
+- `%townyadvanced_number_of_towns_in_server%` - Shows the number of Towns on the server.
+- `%townyadvanced_number_of_neutral_towns_in_server%` - Shows the number of neutral Towns on the server.
+- `%townyadvanced_number_of_towns_in_world%` - Shows the number of Towns with homeblocks in the same world as the player.
+- `%townyadvanced_number_of_neutral_towns_in_world%` - Shows the number of neutral Towns with homeblocks in the same world as the player.
+
 </details>
 
 <details open>
@@ -202,6 +210,8 @@ _Introduced as of v0.98.2.0_
 - `%townyadvanced_daily_nation_upkeep%` - Shows nation's upkeep cost.
 - `%townyadvanced_daily_town_tax%` - Displays the daily tax charged by the town on the residents.
 - `%townyadvanced_daily_nation_tax%` - Displays the daily tax charged by the nation on the towns.
+- `%townyadvanced_town_creation_cost%` - Shows the cost of a town.
+- `%townyadvanced_nation_creation_cost%` - Shows the cost of a nation.
 
 #### Location:
 - `%townyadvanced_player_plot_type%` - Display the townblock's type at the resident's location (ex: shop), or "" if none.
@@ -220,6 +230,10 @@ _Introduced as of v0.98.2.0_
 - `%townyadvanced_player_location_nation_board%` - Displays the board message of the nation where the player is stood.
 - `%townyadvanced_player_location_plotgroup_name%`- Shows the PlotGroup name if the player location has a PlotGroup.
 - `%townyadvanced_player_location_plot_forsale%` - Shows For Sale lang string when a plot is for sale.
+- `%townyadvanced_number_of_towns_in_server%` - Shows the number of Towns on the server.
+- `%townyadvanced_number_of_neutral_towns_in_server%` - Shows the number of neutral Towns on the server.
+- `%townyadvanced_number_of_towns_in_world%` - Shows the number of Towns with homeblocks in the same world as the player.
+- `%townyadvanced_number_of_neutral_towns_in_world%` - Shows the number of neutral Towns with homeblocks in the same world as the player.
 
 #### Relational:
 - `%rel_townyadvanced_color%` - Applies the colour codes set in the config.yml's new papi_relational_formatting section, used in TAB and other plugins which can do Relational placeholders.
