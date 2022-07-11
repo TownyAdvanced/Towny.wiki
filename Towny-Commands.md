@@ -226,7 +226,6 @@
         -   mapcolor {color} - Sets a town's mapcolor seen in the dynmap.
         -   name {name} - Change your town's name.
         -   outpost - Resets the outpost's spawn point to the player location. Must be used in an existing outpost plot.
-        -   jail - Resets a jail plot's spawn to current position within a jail plot.
         -   perm
             -   {on/off} - Edits the perm line on the town screen. [See here for details.](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms)
             -   {resident/ally/outsider} {on/off}
