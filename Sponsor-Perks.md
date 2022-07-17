@@ -97,3 +97,15 @@ The player will be limited by Towny's features:
 Additionally, the plugin will throw both a TownSpawnEvent that may be cancelled by other plugins, making this a seamless addition when other plugins are limiting Towny's town spawning.
 TownyRTP also fires it's own TownyRTPEvent if you want to specifically target RTP teleport events.
 </details>
+
+## TownOptionalLWC
+
+*Let mayors decide if personal-storage is allowed!*
+
+Adds one command: `/town toggle lwc` - When toggled on, LWC will not be able to register any protections. Limited to Town mayors.
+
+<details><summary>Click for details</summary>
+
+Towns that have LWC disabled will have LWC Disabled: true added to their Town status screen.
+Denial messages shown to players are on a 5 minute cooldown to reduce chat spam.
+</details>
