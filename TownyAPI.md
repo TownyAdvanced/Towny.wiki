@@ -186,7 +186,7 @@ To find the town a player is standing in, you have to look at the TownBlock, whi
        //Execute your code here
    }
    //Or:
-   if (town.hasResident(player.getName()) {
+   if (town.hasResident(player.getName())) {
        //Execute your code here
    }
 ```
