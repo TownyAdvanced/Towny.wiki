@@ -109,3 +109,9 @@ Adds one command: `/town toggle lwc` - When toggled on, LWC will not be able to 
 Towns that have LWC disabled will have LWC Disabled: true added to their Town status screen.
 Denial messages shown to players are on a 5 minute cooldown to reduce chat spam.
 </details>
+
+## TownyWayPointTravel
+
+Are you tired of your players not exploring the map? Wish public spawning had more hangups?
+Wish that players couldn't join a Town before visiting it? TownyWayPointTravel is the solution you didn't know you needed!
+TownyWayPointTravel brings a feature from many classic RPGs: you have to visit a location before you can fast travel to it.
