@@ -100,9 +100,9 @@ It is not possible to run two towns unless you are also an admin. An admin can d
 >
 >When Bob is finished making his town the way he wants he uses `/townyadmin set mayor {townname} npc` to place a fake 'npc' resident as mayor of the Server Town. This is usually enough to protect the Spawn areas of most servers.
 >
->Then Bob leaves Server Town and creates his own town. Using the `/townyadmin set mayor {townname} npc` command Bob can flip back and forth between towns.
+>Then Bob leaves Server Town using `/t leave` and creates his own new town using `/t new {townname}`. Using the `/townyadmin set mayor {townname} npc`, `/t leave`, and `/ta town {townname} add {playername}` commands Bob can flip back and forth between towns.
 >
->Bob doesn't have to leave his town to add players to the Server Town though! He can use `/townyadmin town {townname} add {playername}` to add players to the Server Town or set default_town_name: 'Server_Town' in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+>Bob doesn't have to leave his town to add players to the Server Town though! He can use `/townyadmin town {townname} add {playername}` to add players to the Server Town or set default_town_name: 'Server_Town' in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). Many town settings can be configured using the `/ta town {townname}` commands.
 >
 >Bob can also add the NPC town into a nation using /ta nation {nation} add {town}.
 
