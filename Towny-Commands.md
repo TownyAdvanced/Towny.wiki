@@ -143,6 +143,7 @@
         -   spy - Admins can turn on chat-channel spying.
         -   ignoreplots - Turns on/off plot notifications in town.
         -   reset - This turns off all modes that are active.
+        -   infotool - Allows an admin to use the clay brick tool to determine the Bukkit names/classes of blocks and entities.
     -   set
         -   perm
             -   {on/off} - Edits the perm line on the resident screen. [See here for details.](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms)
@@ -193,8 +194,12 @@
         -   all - Mayor command to unclaim all townblocks.
         -   {# (radius around current position)} - Command to unclaim an area of townblocks around you.
         -   outpost - Used to unclaim glitched outposts on MySQL Towny servers pre-0.92.0.0
-    -   withdraw {$} - Removes money from town bank.
-    -   deposit {$} - Adds money from player to the town bank.
+    -   withdraw 
+        - {$} - Removes money from town bank.
+        - all - Withdraws all of the money from the town bank.
+    -   deposit 
+        - {$} - Adds money from player to the town bank.
+        - all - Deposits all of your money into the town bank.
     -   baltop {townname} - Opens a book displaying the richest players in a town.
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the town bank history.
     -   buy
@@ -288,8 +293,12 @@
     -   online - Shows players in your nation which are online.
     -   {nation} - Shows a player the /nation screen of another nation.
     -   leave - Mayor command to leave the nation they are a part of.
-    -   withdraw {$} - King command to remove money from the nation bank.
-    -   deposit {$} - King command to add money to the nation bank.
+    -   withdraw 
+        - {$} - King command to remove money from the nation bank.
+        - all - Withdraws all of the money from the nation bank.
+    -   deposit 
+        - {$} - Command to add money to the nation bank.
+        - all - Deposits all of your money into the nation bank.
     -   baltop {nationname} - Opens a book displaying the richest players in a nation.
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the nation bank history.
     -   deposit {$} {townname} - King command to add money to the bank of a town who is in the nation.
@@ -322,6 +331,7 @@
             - {message} - Sets message seen by residents upon logging in.
             - none - Sets an empty board which will not be seen on login or in the /nation status screen.
         -   taxes {$} - Sets nationtax applied to the towns within the nation.
+        -   taxpercentcap - Sets the maximum amount that a town will pay in nationtax, when the nation has percent-based taxation.
         -   name {name} - Sets the nation's name.
         -   spawn - Sets the nation spawn point.
         -   spawncost - Sets the cost of public spawns to that nation's spawn point. No effect on members of the nation or nation-allies
@@ -333,6 +343,7 @@
     -   toggle
         -   neutral - Sets whether your nation will pay daily to be neutral during towny war.
         -   open - Sets the nation to be open, so that any town can join without an invite.
+        -   taxpercent - Turns on and off the percentage-based taxation of towns in the nation.
     -   join {nation}
         - Used by a town mayor to join an open nation.
     -   merge {nationname}
@@ -372,6 +383,7 @@
     -   {residentname} unjail - Admin command to unjail any resident.
     
   - town new {townname} {mayor} - Admin command to create a town for the mayor where the command sender is standing, does not charge money.
+  - town new {townname} npc - Creates a new town with an NPC mayor, allowing admins to make a new town without having to leave their own.
   - nation new {nationname} {capital} - Admin command to create a nation for the capital town, does not charge money.
 
   - town {townname}
@@ -386,8 +398,16 @@
     -   rank {add/remove} {name} {rank} - Admin command to give/remove a rank to a town member.
     -   toggle [any /t toggle command]... - Use a town's toggles for them.
         - forcepvp - Set the town's AdminEnabledPVP setting to true or false.
+        - forcedisablepvp - Sets the town's AdminDisabledPVP setting to true or false.
         - unlimitedclaims - Removes the townblock limit for the given town.
+        - upkeep - Toggles a town's hasUpkeep flag, set to false to stop a town paying upkeep costs.
     -   set [any /t set command]... - Use a town's set command for them.
+    -   settownlevel 
+        - # - Manually overrides a town's townlevel to a number, 1 through x, where x is the last townlevel.
+        - unset - Removes the manual override and returns a town to using the normal townlevel based on resident count.
+    -   giveboughtblocks
+        - # - Allows an admin to give purchased blocks (the ones gotten via `/t buy bonus`,) use negative numbers to take away purchased blocks. 
+        - unset - Removes all purchased townblocks from the town.
     -   meta - used to view a town's metadata.
         - set [key] [value] - Sets a metadata.
         - [add|remove] [key] - Adds or removes a metadata.
