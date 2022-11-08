@@ -124,6 +124,28 @@ _Introduced as of v0.98.3.0_
 - `%townyadvanced_number_of_towns_in_world%` - Shows the number of Towns with homeblocks in the same world as the player.
 - `%townyadvanced_number_of_neutral_towns_in_world%` - Shows the number of neutral Towns with homeblocks in the same world as the player.
 
+_Introduced as of v0.98.4.0_
+- `%townyadvanced_daily_town_per_plot_upkeep%` - Shows the amount of upkeep paid per-plot by a Town.
+- `%townyadvanced_daily_town_overclaimed_per_plot_upkeep_penalty%` - Shows the penalty paid per-plot by a Town.
+- `%townyadvanced_daily_town_upkeep_reduction_from_town_level%` - Shows the percentage that a Town's upkeep is reduced by the TownLevel's upkeepModifier, or if the player has no Town what a 1 player town would receive.
+- `%townyadvanced_daily_town_upkeep_reduction_from_nation_level%` - Shows the percentage that a Town's upkeep is reduced by the NationLevel's nationTownUpkeepModifier, or if the player has no Nation what a 1 player town would receive if they had a nation.
+- `%townyadvanced_daily_nation_per_town_upkeep%` - Shows the amount of upkeep paid per-town by a Nation.
+- `%townyadvanced_daily_nation_upkeep_reduction_from_nation_level%` - Shows the percentage that a Nation's upkeep is reduced by the NationLevel's upkeepModifier, or if the player has no Nation what a 1 player town would receive if they had a nation.
+- `%townyadvanced_town_merge_cost%` - Shows the base cost to merge a town.
+- `%townyadvanced_town_merge_per_plot_percentage%` - Shows the percentage of the TownBlock claim price that the merging Town will have to pay in order to do a merge.
+- `%townyadvanced_town_reclaim_cost%` - Shows the cost to reclaim a town.
+- `%townyadvanced_town_reclaim_max_duration_hours%` - Shows the maximum number of hours a town can be ruined before it is deleted.
+- `%townyadvanced_town_reclaim_min_duration_hours%` - Shows the minimum number of hours a town can be ruined before it can be reclaimed.
+- `%townyadvanced_townblock_buy_bonus_price%` - Shows the base price of buying a TownBlock using /t buy bonus.
+- `%townyadvanced_townblock_claim_price%` - Shows the base price of claiming a TownBlocking using /t claim.
+- `%townyadvanced_townblock_unclaim_price%` - Shows the base price of claiming a TownBlocking using /t unclaim.
+- `%townyadvanced_outpost_claim_price%` - Shows the price of claiming an outpost using /t claim outpost.
+- `%townyadvanced_town_unformatted%` - Shows the player's townname, if they have one.
+- `%townyadvanced_nation_unformatted%` -  Shows the player's nationname, if they have one.
+- `%townyadvanced_player_town_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the town.
+- `%townyadvanced_player_plot_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the plot.
+- `%townyadvanced_town_balance_unformatted%` - Shows the town's raw cached bank balance.
+- `%townyadvanced_nation_balance_unformatted%` - Shows the nation's raw cached bank balance.
 </details>
 
 <details open>
@@ -132,12 +154,14 @@ _Introduced as of v0.98.3.0_
 #### Town & Nation Prefixes/Tags
 - `%townyadvanced_town%` - Displays town name (if they have one.)
 - `%townyadvanced_town_formatted%` - Displays long-form town name (if they have one.)
+- `%townyadvanced_town_unformatted%` - Shows the player's townname, if they have one.
 - `%townyadvanced_town_tag%` - Displays town tag (if they have one.)
 - `%townyadvanced_town_tag_override%` - Displays town tag (if they have one,) or the full town name.
 
 
 - `%townyadvanced_nation%` - Displays nation name (if they have one.)
 - `%townyadvanced_nation_formatted%` - Displays long-form nation name (if they have one.)
+- `%townyadvanced_nation_unformatted%` -  Shows the player's nationname, if they have one.
 - `%townyadvanced_nation_tag%` - Displays nation tag (if they have one.)
 - `%townyadvanced_nation_tag_override%` - Displays nation tag (if they have one,) or the full nation name.
 - `%townyadvanced_nation_tag_town_formatted%` - Shows the nation tag and the full town name. If nation tag is not set, only the town name is shown.
@@ -182,6 +206,8 @@ _Introduced as of v0.98.3.0_
 - `%townyadvanced_is_town_open%` - Shows (Open) lang string when the player's town is open. 
 - `%townyadvanced_town_map_color_hex%` - Returns the colour set by the town.
 - `%townyadvanced_town_board%` - Displays a player's town's board message.
+- `%townyadvanced_town_reclaim_max_duration_hours%` - Shows the maximum number of hours a town can be ruined before it is deleted.
+- `%townyadvanced_town_reclaim_min_duration_hours%` - Shows the minimum number of hours a town can be ruined before it can be reclaimed.
 
 #### Nation:
 - `%townyadvanced_nation_residents_amount%` - Number of residents in a resident's nation.
@@ -206,12 +232,28 @@ _Introduced as of v0.98.3.0_
 #### Money:
 - `%townyadvanced_town_balance%` - Displays town bank value.
 - `%townyadvanced_nation_balance%` - Displays nation bank value.
+- `%townyadvanced_town_balance_unformatted%` - Shows the town's raw cached bank balance.
+- `%townyadvanced_nation_balance_unformatted%` - Shows the nation's raw cached bank balance.
 - `%townyadvanced_daily_town_upkeep%` - Shows town's upkeep cost.
 - `%townyadvanced_daily_nation_upkeep%` - Shows nation's upkeep cost.
 - `%townyadvanced_daily_town_tax%` - Displays the daily tax charged by the town on the residents.
 - `%townyadvanced_daily_nation_tax%` - Displays the daily tax charged by the nation on the towns.
+- `%townyadvanced_daily_town_per_plot_upkeep%` - Shows the amount of upkeep paid per-plot by a Town.
+- `%townyadvanced_daily_town_overclaimed_per_plot_upkeep_penalty%` - Shows the penalty paid per-plot by a Town.
+- `%townyadvanced_daily_town_upkeep_reduction_from_town_level%` - Shows the percentage that a Town's upkeep is reduced by the TownLevel's upkeepModifier, or if the player has no Town what a 1 player town would receive.
+- `%townyadvanced_daily_town_upkeep_reduction_from_nation_level%` - Shows the percentage that a Town's upkeep is reduced by the NationLevel's nationTownUpkeepModifier, or if the player has no Nation what a 1 player town would receive if they had a nation.
+- `%townyadvanced_daily_nation_per_town_upkeep%` - Shows the amount of upkeep paid per-town by a Nation.
+- `%townyadvanced_daily_nation_upkeep_reduction_from_nation_level%` - Shows the percentage that a Nation's upkeep is reduced by the NationLevel's upkeepModifier, or if the player has no Nation what a 1 player town would receive if they had a nation.
 - `%townyadvanced_town_creation_cost%` - Shows the cost of a town.
 - `%townyadvanced_nation_creation_cost%` - Shows the cost of a nation.
+- `%townyadvanced_townblock_buy_bonus_price%` - Shows the base price of buying a TownBlock using /t buy bonus.
+- `%townyadvanced_townblock_claim_price%` - Shows the base price of claiming a TownBlocking using /t claim.
+- `%townyadvanced_townblock_unclaim_price%` - Shows the base price of claiming a TownBlocking using /t unclaim.
+- `%townyadvanced_outpost_claim_price%` - Shows the price of claiming an outpost using /t claim outpost.
+- `%townyadvanced_town_merge_cost%` - Shows the base cost to merge a town.
+- `%townyadvanced_town_merge_per_plot_percentage%` - Shows the percentage of the TownBlock claim price that the merging Town will have to pay in order to do a merge.
+- `%townyadvanced_town_reclaim_cost%` - Shows the cost to reclaim a town.
+
 
 #### Location:
 - `%townyadvanced_player_plot_type%` - Display the townblock's type at the resident's location (ex: shop), or "" if none.
@@ -230,6 +272,8 @@ _Introduced as of v0.98.3.0_
 - `%townyadvanced_player_location_nation_board%` - Displays the board message of the nation where the player is stood.
 - `%townyadvanced_player_location_plotgroup_name%`- Shows the PlotGroup name if the player location has a PlotGroup.
 - `%townyadvanced_player_location_plot_forsale%` - Shows For Sale lang string when a plot is for sale.
+- `%townyadvanced_player_town_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the town.
+- `%townyadvanced_player_plot_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the plot.
 - `%townyadvanced_number_of_towns_in_server%` - Shows the number of Towns on the server.
 - `%townyadvanced_number_of_neutral_towns_in_server%` - Shows the number of neutral Towns on the server.
 - `%townyadvanced_number_of_towns_in_world%` - Shows the number of Towns with homeblocks in the same world as the player.
