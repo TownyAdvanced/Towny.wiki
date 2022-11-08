@@ -52,11 +52,21 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.town.add
         -   towny.command.townyadmin.town.kick
         -   towny.command.townyadmin.town.delete
+        -   towny.command.townyadmin.town.deposit
         -   towny.command.townyadmin.town.rename
         -   towny.command.townyadmin.town.bankhistory
         -   towny.command.townyadmin.town.checkoutposts
+        -   towny.command.townyadmin.town.invite
+        -   towny.command.townyadmin.town.settownlevel
+        -   towny.command.townyadmin.town.giveboughtblocks
+        -   towny.command.townyadmin.town.outlaw
+        -   towny.command.townyadmin.town.outpost
+        -   towny.command.townyadmin.town.rank
+        -   towny.command.townyadmin.town.unruin
+        -   towny.command.townyadmin.town.withdraw
         -   towny.admin.spawn
             -   towny.command.townyadmin.town.spawn.freecharge
+            -   towny.command.townyadmin.town.spawn
     -   towny.command.townyadmin.nation.* - Allows a player to use '/ta nation add/kick'
         -   towny.command.townyadmin.nation.new
         -   towny.command.townyadmin.nation.add
@@ -65,6 +75,13 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.nation.bankhistory
         -   towny.command.townyadmin.nation.enemy
         -   towny.command.townyadmin.nation.add
+        -   towny.command.townyadmin.nation.deposit
+        -   towny.command.townyadmin.nation.forcemerge
+        -   towny.command.townyadmin.nation.kick
+        -   towny.command.townyadmin.nation.rank
+        -   towny.command.townyadmin.nation.recheck
+        -   towny.command.townyadmin.nation.transfer
+        -   towny.command.townyadmin.nation.withdraw
     -   towny.command.townyadmin.toggle.* - Allows use of '/ta toggle ...'
         -   towny.command.townyadmin.toggle.war
         -   towny.command.townyadmin.toggle.neutral
@@ -73,12 +90,19 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.toggle.debug
         -   towny.command.townyadmin.toggle.townwithdraw
         -   towny.command.townyadmin.toggle.nationwithdraw
+        -   towny.command.townyadmin.toggle.npc
+        -   towny.command.townyadmin.toggle.regenerations
+        -   towny.command.townyadmin.toggle.wildernessuse
     -   towny.command.townyadmin.givebonus - Allows use of '/ta givebonus...'
     -   towny.command.townyadmin.reload - Allows use of '/ta reload'
     -   towny.command.townyadmin.reset - Generate a fresh config.yml and perform a full reload of Towny.
+    -   towny.command.townyadmin.resetbanks - Permission to reset town/nation banks en masse.
     -   towny.command.townyadmin.townyperms - Allows for ingame editing of the townyperms.yml.
+    -   towny.command.townyadmin.tpplot - Permission to use /ta tpplot.
+    -   towny.command.townyadmin.install - Permission to use /ta install.
     -   towny.command.townyadmin.backup - Perform a backup
     -   towny.command.townyadmin.newday - Run a new day event for taxes.
+    -   towny.command.townyadmin.newhour - Makes Towny fire a new hour event.
     -   towny.command.townyadmin.purge - Remove old resident files 'ta purge 30'
     -   towny.command.townyadmin.unclaim - Unclaims the plot you are standing in.
     -   towny.command.townyadmin.resident.delete - Deletes a specific resident '/ta res delete {name}'.
@@ -202,6 +226,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         - towny.command.town.list.residents
         - towny.command.town.list.open
         - towny.command.town.list.balance
+        - towny.command.town.list.upkeep
         - towny.command.town.list.name
         - towny.command.town.list.townblocks
         - towny.command.town.list.online
@@ -301,6 +326,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	    -   towny.command.nation.list.towns
 	    -   towny.command.nation.list.open
 	    -   towny.command.nation.list.balance
+	    -   towny.command.nation.list.upkeep
 	    -   towny.command.nation.list.name
 	    -   towny.command.nation.list.townblocks
 	    -   towny.command.nation.list.online
@@ -312,6 +338,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	-   towny.command.nation.deposit
 	-   towny.command.nation.deposit.other
 	-   towny.command.nation.bankhistory
+	-   towny.command.nation.baltop
 	-   towny.command.nation.rank.*
 	-   towny.command.nation.king
 	-   towny.command.nation.othernation
@@ -324,6 +351,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	    -   towny.command.nation.set.king
 	    -   towny.command.nation.set.capital
 	    -   towny.command.nation.set.taxes
+	    -   towny.command.nation.set.taxpercentcap
 	    -   towny.command.nation.set.name
 	    -   towny.command.nation.set.title
 	    -   towny.command.nation.set.surname
@@ -333,6 +361,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	    -   towny.command.nation.toggle.neutral
 	    -   towny.command.nation.toggle.open
 	    -   towny.command.nation.toggle.public
+	    -   towny.command.nation.toggle.taxpercent
 	-   towny.command.nation.invite.*
 	    -   towny.command.nation.invite.manage.* : Ability to manage nation town invites.
 	        -   towny.command.nation.add : User can add towns to nations.
@@ -394,10 +423,17 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyworld.toggle.forceexplosion
         -   towny.command.townyworld.toggle.fire
         -   towny.command.townyworld.toggle.forcefire
+        -   towny.command.townyworld.toggle.friendlyfire
         -   towny.command.townyworld.toggle.townmobs
         -   towny.command.townyworld.toggle.worldmobs
+        -   towny.command.townyworld.toggle.wildernessmobs
+        -   towny.command.townyworld.toggle.warallowed
         -   towny.command.townyworld.toggle.revertunclaim
-        -   towny.command.townyworld.toggle.revertexpl
+        -   towny.command.townyworld.toggle.revertentityexpl
+        -   towny.command.townyworld.toggle.revertblockexpl
+        -   towny.command.townyworld.toggle.plotcleardelete
+        -   towny.command.townyworld.toggle.unclaimblockdelete
+        -   towny.command.townyworld.toggle.wildernessuse
     -   towny.command.townyworld.regen
     -   towny.command.townyworld.undo
 
