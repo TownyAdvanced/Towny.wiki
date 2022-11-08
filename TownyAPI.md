@@ -45,7 +45,7 @@ The builds of Towny beyond version 0.94.0.12 are available on Maven.
 	<dependency>
 	    <groupId>com.github.TownyAdvanced</groupId>
 	    <artifactId>towny</artifactId>
-	    <version>0.98.2.0</version>
+	    <version>0.98.4.0</version>
 	    <scope>provided</scope>
 	</dependency>
   </dependencies>  
@@ -58,7 +58,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.TownyAdvanced:Towny:0.98.2.0'
+    compileOnly 'com.github.TownyAdvanced:Towny:0.98.4.0'
 }
 
 ```
@@ -80,7 +80,7 @@ As of Towny 0.97.5.7, Towny's has been available at Glare's repo.
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>towny</artifactId>
-      <version>0.98.2.0</version>
+      <version>0.98.4.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
@@ -94,7 +94,7 @@ repositories {
     }
 
 dependencies {
-    compileOnly 'com.palmergames.bukkit.towny:towny:0.98.2.0'
+    compileOnly 'com.palmergames.bukkit.towny:towny:0.98.4.0'
 }
 
 ```
@@ -141,7 +141,7 @@ After you've configured your settings.xml file above you may enter the text belo
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>Towny</artifactId>
-      <version>0.98.1.0</version>
+      <version>0.98.4.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>  
@@ -174,7 +174,7 @@ To check if the player is in the wilderness is easy:
 if (TownyAPI.getInstance().isWilderness(player.getLocation()))
    return false;
 ```
-Any location is accepted.
+Any Location is accepted.
 
 ### Checking if a player is in their own town.
 
@@ -205,14 +205,14 @@ This can be done in several ways:
 ```java
 import com.palmergames.bukkit.towny.object.Resident;
 
+//By a Player
+Resident resident = TownyAPI.getInstance().getResident(player);
+
 //By a Player's UUID
-Resident resident = TownyUniverse.getInstance().getResident(player.getUniqueId());
+Resident resident = TownyAPI.getInstance().getResident(player.getUniqueId());
 
 //or, by the Player's name.
-resident = TownyUniverse.getInstance().getResident(player.getName());
-
-//Or, you can use this deprecated method - but you really shouldn't...
-resident = TownyAPI.getInstance().getDataSource().getResident(player.getName());
+resident = TownyAPI.getInstance().getResident(player.getName());
 ```
 
 ### Getting a Player from a Resident
@@ -231,9 +231,12 @@ Getting a town can be much like what you've seen already:
 ```java
 import com.palmergames.bukkit.towny.object.Town;
 
-//When you've already got a resident.
+//When you've got a Player.
+Town town = TownyAPI.getInstance().getTown(Player); // Remember to check if this is null!
+
+//When you've already got a Resident.
 if (resident.hasTown())
-   Town town = TownyAPI.getInstance().getDataSource().getTown(resident.getTown()); 
+   Town town = resident.getTown();
 
 // Or if you want to bypass the possible NotRegisteredException thrown by Resident#GetTown() use:
 Town town = resident.getTownOrNull();
@@ -241,7 +244,7 @@ Town town = resident.getTownOrNull();
 
 //When you've already got a townblock.
 if (townblock.hasTown())
-   Town town = TownyAPI.getInstance().getDataSource().getTown(townblock.getTown());
+   Town town = townblock.getTown();
 
 // Or use:
 Town town = townblock.getTownOrNull();
@@ -254,14 +257,20 @@ Getting a town can be much like what you've seen already:
 ```java
 import com.palmergames.bukkit.towny.object.Nation;
 
+//When you've got a Player.
+Nation nation = TownyAPI.getInstance().getNation(Player); // Remember to check if this is null!
+
 //When you've already got a town.
 if (town.hasNation())
-    Nation nation = TownyAPI.getInstance().getDataSource().getNation(town.getNation()); 
+    Nation nation = town.getNation(); 
+
 //When you've already got a resident.
-if (resident.hasTown() && resident.getTown().hasNation())
-    Nation nation = TownyAPI.getInstance().getDataSource().getNation(resident.getTown().getNation());
+if (resident.hasNation())
+    Nation nation = resident.getNation();
+
 // Or:
 Nation nation = town.getNationOrNull();
+
 // Or
 Nation nation = resident.getNationOrNull();
 ```
@@ -295,6 +304,12 @@ private void playerPVPEvent (EntityDamageByEntityEvent event) {
 ```
 The preventDamageCall will return True if Towny would stop the damage from happening.
 
+Alternatively you can have Towny return the PVP status of a location (which also fires all of Towny's internal pvp-testing-events using this one line:
+
+```java
+boolean pvpTrue = TownyAPI.getInstance().isPVP(Location);
+```
+
 ### Adding your own subcommands
 
 As of version 0.97.0.1, custom subcommands can now be added to Towny's commands using the command addon API.
@@ -319,7 +334,7 @@ TownyCommandAddonAPI.addSubCommand(CommandType.TOWN, "mycommand", new CustomComm
 
 <details>
 <summary>List of currently available CommandTypes:</summary>
-RESIDENT, RESIDENT_SET, RESIDENT_TOGGLE, NATION, NATION_SET, NATION_TOGGLE, TOWN, TOWN_SET, TOWN_TOGGLE, PLOT, PLOT_SET, PLOT_TOGGLE, TOWNY, TOWNYADMIN, TOWNYADMIN_RELOAD, TOWNYADMIN_SET, TOWNYADMIN_TOGGLE, TOWNYWORLD, TOWNYWORLD_SET, TOWNYWORLD_TOGGLE
+RESIDENT, RESIDENT_SET, RESIDENT_TOGGLE, NATION, NATION_SET, NATION_TOGGLE, TOWN, TOWN_SET, TOWN_TOGGLE, PLOT, PLOT_SET, PLOT_TOGGLE, TOWNY, TOWNYADMIN, TOWNYADMIN_RELOAD, TOWNYADMIN_SET, TOWNYADMIN_TOGGLE, TOWNYADMIN_TOWN, TOWNYADMIN_NATION, TOWNYWORLD, TOWNYWORLD_SET, TOWNYWORLD_TOGGLE
 </details>
 
 Adding your own tab completions is possible too:
