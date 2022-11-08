@@ -69,12 +69,12 @@ Residents can also be put into one town automatically when they join the server 
 
 Residents who join towns can claim plots that the Mayor of the town has set for sale. When a resident owns 1 or more plots, they will see a new line on their Resident Screen, showing plots owned and a default perm line showing the [plot perms](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms) given on all plots that resident owns, (which haven't had a custom plot line set.)
 
-Residents have their permission nodes configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml.
+Residents who have joined a town have their permission nodes configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml in the towns.default section.
 
 []()Towns
 ---------
 <p><a href="https://www.youtube.com/watch?v=A8DD8050SUI"><img alt="Click here for Major Graft's Towns & Nations Video" src="https://img.youtube.com/vi/A8DD8050SUI/0.jpg" align=right height="200"></a>
-A town is a collection of residents (or just one resident) with one resident as the mayor. A town also has a bank which the mayor can withdraw from. A mayor can also have assistants who have the same powers as him/herself. Towns can have taxes that will be taken at the end of each day interval. 
+A town is a collection of residents (or just one resident) with one resident as the mayor. A town also has a bank which the mayor can withdraw from. A mayor can also have assistants who have the same or similar powers as him/herself. Towns can have taxes that will be taken at the end of each day interval. 
 
 Towns usually grow outwards from their home block, the townblock the mayor stood in during town creation. Townblocks need to be claimed beside other townblocks, unless the mayor claims an outpost in the wilderness using `/t claim outpost`. Towns can be limited to a number of residents using the config option `global_town_settings.max_residents_per_town`, by default this is not limited. All of the towns on a server can be seen in a list using `/town list`.
 
@@ -96,7 +96,7 @@ It is not possible to run two towns unless you are also an admin. An admin can d
 
 >Admin Bob wants to have a server-town, and his own town. Bob would start by creating his Server Town and setting up taxes, plotprices, permissions. This sort of town should not give residents, allies or outsiders permissions in the Server Town.
 >
->Bob can give himself more townblocks using the `/ta givebonus {townname} {#}` command.
+>Bob can give his town unlimited claims using `/ta town {townname} toggle unlimitedclaims` command.
 >
 >When Bob is finished making his town the way he wants he uses `/townyadmin set mayor {townname} npc` to place a fake 'npc' resident as mayor of the Server Town. This is usually enough to protect the Spawn areas of most servers.
 >
@@ -105,7 +105,8 @@ It is not possible to run two towns unless you are also an admin. An admin can d
 >Bob doesn't have to leave his town to add players to the Server Town though! He can use `/townyadmin town {townname} add {playername}` to add players to the Server Town or set default_town_name: 'Server_Town' in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). Many town settings can be configured using the `/ta town {townname}` commands.
 >
 >Bob can also add the NPC town into a nation using /ta nation {nation} add {town}.
-
+>
+>As an admin, Bob can also make NPC towns without having to leave his own town using the `/ta town new {townname} npc` command.
 
 As of Towny 0.95.1.0 mayors have the ability to set titles (prefixes) and surnames (postfixes) to the residents of their town. This is done with:
 
@@ -186,6 +187,9 @@ Towny gives you the ability to customize the naming scheme applied to Mayors, Na
     upkeepModifier: 1.0
     townOutpostLimit: 0
     debtCapModifier: 1.0
+    townBlockTypeLimits:
+    - shop: 2
+    - arena: 2
 
   - numResidents: 2
     namePrefix: ''
@@ -197,6 +201,9 @@ Towny gives you the ability to customize the naming scheme applied to Mayors, Na
     upkeepModifier: 1.0
     townOutpostLimit: 1
     debtCapModifier: 1.0
+    townBlockTypeLimits:
+    - shop: 5
+    - arena: 4
 ```
 
 These are read as follows:
@@ -212,6 +219,7 @@ These are read as follows:
 |`upkeepModifier: 1.0`| Use a higher multiplier to increase the upkeep as towns get more residents.<br> Does not affect servers with `town_plotbased_upkeep:true` in which case it is based off of plot-count rather than resident-count, *unless* you've also got `town_plotbased_upkeep_affected_by_town_level_modifier:true` )|
 |`townOutpostLimit: 1`| This is how many outposts a Town can claim.<br> Requires `limit_outposts_using_town_and_nation_levels` set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). | 
 |`debtCapModifier: 1.0`| When `debt_cap_uses_town_levels` is set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), the `debt_cap` `override` price will be multiplied by the debtCapModifier in the town_level. (Ex: debtCapModifier of 3.0 and debt_cap.override of 1000.0 would set a debtcap of 3.0 x 1000 = 3000.)|
+|`townBlockTypeLimits`| townBlockTypeLimits is a list which may or may not be present. If a server wants to limit the amount of each [Plot Type](#plot-types) a town can have, this is where it is done. A list can be empty `[]` or it can have as many or as few of the plot types present. |
 
 -   The two levels above are for towns of 1 and 2 residents. When a town is created the mayor's new town has (Settlement) added to the end of his townname and he is given the prefix of Hermit. When the mayor gets a second resident his town becomes Townname (Hamlet) and he receives the prefix of Chief.
 
@@ -296,13 +304,13 @@ When residents join towns they increase the number of townblocks accessible to t
 []()Town Blocks
 ---------------
 
-Towny provides a server admin a hands-off approach to block-protection. Block protection is broken down into plots of land, called townblocks, which by default are 16x16x256 (the full height of the world.) Think of them as cells on a uniform grid, all aligned and with no space in between each other, every one the same size. Townblocks are claimed by town mayors who can then sell/give individual plots to their town's residents.
+Towny provides a server admin a hands-off approach to block-protection. Block protection is broken down into plots of land, called townblocks, which by default are 16x16xN (where N is the full height of the world.) Think of them as cells on a uniform grid, all aligned and with no space in between each other, every one the same size. Townblocks are claimed by town mayors who can then sell/give individual plots to their town's residents.
 
 As of Towny 0.95.1.0 it is possible to store MetaData on a townblock, see [here](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) for details.
 
 ### []()Town Block Size
 
-You change the townblock size in [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_block_size: 16`. **Changing this value is suggested only when you first install Towny.** Doing so after entering data will shift things unwantedly. Using smaller value will allow higher precision, at the cost of more work setting up. Also, extremely small values will render the caching system used by Towny useless (it is not recommended to go below 4.) Each cell is (`town_block_size` x `town_block_size` x 256) in size, with 256 being from bedrock to clouds.
+You change the townblock size in [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_block_size: 16`. **Changing this value is suggested only when you first install Towny.** Doing so after entering data will shift things unwantedly. Using smaller value will allow higher precision, at the cost of more work setting up. Also, extremely small values will render the caching system used by Towny useless (it is not recommended to go below 4.) Each cell is (`town_block_size` x `town_block_size` x N) in size, with N being the full height of the world.
 
 ### []()Claiming Townblocks
 
@@ -343,6 +351,8 @@ The price of a bought townblock is also set in the [config.yml](https://github.c
 
 As of Towny 0.96.3.0 you can set a maximum price that the `price_purchased_bonus_townblock_increase` will be able to go to. This is set at `economy.new_expand.price_purchased_bonus_townblock_max_price` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 
+Admins are able to give/take these purchased townblocks from towns using the `/ta town TOWNNAME giveboughtblocks [#|unset]` command. Use a negative number to remove townblocks, or unset to remove all purchased townblocks.
+
 []()Plot Groups
 ---------------
 Plots can be grouped together into _plot groups_. This allows plots to be sold/bought and manipulated as if it were one Plot. To create a group a player must have the proper permissions to operate on it. The player then stands in the plot and executes: `/plot group add {group_name}`, Towny will add the plot you're standing in, into a group if it exists, or create a new one if a group with that name doesn't exist. Simply repeat the command `/plot group add {same_group_as_above}` while standing in other plots to add those plots to the group. 
@@ -355,6 +365,8 @@ Most of the other commands used to manipulate plots are the same with one except
 Players can use `/town plots {townname}` to view the counts of various plot types in a town. Towny post-0.75 has added plot types besides the default. This is to give mayors more control over their towns. 
 
 A plot's cost to create (using the `/plot set {plottype}` command,) and the plot tax paid by the player to keep ownership of the plot are set in the `townblocktypes.types` section of the config.
+
+As of Towny 0.98.4.0 you can limit how many of each plot type a town can have using the [town_level](#configuring-town_level-and-nation_level)'s townBlockTypeLimits list.
 
 As of Towny 0.98.0.0 you can create any number of TownBlock Types! Your config contains a townblocktypes section. In it you will find the below plot types, but you can add your own as well. It is not recommended that you remove any types added by default though.
 
@@ -520,7 +532,7 @@ There are three ways to prevent people from claiming land.
 1. The first is to make an entire world unable to be claimed: while in the world use `/tw toggle claimable`. This will prevent anyone from making a town and claiming land (including outposts.)
 
 2. The second method is to make your own town at the location, no one can claim something that has already been claimed:
-    >If you already have a town use `/ta set mayor TOWNNAME npc`. Then use `/t leave`. Then start your town at the location you don't want to have claimed. If you need more townblocks, as an admin you can use `/ta givebonus YOURNAME 100` to give your town more townblocks to claim with. When you're finished claiming simply use `/ta set mayor TOWNNAME npc` and then `/t leave`. Your newly-made NPC town will not have to pay any upkeep and will be a permanent town on your server. To rejoin your previous town use `/ta town TOWNNAME add YOURNAME` and then `/ta set mayor YOURTOWN YOURNAME`.
+    >If you already have a town use `/ta set mayor TOWNNAME npc`. Then use `/t leave`. Then start your town at the location you don't want to have claimed. If you need more townblocks, as an admin you can use `/ta town TOWNNAME toggle unlimitedclaims` to give your town more townblocks to claim with. When you're finished claiming simply use `/ta set mayor TOWNNAME npc` and then `/t leave`. Your newly-made NPC town will not have to pay any upkeep and will be a permanent town on your server. To rejoin your previous town use `/ta town TOWNNAME add YOURNAME` and then `/ta set mayor YOURTOWN YOURNAME`.
 
 3. The third method is to use [WorldGuard-Towny](https://github.com/TownyAdvanced/WorldGuard-Towny). When this plugin is installed on your server, any WorldGuard region which [has had the town-creation flag added to it](https://github.com/TownyAdvanced/WorldGuard-Towny/wiki/Preventing-Town-creation-in-a-region-via-Region-Flag) will not allow for any Towny claim to be made.
 
@@ -870,12 +882,19 @@ Nation leaders can use one command to set a tax on their towns.
 <blockquote>
 
 -   `/nation set taxes {$}`
-    -   This charges each town that is a member of the nation. Setting it to 100 would charge each town's townbank 100 each 'Towny Day'.
-    -   If a town can't pay it's tax then it is kicked from the nation.
-    -   This has a maximum amount which can be set in the config at `economy.daily_taxes.max_nation_tax_amount`.
+    -   This can be either a flat rate (ex: 10) or a percentage.
+        -   Toggling taxes from flatrate to percentage is done using `/nation toggle taxpercent`.
+        -   Flatrate:
+                -   This charges each town that is a member of the nation. Setting it to 100 would charge each town's townbank 100 each 'Towny Day'.
+	        -   If a town can't pay it's tax then it is kicked from the nation.
+	        -   This has maximum amounts which can be set in the config at `economy.daily_taxes.max_town_tax_percent` and `economy.daily_taxes.max_nation_tax_amount`.
+        -   Percentage:
+            -   This charges a town within the nation a percentage of their money. If a town has no money left, they pay no taxes and are not kicked from the nation.
+            -   A maximum amount taken by the taxpercent can be configured per-nation using `/nation set  taxpercentcap {$}`.
+            -   This has maximum amounts which can be set in the config at `economy.daily_taxes.max_nation_tax_percent` and `economy.daily_taxes.max_nation_tax_percent_amount`.
 </blockquote>
 
-Admins can set options in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) for controlling maximum/minimum tax amounts on towns. The above `max_town|nation|plot_tax_amount` options default to 1000 and `max_town_tax_percent` which defaults to 25%. Which one is used depends on how the town is taxing, a flat rate or by percentage. `town.default_taxes.minimumtax` sets the minimum tax required when mayors use the '/t set taxes' command. There are also settings for default taxes in new towns, which can set default plottax, embassy taxes, shop taxes.
+Admins can set options in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) for controlling maximum/minimum tax amounts on towns. The above `max_town|nation|plot_tax_amount` options default to 1000 and `max_town_tax_percent` & `max_nation_tax_percent` which default to 25%. Which one is used depends on how the town is taxing, a flat rate or by percentage. `town.default_taxes.minimumtax` sets the minimum tax required when mayors use the '/t set taxes' command. `nation.default_taxes.minimumtax` sets the minimum tax required when nation leaders use the '/n set taxes' command. There are also settings for default taxes in new nations and new towns which can set default plottax, embassy taxes, shop taxes.
 
 #### []()How to pay landowners
 
@@ -901,6 +920,10 @@ As of 0.95.0.0 you may now charge nations upkeep per-town at `economy.daily_taxe
 As of 0.95.0.0 you may now penalize towns which have claimed more townblocks than they are allowed. By setting `price_town_overclaimed_upkeep_penalty_plotbased` to true and putting an amount at `economy.daily_taxes.price_town_overclaimed_upkeep_penalty` towns will be charged this amount per townblock they are overclaimed by, in addition to their normal upkeep.
 
 As of 0.97.3.0 a nation can be charged upkeep per-plot, using the `economy.daily_taxes.nation_perplot_upkeep` setting. This uses the total number of plots which a nation has across all of its towns to determine upkeep instead of nation_pertown_upkeep and instead of nation level (number of residents.) Calculated by (price_nation_upkeep X number of plots owned by the nation's towns.)
+
+Admins can exempt a town from paying upkeep two ways:
+-    Towns with NPC mayors (`/ta set mayor TOWNNAME npc`) do not pay upkeep.
+-    Admins can use `/ta town TOWNNAME toggle upkeep` to exempt a non-NPC mayor town from upkeep.
 
 []()Town and Nation Banks
 -------------------------
@@ -1084,8 +1107,6 @@ Chat Channels are set in Channels.yml found at \plugins\towny\settings\Channels.
     -   Put in from of text to speak in adminchat, or without text afterwards to enter the channel.
 -   /m or /mod
     -   Put in from of text to speak in modchat, or without text afterwards to enter the channel.
--   /res set mode reset
-    -   Reset chat mode to default chat.
 
 The tags for each channel can be set, these are used in the [ChatConfig](https://github.com/TownyAdvanced/Towny/wiki/Default-ChatConfig.yml).yml for {channelTag}. Permission nodes for each channel can be set. Ranges for each channel can be set:
 
@@ -1170,6 +1191,7 @@ Towny can be turned off in a world in-game. While standing in a world type `/tow
 -   plotcleardelete - toggles the ability of players to use `/plot clear` in plots they own.
 -   unclaimblockdelete {on|off} - Turns on/off the delete-blocks-on-unclaim feature in the world.
 -   warallowed - toggles whether event war is allowed in the world.
+-   wildernessuse - toggles whether players can build/destroy/switch/itemuse in the wilderness.
 
 ------------------------------------------------------------------------
 
