@@ -337,7 +337,10 @@ TownyCommandAddonAPI.addSubCommand(CommandType.TOWN, "mycommand", new CustomComm
 RESIDENT, RESIDENT_SET, RESIDENT_TOGGLE, NATION, NATION_SET, NATION_TOGGLE, TOWN, TOWN_SET, TOWN_TOGGLE, PLOT, PLOT_SET, PLOT_TOGGLE, TOWNY, TOWNYADMIN, TOWNYADMIN_RELOAD, TOWNYADMIN_SET, TOWNYADMIN_TOGGLE, TOWNYADMIN_TOWN, TOWNYADMIN_NATION, TOWNYWORLD, TOWNYWORLD_SET, TOWNYWORLD_TOGGLE
 </details>
 
-Adding your own tab completions is possible too:
+Adding your own tab completions is possible too by implementing TabCompleter in your command class. Using AddonCommand#setTabCompletion is possible too, but only if your arguments are always the same.
+
+<details>
+<summary>setTabCompletion example</summary>
 
 ```java
 AddonCommand myCommand = new AddonCommand(CommandType.TOWN, "mycommand", new CustomCommand());
@@ -345,6 +348,8 @@ myCommand.setTabCompletion(0, Arrays.asList("suggestions", "for", "first", "argu
 myCommand.setTabCompletion(1, Arrays.asList("suggestions", "for", "second", "argument"));
 TownyCommandAddonAPI.addSubCommand(myCommand);
 ```
+
+</details>
 
 ### Adding your own language strings
 
