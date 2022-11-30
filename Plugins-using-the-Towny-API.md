@@ -12,6 +12,8 @@ The following plugins have used the Towny API to use their features according to
 
 **[Dynmap-Towny](https://github.com/TownyAdvanced/Dynmap-Towny/releases)** - Dynmap-Towny provides a simple way to add visibility of Towny towns and nations on Dynmap's maps. The plugin depends on the presence of both Dynmap and Towny Advanced, and interacts directly with the Towny API. 
 
+**[MapTowny](https://github.com/TownyAdvanced/MapTowny)** - MapTowny offers Dynmap/BlueMap/SquareMap/Pl3xMap Support for towns and a newer and better API for developers to use.
+
 **[McMMO-Towny](https://github.com/TownyAdvanced/mcMMO-Towny/releases/tag/1.0.1)** - McMMO-Towny allows you to alter xp gains of mcmmo skills inside Towny towns. 
 
 **[Trails](http://dev.bukkit.org/bukkit-plugins/trails/)** - Trails is a great RPG plugin that works on the premise that, in the real world, walking wears down trails and paths from dirt to stone, eventually. It can be limited to only affect the Towny wilderness. 
