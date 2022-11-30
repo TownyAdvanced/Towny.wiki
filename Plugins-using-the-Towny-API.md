@@ -38,7 +38,7 @@ The following plugins have used the Towny API to use their features according to
 
 **[TownyMenu](https://www.spigotmc.org/resources/towny-menu-update.103260/)** - Towny Menu is a simple plugin that is designed to be an addon to the popular plugin, Towny. With Towny Menu, you will no longer need to type long and rudimentary commands to manage towns and plots. Everything from town permissions, taxes, resident rankings, to plot prices and types can now all be managed from a simple, intuitive, and optimized menu.
 
-**[TownyBlue](https://www.spigotmc.org/resources/townyblue.85916/)** - Get Towny on your [BlueMap](https://www.spigotmc.org/resources/bluemap.83557/)!
+**[BlueMap-Towny](https://github.com/Chicken/BlueMap-Towny)** - Get Towny on your [BlueMap](https://www.spigotmc.org/resources/bluemap.83557/)!
 
 **[TownyMissions](https://www.spigotmc.org/resources/townymission-a-must-have-addition-to-towny-servers.94472/)** - Get a Missions plugin to get some good friendly competition going on your server.
 
