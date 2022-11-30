@@ -51,3 +51,5 @@ The following plugins have used the Towny API to use their features according to
 
 **[Floristics](https://github.com/JayAvery/floristics)** - A plugin that applies natural plant growth to Minecraft 
 uses towny metadata to limit or prevent growth in towns.
+
+**[TownyMusic](https://www.spigotmc.org/resources/townymusic.106049/)** - A plugin that lets you play music in Towns using **[NoteBlockAPI](https://www.spigotmc.org/resources/noteblockapi.19287/)**, uses Towny metadata to store song info per Town
