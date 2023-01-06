@@ -1,9 +1,9 @@
 ```
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.98.4.0
+  version: 0.98.5.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.98.4.0
+  last_run_version: 0.98.5.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -342,6 +342,14 @@ town:
   # This will force players to build close together.
   max_distance_between_homeblocks: '0'
   
+  # The minimum distance that a new town must be from nearby towns' plots.
+  # When set to -1, this will use the value of the min_plot_distance_from_town_plot option.
+  new_town_min_distance_from_town_plot: '-1'
+  
+  # The minimum distance that a new town must be from nearby towns' homeblocks.
+  # When set to -1, this will use the value of the min_distance_from_town_homeblock setting.
+  new_town_min_distance_from_town_homeblock: '-1'
+  
   # The maximum townblocks available to a town is (numResidents * ratio).
   # Setting this value to 0 will instead use the level based jump values determined in the town level config.
   # Setting this to -1 will result in every town having unlimited claims.
@@ -409,53 +417,66 @@ nation:
   
 new_world_settings:
   # Do new worlds have Towny enabled by default?
+  # You can adjust this setting for an existing world using /townyworld toggle usingtowny
   using_towny: 'true'
   
   # Are new worlds claimable by default?
   # Setting this to false means that Towny will still be active but no land can be claimed by towns.
+  # You can adjust this setting for an existing world using /townyworld toggle claimable
   are_new_world_claimable: 'true'
   
   pvp:
     # Do new worlds have pvp enabled by default?
+    # You can adjust this setting for an existing world using /townyworld toggle pvp
     world_pvp: 'true'
   
     # Do new worlds have pvp forced on by default?
     # This setting overrides a towns' setting.
+    # You can adjust this setting for an existing world using /townyworld toggle forcepvp
     force_pvp_on: 'false'
   
     # Do new world have friendly fire enabled by default?
     # Does not affect Arena Plots which have FF enabled all the time.
     # When true players on the same town or nation will harm each other.
+    # You can adjust this setting for an existing world using /townyworld toggle friendlyfire
     friendly_fire_enabled: 'false'
   
     # Do new worlds have their war_allowed enabled by default?
+    # You can adjust this setting for an existing world using /townyworld toggle warallowed
     war_allowed: 'true'
   
   mobs:
     # Do new worlds have world_monsters_on enabled by default?
+    # You can adjust this setting for an existing world using /townyworld toggle worldmobs
     world_monsters_on: 'true'
   
     # Do new worlds have wilderness_monsters_on enabled by default?
+    # You can adjust this setting for an existing world using /townyworld toggle wildernessmobs
     wilderness_monsters_on: 'true'
   
     # Do new worlds have force_town_monsters_on enabled by default?
     # This setting overrides a towns' setting.
+    # You can adjust this setting for an existing world using /townyworld toggle townmobs
     force_town_monsters_on: 'false'
   
   explosions:
     # Do new worlds have explosions enabled by default?
+    # You can adjust this setting for an existing world using /townyworld toggle explosion
     world_explosions_enabled: 'true'
   
     # Do new worlds have force_explosions_on enabled by default.
     # This setting overrides a towns' setting, preventing them from turning explosions off in their town.
+    # You can adjust this setting for an existing world using /townyworld toggle forceexplosion
     force_explosions_on: 'false'
   
   fire:
     # Do new worlds allow fire to be lit and spread by default?
+    # You can adjust this setting for an existing world using /townyworld toggle fire
     world_firespread_enabled: 'true'
   
     # Do new worlds have force_fire_on enabled by default?
     # This setting overrides a towns' setting.
+    # You can adjust this setting for an existing world using /townyworld toggle forcefire
     force_fire_on: 'false'
   
   # Do new worlds prevent Endermen from picking up and placing blocks, by default?
@@ -469,6 +490,8 @@ new_world_settings:
   
     # This section is applied to new worlds as default settings when new worlds are detected.
     block_delete:
+  
+      # You can adjust this setting for an existing world using /townyworld toggle unclaimblockdelete
       enabled: 'true'
   
       # These items will be deleted upon a plot being unclaimed
@@ -484,6 +507,8 @@ new_world_settings:
   
     # This section is applied to new worlds as default settings when new worlds are detected.
     mayor_plotblock_delete:
+  
+      # You can adjust this setting for an existing world using /townyworld toggle plotcleardelete
       enabled: 'true'
   
       # These items will be deleted upon a mayor using /plot clear
@@ -496,9 +521,11 @@ new_world_settings:
       # If this is enabled any town plots which become unclaimed will
       # slowly be reverted to a snapshot taken before the plot was claimed.
       #
-      # Regeneration will only work if the plot was
-      # claimed under version 0.76.2, or
-      # later with this feature enabled
+      # Regeneration will only work if the plot was claimed
+      # with this feature enabled.
+      #
+      # You can adjust this setting for an existing world using /townyworld toggle revertunclaim
+      #
       # Unlike the rest of this config section, the speed setting is not
       # set per-world. What you set for speed will be used in all worlds.
       #
@@ -509,22 +536,28 @@ new_world_settings:
   
       # These block types will NOT be regenerated by the revert-on-unclaim
       # or revert-explosion features.
-      block_ignore: ORES,LAPIS_BLOCK,GOLD_BLOCK,IRON_BLOCK,DIAMOND_BLOCK,EMERALD_BLOCK,NETHERITE_BLOCK,MOSSY_COBBLESTONE,TORCHES,SPAWNER,SIGNS,SHULKER_BOXES,BEACON,LODESTONE,RESPAWN_ANCHOR,NETHER_PORTAL,FURNACE,BLAST_FURNACE,SMOKER,BREWING_STAND,TNT,AIR,FIRE,SKULLS
+      block_ignore: ORES,LAPIS_BLOCK,GOLD_BLOCK,IRON_BLOCK,DIAMOND_BLOCK,EMERALD_BLOCK,NETHERITE_BLOCK,MOSSY_COBBLESTONE,TORCHES,SPAWNER,SIGNS,SHULKER_BOXES,BEACON,LODESTONE,RESPAWN_ANCHOR,NETHER_PORTAL,FURNACE,BLAST_FURNACE,SMOKER,BREWING_STAND,TNT,AIR,FIRE,SKULLS,DRAGON_EGG,CRYING_OBSIDIAN
   
     # This section is applied to new worlds as default settings when new worlds are detected.
     wild_revert_on_mob_explosion:
-      # Enabling this will slowly regenerate holes created in the
-      # wilderness by monsters exploding.
+  
+      # Enabling this will slowly regenerate holes created in the wilderness by monsters exploding.
+      # You can adjust this setting for an existing world using /townyworld toggle revertentityexpl
       enabled: 'true'
+  
       # The list of entities whose explosions should be reverted.
       entities: CREEPER,ENDER_CRYSTAL,ENDER_DRAGON,FIREBALL,SMALL_FIREBALL,LARGE_FIREBALL,PRIMED_TNT,MINECART_TNT,WITHER,WITHER_SKULL
+  
+      # How long before an entity-caused explosion begins reverting.
       delay: 20s
   
     # This section is applied to new worlds as default settings when new worlds are detected.
     wild_revert_on_block_explosion:
-      # Enabling this will slowly regenerate holes created in the
-      # wilderness by exploding blocks like beds.
+  
+      # Enabling this will slowly regenerate holes created in the wilderness by exploding blocks like beds.
+      # You can adjust this setting for an existing world using /townyworld toggle revertblockexpl
       enabled: 'true'
+  
       # The list of blocks whose explosions should be reverted.
       blocks: BEDS,RESPAWN_ANCHOR
     # The list of blocks to regenerate. (if empty all blocks will regenerate)
@@ -627,6 +660,12 @@ global_town_settings:
   # Number of seconds that must pass before peacfulness can be toggled by a town or nation.
   peaceful_cooldown_time: '30'
   
+  # Number of seconds that must pass before a player that has deleted their town can create a new one.
+  town_delete_cooldown_time: '0'
+  
+  # Number of seconds that must pass before a town that has unclaimed a townblock can claim it again.
+  town_unclaim_cooldown_time: '0'
+  
   # When true Towny will handle respawning, with town or resident spawns.
   town_respawn: 'false'
   
@@ -702,6 +741,9 @@ global_town_settings:
   # Commands an outlawed player cannot use while in the town they are outlawed in.
   outlaw_blacklisted_commands: somecommandhere,othercommandhere
   
+  # Commands that cannot be run by players who have an active war.
+  war_blacklisted_commands: somecommandhere,othercommandhere
+  
   # When set above zero this is the largest number of residents a town can support before they join/create a nation.
   # Do not set this value to an amount less than the required_number_residents_join_nation below.
   # Do not set this value to an amount less than the required_number_residents_create_nation below.
@@ -736,6 +778,10 @@ global_town_settings:
   
   # If Towny should show players the townboard when they login
   display_board_onlogin: 'true'
+  
+  # If set to true, Towny will prevent a townblock from being unclaimed while an outsider is within the townblock's boundaries.
+  # When active this feature can cause a bit of lag when the /t unclaim command is used, depending on how many players are online.
+  outsiders_prevent_unclaim_townblock: 'false'
   
   # If set to true, Towny will prevent a town or plot from enabling PVP while an outsider is within the town's or plot's boundaries.
   # When active this feature can cause a bit of lag when the /t toggle pvp command is used, depending on how many players are online.
@@ -944,9 +990,6 @@ plugin:
     tekkit:
       # Add any fake players for client/server mods (aka Tekkit) here
       fake_residents: '[IndustrialCraft],[BuildCraft],[Redpower],[Forestry],[Turtle]'
-  
-    # Enable using_essentials if you are using cooldowns in essentials for teleports.
-    using_essentials: 'false'
   
     # This enables/disables all the economy functions of Towny.
     # This will first attempt to use Vault or Reserve to bridge your economy plugin with Towny.
@@ -1176,6 +1219,10 @@ protection:
   # Protect living entities within a town's boundaries from being killed by players or mobs.
   mob_types: Animals,WaterMob,NPC,Snowman,ArmorStand,Villager,Hanging
   
+  # Setting this to false will allow non-player entities to harm the above protected mobs.
+  # This would include withers damaging protected mobs, and can be quite harmful.
+  are_mob_types_protected_against_mobs: 'true'
+  
   # permitted Potion Types https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html
   # ABSORPTION, BLINDNESS, CONFUSION, DAMAGE_RESISTANCE, FAST_DIGGING, FIRE_RESISTANCE, HARM, HEAL, HEALTH_BOOST, HUNGER, 
   # INCREASE_DAMAGE, INVISIBILITY, JUMP, NIGHT_VISION, POISON, REGENERATION, SATURATION, SLOW , SLOW_DIGGING, 
@@ -1320,6 +1367,19 @@ notification:
   
   # This settings sets the duration the actionbar (The text above the inventory bar) or the bossbar lasts in seconds
   notification_actionbar_duration: '15'
+  
+  bossbars:
+  
+    # The color to use for bossbar notifications.
+    # Valid colors are blue, green, pink, purple, red, white, or yellow.
+    color: white
+  
+    # The overlay to use for bossbar notifications.
+    # Valid options are progress, notched_6, notched_10, notched_12, notched_20
+    overlay: progress
+  
+    # The progress to use for the bossbar, between 0 and 1.
+    progress: '0'
   
   
 ############################################################
@@ -1613,10 +1673,16 @@ economy:
     # If True, only charge death prices for pvp kills. Not monsters/environmental deaths.
     price_death_pvp_only: 'false'
   
+    # The price that a player pays when they die. If this is a PVP death, the amount is paid to the killed.
+    # Either a flat rate or a percentage according to the price_death_type setting.
     price_death: '1.0'
   
+    # The price that a player's town pays when they die. If this is a PVP death, the amount is paid to the killed.
+    # Either a flat rate or a percentage according to the price_death_type setting.
     price_death_town: '0.0'
   
+    # The price that a player's nation pays when they die. If this is a PVP death, the amount is paid to the killed.
+    # Either a flat rate or a percentage according to the price_death_type setting.
     price_death_nation: '0.0'
   
   banks:
@@ -1841,7 +1907,9 @@ bank_history:
 # |    continue owning the plot. If tax is set to 0, the | #
 # |    towns' plot tax will be used instead.             | #
 # | mapKey: The character that shows on the /towny map   | #
-# |    commands.                                         | #
+# |    commands. When using Unicode use the \u####       | #
+# |    format, and use the HTML-code version of the      | #
+# |    unicode character.                                | #
 # | itemUseIds: If empty, will use values defined in     | #
 # |    protection.item_use_ids. If not empty this defines| #
 # |    what items are considered item_use.               | #
@@ -1986,6 +2054,9 @@ jail:
   max_jailed_newjail_behavior: '0'
   
   # If false players will not be provided with a book upon being jailed.
+  # The jail book is a book given to people when they are jailed, which explains to them
+  # how they can potentially escape from jail and other jail behaviours based on the
+  # settings you have configured for your server.
   is_jailbook_enabled: 'true'
   
   # Commands which a jailed player cannot use.
@@ -2060,7 +2131,9 @@ town_ruining:
 # |                                                      | #
 # | Used in the ascii maps for symbols not determined by | #
 # | townblocktype. See Town Block Types section for more | #
-# | options.                                             | #
+# | options. When using Unicode use the \u#### format,   | #
+# | and use the HTML-code version of the unicode         | #
+# | character.                                           | #
 # +------------------------------------------------------+ #
 ############################################################
   
