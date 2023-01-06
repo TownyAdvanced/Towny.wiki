@@ -648,6 +648,8 @@ Players can see the server's switch blocks by using the `towny switches` command
 
 Players can see the server's item_use items by using the `towny itemuse` command.
 
+An admin player can test permissions, or otherwise act as a normal player by using `/res toggle adminbypass`. The same command is run to remove the adminbypass mode. While in adminbypass mode the player will not be able to act as an admin in plots (as well as other places in Towny.)
+
 ### []()Perm-Types
 
 The 4 permission-types available are Build, Destroy, Switch and Itemuse.
@@ -709,10 +711,10 @@ Each permission-type has 4 perm-groups to which the pemissions can be set for.
 
 The four perm-groups are:
 
-- Friend/Resident
-- Town/Nation
-- Ally
-- Outsider
+- **F**riend/**R**esident
+- **T**own/**N**ation
+- **A**lly
+- **O**utsider
 
 These are displayed on your `/resident` perm line as **FTAO** and stand for **F**riend, **T**own, **A**lly, **O**utsider. For residents the Friend group consists of a player's friend list and Town consists of townmembers. 
 
@@ -782,6 +784,7 @@ A player may add or remove another player as trusted in their plots using `/plot
 
 Plot perm overrides lets a player make very specific changes to how specific players are able to use plots. To begin a player is added or removed from a plot's perm overrides using `/plot perm add|remove {name}`. After a player is on this list, the plot owner can use `/plot perm gui` to open a GUI showing an inventory of player heads (the players who've been added to the plot perm override with `/plot perm add {name}.`) When a head is clicked on, a new inventory will display the options for Build/Destroy/Switch/ItemUse and a clickable book which explains how the rest of the system works. Players on the perm overrides list will have specific build/destroy/switch/itemuse permissions in the plot, overriding any other plot perm settings.
 
+As of Towny 0.98.5.0 there is the ability to use /t trusttown add {townname}, which would make an entire Town's residentslist "trusted" by your town. This means that anyone in the 2nd town can do any build/destroy/switch/itemuse as if they were a mayor in the first town. Obviously this should only be given out under very limited circumstances, anyone added to the 2nd town after trust is given will also have full plot perm rights in the first town. There is a confirmation warning the player that uses the /t trusttown add command.
 
 []()Protection Additions Found in Towny Advanced
 ------------------------------------------------
@@ -942,6 +945,8 @@ As of Towny 0.96.6.0 there are bank history commands which open book GUIs showin
   - /ta town {townname} bankhistory {pages}
   - /ta nation {nationname} bankhistory {pages}
 ```
+
+As of Towny 0.98.5.0 the ability to use `/t deposit {$} {townname}` to deposit into other towns has been added. This requires the server admin to give the permission node `towny.command.town.deposit.othertown` in the townyperms.yml file, this permission node is not given by default.
 
 
 []()Town Bankruptcy
