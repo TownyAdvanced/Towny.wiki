@@ -1,9 +1,13 @@
 ```
-# Valid load and save types are: flatfile and mysql.
 database:
+  
+  # The Database version number. Do not change.
+  version: '1'
+  
+  # Valid load and save types are: flatfile and mysql.
   database_load: flatfile
   database_save: flatfile
- 
+  
   # SQL database connection details (IF set to use mysql).
   sql:
     hostname: localhost
@@ -13,7 +17,7 @@ database:
     username: root
     password: ''
     flags: ?verifyServerCertificate=false&useSSL=false&useUnicode=true&characterEncoding=utf-8
- 
+  
     # Modifiable settings to control the connection pooling.
     # Unless you actually know what you're doing and how Towny uses its mysql connection,
     # it is strongly recommended you do not change these settings.
