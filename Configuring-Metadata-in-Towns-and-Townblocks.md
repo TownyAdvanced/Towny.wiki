@@ -19,6 +19,8 @@ The API uses a data field system for storing metadata, which essentially works a
   - `BooleanDataField`
   - `DecimalDataField`
   - `LongDataField`
+  - `ByteDataField`
+  - `LocationDataField`
 
 Each of the data fields hold a specific type of data that is properly deserialized when Towny loads.
 
