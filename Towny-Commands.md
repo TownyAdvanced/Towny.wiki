@@ -144,6 +144,7 @@
         -   ignoreplots - Turns on/off plot notifications in town.
         -   reset - This turns off all modes that are active.
         -   infotool - Allows an admin to use the clay brick tool to determine the Bukkit names/classes of blocks and entities.
+        -   adminbypass - Used to make admins play as non-admins.
     -   set
         -   perm
             -   {on/off} - Edits the perm line on the resident screen. [See here for details.](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms)
@@ -200,6 +201,7 @@
     -   deposit 
         - {$} - Adds money from player to the town bank.
         - all - Deposits all of your money into the town bank.
+        - {$} {townname} - Deposits money from player into the specified town's bank.
     -   baltop {townname} - Opens a book displaying the richest players in a town.
     -   bankhistory {#} - Opens a book GUI with # number of transactions listed, showing the town bank history.
     -   buy
@@ -272,7 +274,10 @@
         -   add {name} - Adds a player as Trusted to the entire town.
         -   remove {name} - Removes a player from being Trusted by the entire town.
         -   list - Displays a list of trusted players for the town.
-
+    -   trusttown
+        -   add [townname] - Adds an entire town as trusted in your town.
+        -   remove [townname] - Removes an entire town as trusted in your town.
+        -   list - Displays a list of trusted towns in your town.
 
 []()/nation
 -----------
@@ -405,6 +410,14 @@
     -   settownlevel 
         - # - Manually overrides a town's townlevel to a number, 1 through x, where x is the last townlevel.
         - unset - Removes the manual override and returns a town to using the normal townlevel based on resident count.
+    -   trust
+        - add [playername]
+        - remove [playername]
+        - list
+    -   trusttown
+        - add [townname]
+        - remove [townname]
+        - list
     -   giveboughtblocks
         - # - Allows an admin to give purchased blocks (the ones gotten via `/t buy bonus`,) use negative numbers to take away purchased blocks. 
         - unset - Removes all purchased townblocks from the town.
@@ -451,6 +464,7 @@
     -   regenerations (on|off) - Toggles explosion regen and unclaimed revert in the wilderness of each world off or on.
 
   - set
+    - founder {townname} {foundername} - Sets the founder of a town.
     - plot {town} - Sets a plot to a town.
         -   When in a town only a single plot can be transfered at one time. Does not require a town to have available townblocks to claim.
         -   When in the wilderness two types of sub commands can be used to do area claims:
@@ -524,6 +538,7 @@
         -   warallowed - Turn on/off whether war plugins should operate in this world.
         -   plotcleardelete - Turn on/off whether the `/plot clear` command can be used.
         -   unclaimblockdelete {on|off} - Turns on/off the delete-blocks-on-unclaim feature in the world.
+        -   unclaimentitydelete {on|off} - Toggles a world's unclaiming-deletes-entities feature off and on.
     -   set
         -   wildname {name} - Sets name of the wilderness.
         -   wildperm {perm} .. {perm} - Deprecated.
