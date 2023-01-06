@@ -37,6 +37,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 -   towny.command.townyadmin.*
     -   towny.command.townyadmin
     -   towny.command.townyadmin.set.*
+        -   towny.command.townyadmin.set.founder
         -   towny.command.townyadmin.set.mayor
         -   towny.command.townyadmin.set.plot - For mods who don't have the full towny.admin permission node but are able to change plots to other towns.
         -   towny.command.townyadmin.set.capital
@@ -62,6 +63,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.town.outlaw
         -   towny.command.townyadmin.town.outpost
         -   towny.command.townyadmin.town.rank
+        -   towny.command.townyadmin.town.trust
+        -   towny.command.townyadmin.town.trusttown
         -   towny.command.townyadmin.town.unruin
         -   towny.command.townyadmin.town.withdraw
         -   towny.admin.spawn
@@ -219,6 +222,19 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.town.spawn.ally : Ability to spawn to towns in nations allied with yours.
         -   towny.town.spawn.public : Ability to spawn to unaffilated public towns.
         -   towny.town.spawn.outpost : Ability to spawn to your own town's outposts. This is a child node of towny.town.spawn.town and must be negated if you do not want players to teleport to their outposts (ex in Groupmanager: - -towny.town.spawn.outpost)
+    -   towny.town.spawn.nation.bypass_public:
+        - description: User is permitted to use /town spawn when:
+            - they are a member of the same nation and, 
+            - the town isn't public and,
+            - is_nation_ally_spawning_requiring_public_status is true.
+        - default: false, and not a child node of towny.town.spawn.*
+    -   towny.town.spawn.ally.bypass_public:
+        - description: User is permitted to use /town spawn when:
+            - they are a member of an allied nation and,
+            - the town isn't public and,
+            - is_nation_ally_spawning_requiring_public_status is true.
+        - default: false, and not a child node of towny.town.spawn.*
+    -   Give either of the above two nodes to allow a king or otherwise special nation member to still travel to an allied town when other nation members/allies are stopped, because the town is not public, and the config requires public status.
 
 - towny.command.town.*
     - towny.command.town.here
@@ -238,6 +254,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     - towny.command.town.leave
     - towny.command.town.withdraw
     - towny.command.town.deposit
+    - towny.command.town.deposit.othertown - Not a child node of towny.command.town.deposit, must be given if you want to allow depositing to other towns.
     - towny.command.town.bankhistory
     - towny.command.town.rank.*
     - towny.command.town.reslist
@@ -433,6 +450,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyworld.toggle.revertblockexpl
         -   towny.command.townyworld.toggle.plotcleardelete
         -   towny.command.townyworld.toggle.unclaimblockdelete
+        -   towny.command.townyworld.toggle.unclaimentitydelete
         -   towny.command.townyworld.toggle.wildernessuse
     -   towny.command.townyworld.regen
     -   towny.command.townyworld.undo
@@ -490,7 +508,16 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
   -   This can be useful for server operators who want to test if a player has a permission node to make sure they are part of a town.
   -   Examples could include an NPC that required a specific permission node to interact with.
 
+- towny.nation.{nationname}:
+
+  Players who are in a nation now receive a permission node, towny.nation.{nationname}.
+
+  -   This can be useful for server operators who want to test if a player has a permission node to make sure they are part of a specific nation.
+  -   Examples could include an NPC that required a specific permission node to interact with.
+
 - towny.townless - Players with no Town will have this permission node given to them.
+
+- towny.nationless - Players with no Nation will have this permission node given to them.
 
 -   TownyPerms feature: town/nation placeholder nodes
     -   You can now add placeholder permission nodes into Townyperms.
