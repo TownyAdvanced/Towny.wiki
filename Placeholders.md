@@ -146,6 +146,9 @@ _Introduced as of v0.98.4.0_
 - `%townyadvanced_player_plot_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the plot.
 - `%townyadvanced_town_balance_unformatted%` - Shows the town's raw cached bank balance.
 - `%townyadvanced_nation_balance_unformatted%` - Shows the nation's raw cached bank balance.
+
+_Introduced as of v0.98.5.0_
+- `%townyadvanced_nation_or_town_name%` - Displays a player's nation name or, if no nation, their town name or, blank if they have no town.
 </details>
 
 <details open>
@@ -158,6 +161,7 @@ _Introduced as of v0.98.4.0_
 - `%townyadvanced_town_tag%` - Displays town tag (if they have one.)
 - `%townyadvanced_town_tag_override%` - Displays town tag (if they have one,) or the full town name.
 
+- `%townyadvanced_nation_or_town_name%` - Displays a player's nation name or, if no nation, their town name or, blank if they have no town.
 
 - `%townyadvanced_nation%` - Displays nation name (if they have one.)
 - `%townyadvanced_nation_formatted%` - Displays long-form nation name (if they have one.)
