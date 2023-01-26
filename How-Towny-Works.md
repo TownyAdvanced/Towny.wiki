@@ -1240,7 +1240,7 @@ As of Towny 0.97.1.0 admins are able to edit the townyperms.yml ingame using the
 
 Towny has support multi-language support. Languages available [can be found on the Crowdin page for TownyAdvanced.](https://crowdin.com/project/townyadvanced) If you don't see your language available ask for it on the discord or in an issue ticket.
 
-Towny uses the Minecraft game client's locale to determine which language Towny's messages will appear in, as long as it is one of the languages on our Crowdin page.
+Towny uses the Minecraft game client's locale to determine which language Towny's messages will appear in, as long as it is one of the languages on our Crowdin page. This means that player's determine which Language they see Towny's messages in. The player sets their Minecraft Language, in their Minecraft Settings, and Towny reads what locale the client wants to see Towny using.
 
 The server admin can select the default language in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)'s `language:` setting. This is the language that most console messages will appear in, as well as the language for players whose language is not natively supported.
 
