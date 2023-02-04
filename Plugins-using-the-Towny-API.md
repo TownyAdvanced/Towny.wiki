@@ -50,6 +50,8 @@ The following plugins have used the Towny API to use their features according to
 
 **[TownyElections](https://github.com/lofi-enjoyer/TownyElections)** - Elections plugins for Towny if it feels too authoritarian for you
 
+**[TownyWild](https://www.spigotmc.org/resources/townywild.107829/)** - Timed wilderness protection when exiting a town for the Towny plugin.
+
 
 ## Plugins using Metadata
 
