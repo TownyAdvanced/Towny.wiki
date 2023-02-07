@@ -298,6 +298,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.toggle.public
         -   towny.command.town.toggle.explosion
         -   towny.command.town.toggle.fire
+        -   towny.command.town.toggle.neutral
         -   towny.command.town.toggle.mobs
         -   towny.command.town.toggle.taxpercent
         -   towny.command.town.toggle.open
