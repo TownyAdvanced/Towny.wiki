@@ -408,7 +408,7 @@
         - upkeep - Toggles a town's hasUpkeep flag, set to false to stop a town paying upkeep costs.
     -   set [any /t set command]... - Use a town's set command for them.
     -   settownlevel 
-        - # - Manually overrides a town's townlevel to a number, 1 through x, where x is the last townlevel.
+        - `#` - Manually overrides a town's townlevel to a number, 1 through x, where x is the last townlevel.
         - unset - Removes the manual override and returns a town to using the normal townlevel based on resident count.
     -   trust
         - add [playername]
@@ -419,7 +419,7 @@
         - remove [townname]
         - list
     -   giveboughtblocks
-        - # - Allows an admin to give purchased blocks (the ones gotten via `/t buy bonus`,) use negative numbers to take away purchased blocks. 
+        - `#` - Allows an admin to give purchased blocks (the ones gotten via `/t buy bonus`,) use negative numbers to take away purchased blocks. 
         - unset - Removes all purchased townblocks from the town.
     -   meta - used to view a town's metadata.
         - set [key] [value] - Sets a metadata.
