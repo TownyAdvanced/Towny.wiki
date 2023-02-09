@@ -496,7 +496,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 
 ## Miscellaneous Nodes
 
-- towny.outlaw.jailer : Required to cause otlaws killed in your town to be sent to your jail. Given to mayors, assistants and sheriffs by default.
+- towny.outlaw.jailer : Required to cause outlaws killed in your town to be sent to your jail. Given to mayors, assistants and sheriffs by default.
 
 - towny.tax_exempt - Grant this permisison to any rank you do not want to pay taxes. ** ONLY works in TownyPerms **. Will not work in external permission plugins.
 
