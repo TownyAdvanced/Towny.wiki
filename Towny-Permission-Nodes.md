@@ -304,6 +304,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.toggle.open
         -   towny.command.town.toggle.nationzone
     - towny.command.town.trust
+    - towny.command.town.trusttown
     - towny.command.town.mayor
     - towny.command.town.delete : player can delete their town
     - towny.command.town.join : a player can join an open town
