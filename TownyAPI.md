@@ -180,12 +180,12 @@ Any Location is accepted.
 
 To find the town a player is standing in, you have to look at the TownBlock, which is what towns are made up of. Looking up a TownBlock from a player's location can return null if the player is standing in the wilderness, so it is recommended that you perform an isWilderness(Location loc) test [seen directly above on this page] before you look up the TownBlock.
 ```java
-   Town town = TownyAPI.getInstance().getTownBlock(player.getLocation()).getTown();
-   if (resident.getTownOrNull().equals(town)) {
+   Town town = TownyAPI.getInstance().getTown(player.getLocation());
+   if (town != null && resident.hasTown() && resident.getTownOrNull().equals(town)) {
        //Execute your code here
    }
    //Or:
-   if (town.hasResident(player.getName())) {
+   if (town != null && town.hasResident(player.getName())) {
        //Execute your code here
    }
 ```
