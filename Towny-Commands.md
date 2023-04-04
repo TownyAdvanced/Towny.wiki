@@ -250,7 +250,9 @@
         -   embassyprice {$} - Sets default cost of a embassy plot for the town.
         -   embassytax {$} - Set taxes collected from each resident daily, per embassy plot that they own.
         -   title {name} {titlegoeshere} - Mayor command to add a Title to a member of the town.
+        -   title {name} - Mayor command to remove a Title from a member of the town.
         -   surname {name} {surnamegoeshere} - Mayor command to add a Suffix to a member of the town.
+        -   surname {name} - Mayor command to remove a Suffix from a member of the town.
         -   primaryjail - Sets your town's primary jail.
 
     -   toggle
@@ -341,7 +343,9 @@
         -   spawn - Sets the nation spawn point.
         -   spawncost - Sets the cost of public spawns to that nation's spawn point. No effect on members of the nation or nation-allies
         -   title {name} {titlegoeshere} - King command to add a Title to a member of the nation.
+        -   title {name} - King command to clear a Title from a member of the nation.
         -   surname {name} {surnamegoeshere} - King command to add a Suffix to a member of the nation.
+        -   surname {name} - King command to clear a Suffix from a member of the nation.
         -   tag {upto4character} - Sets the nation's tag, which is sometimes used on that chat line.
             -   clear - Clears the tag set for the nation.
         -   mapcolor {color} - Sets the colour seen on the dynmap-towny webpage.
