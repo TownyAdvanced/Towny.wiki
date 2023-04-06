@@ -187,6 +187,9 @@ Towny gives you the ability to customize the naming scheme applied to Mayors, Na
     upkeepModifier: 1.0
     townOutpostLimit: 0
     debtCapModifier: 1.0
+    peacefulCostMultiplier: 1.0
+    bankCapModifier: 1.0
+    resourceProductionModifier: 1.0
     townBlockTypeLimits:
     - shop: 2
     - arena: 2
@@ -201,6 +204,9 @@ Towny gives you the ability to customize the naming scheme applied to Mayors, Na
     upkeepModifier: 1.0
     townOutpostLimit: 1
     debtCapModifier: 1.0
+    peacefulCostMultiplier: 1.0
+    bankCapModifier: 1.0
+    resourceProductionModifier: 1.0
     townBlockTypeLimits:
     - shop: 5
     - arena: 4
@@ -219,6 +225,9 @@ These are read as follows:
 |`upkeepModifier: 1.0`| Use a higher multiplier to increase the upkeep as towns get more residents.<br> Does not affect servers with `town_plotbased_upkeep:true` in which case it is based off of plot-count rather than resident-count, *unless* you've also got `town_plotbased_upkeep_affected_by_town_level_modifier:true` )|
 |`townOutpostLimit: 1`| This is how many outposts a Town can claim.<br> Requires `limit_outposts_using_town_and_nation_levels` set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). | 
 |`debtCapModifier: 1.0`| When `debt_cap_uses_town_levels` is set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), the `debt_cap` `override` price will be multiplied by the debtCapModifier in the town_level. (Ex: debtCapModifier of 3.0 and debt_cap.override of 1000.0 would set a debtcap of 3.0 x 1000 = 3000.)|
+|`peacefulCostMultiplier: 1.0`| Affects the cost a town will pay to remain neutral, based on the town population, multiplying population times the `economy.price_town_neutrality` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).|
+|`resourceProductionModifier: 1.0`| Alters the resources gained daily for a town from the [TownyResources](https://github.com/TownyAdvanced/TownyResources) plugin.|
+|`bankCapModifier: 1.0`| Affects the maximum amount a town is allowed to store in their town bank, based on the town population, multiplying population times the `economy.banks.town_bank_cap` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).|
 |`townBlockTypeLimits`| townBlockTypeLimits is a list which may or may not be present. If a server wants to limit the amount of each [Plot Type](#plot-types) a town can have, this is where it is done. A list can be empty `[]` or it can have as many or as few of the plot types present. |
 
 -   The two levels above are for towns of 1 and 2 residents. When a town is created the mayor's new town has (Settlement) added to the end of his townname and he is given the prefix of Hermit. When the mayor gets a second resident his town becomes Townname (Hamlet) and he receives the prefix of Chief.
@@ -240,6 +249,8 @@ These are read as follows:
             nationTownUpkeepModifier: 1.0
             nationZonesSize: 1
             nationBonusOutpostLimit: 2
+            peacefulCostMultiplier: 1.0
+            bankCapModifier: 1.0
 
         -   numResidents: 20
             capitalPrefix: ''
@@ -253,6 +264,8 @@ These are read as follows:
             nationTownUpkeepModifier: 1.0
             nationZonesSize: 2
             nationBonusOutpostLimit: 3
+            peacefulCostMultiplier: 1.0
+            bankCapModifier: 1.0
 ```
 
 These are read as follows:
@@ -270,6 +283,8 @@ These are read as follows:
 |`nationTownUpkeepModifier: 1.0`| Joining a nation will lower/raise how much town upkeep your town pays. This multiplier is calculated after all other multipliers have their effect on the town upkeep cost. When set at 1.0, there is no change to upkeep.|
 |`nationZonesSize: 2`| How many plots wide the NationZone is surrounding a town.|
 |`nationBonusOutpostLimit: 2`| How many outposts more that the town can claim on top of it's usual limit.|
+|`peacefulCostMultiplier: 1.0`| Affects the cost a nation will pay to remain neutral, based on the nation population, multiplying population times the `economy.price_nation_neutrality` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).|
+|`bankCapModifier: 1.0`| Affects the maximum amount a town is allowed to store in their town bank, based on the town population, multiplying population times the `economy.banks.town_bank_cap` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).|
 
 ------------------------------------------------------------------------
 
@@ -333,6 +348,8 @@ As of 0.95.0.0 you may set a refund amount for unclaiming townblocks at `economy
 As of 0.95.0.0 you may make the cost of claiming townblocks increase at `economy.new_expand.price_claim_townblock_increase`. When set to 1 this is deactivated. 1.3 means +30% to every bonus claim block cost. Cost increase can be seen in `/towny prices` output.
 
 As of 0.96.3.0 you can set the maximum price that the `economy.new_expand.price_claim_townblock_increase` can reach. This is set at `economy.new_expand.max_price_claim_townblock` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+
+As of 0.99.0.0 you can force Towns to claim their land in different shapes. The `town.min_adjacent_blocks` found in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) sets a rule on how many adjacent townblocks must be next to a plot in order to be claimed by a town. By default this is set to -1 and is inactive but when set to 2 or 3 it can be used to prevent claiming in straight lines.
 
 ### []()Setting How Many Town Blocks A Town Receives
 
