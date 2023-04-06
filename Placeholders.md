@@ -154,6 +154,9 @@ _Introduced as of v0.98.4.0_
 
 _Introduced as of v0.98.5.0_
 - `%townyadvanced_nation_or_town_name%` - Displays a player's nation name or, if no nation, their town name or, blank if they have no town.
+
+_Introduced as of v0.99.0.0_
+- `%townyadvanced_townblock_next_claim_price%` - Displays the cost of the player's town's next claim, taking into account any townblock price increase rules. 
 </details>
 
 <details open>
@@ -259,6 +262,7 @@ _Introduced as of v0.98.5.0_
 - `%townyadvanced_townblock_claim_price%` - Shows the base price of claiming a TownBlocking using /t claim.
 - `%townyadvanced_townblock_unclaim_price%` - Shows the base price of claiming a TownBlocking using /t unclaim.
 - `%townyadvanced_outpost_claim_price%` - Shows the price of claiming an outpost using /t claim outpost.
+- `%townyadvanced_townblock_next_claim_price%` - Displays the cost of the player's town's next claim, taking into account any townblock price increase rules. 
 - `%townyadvanced_town_merge_cost%` - Shows the base cost to merge a town.
 - `%townyadvanced_town_merge_per_plot_percentage%` - Shows the percentage of the TownBlock claim price that the merging Town will have to pay in order to do a merge.
 - `%townyadvanced_town_reclaim_cost%` - Shows the cost to reclaim a town.
