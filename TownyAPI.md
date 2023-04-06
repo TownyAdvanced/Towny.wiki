@@ -9,6 +9,7 @@
     * [Checking if a player can build/destroy somewhere](#checking-if-a-player-can-builddestroy-somewhere)
     * [Checking if Towny would prevent PVP damage](#checking-if-towny-would-prevent-pvp-damage)
     * [Adding your own subcommands](#adding-your-own-subcommands)
+    * [Adding your own TownBlock types](#adding-your-own-townblocktypes)
     * [Adding your own language strings](#adding-your-own-language-strings)
  * [Some useful events](#some-useful-events)
  * [Towny Action Events](#towny-action-events)
