@@ -45,7 +45,7 @@ The builds of Towny beyond version 0.94.0.12 are available on Maven.
 	<dependency>
 	    <groupId>com.github.TownyAdvanced</groupId>
 	    <artifactId>towny</artifactId>
-	    <version>0.98.5.0</version>
+	    <version>0.99.0.0</version>
 	    <scope>provided</scope>
 	</dependency>
   </dependencies>  
@@ -58,7 +58,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.TownyAdvanced:Towny:0.98.5.0'
+    compileOnly 'com.github.TownyAdvanced:Towny:0.99.0.0'
 }
 
 ```
@@ -80,7 +80,7 @@ As of Towny 0.97.5.7, Towny's has been available at Glare's repo.
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>towny</artifactId>
-      <version>0.98.5.0</version>
+      <version>0.99.0.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
@@ -94,7 +94,7 @@ repositories {
     }
 
 dependencies {
-    compileOnly 'com.palmergames.bukkit.towny:towny:0.98.5.0'
+    compileOnly 'com.palmergames.bukkit.towny:towny:0.99.0.0'
 }
 
 ```
@@ -141,7 +141,7 @@ After you've configured your settings.xml file above you may enter the text belo
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>Towny</artifactId>
-      <version>0.98.5.0</version>
+      <version>0.99.0.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>  
@@ -351,6 +351,57 @@ TownyCommandAddonAPI.addSubCommand(myCommand);
 
 </details>
 
+### Adding your own TownBlockTypes
+
+As of version 0.99.0.0, injecting custom TownBlockTypes is possible withtout any intervention by an admin using your plugin!
+
+TownBlockTypes are commonly known as Plot types in Towny, which mayors can set their plots to: ie, Farms, Inns, Jails, Embassies, Shops, etc.
+
+To add your own TownBlockType you will need to register it with the Towny TownBlockTypeHandler, <strong>in your Plugin's onLoad() method</strong>:
+```java
+public static void registerCustomPlot() {
+	if (TownBlockTypeHandler.exists(YOUR_CUSTOM_PLOT_TYPE_NAME)) {
+		return;
+	}
+
+	TownBlockType customPlot = new TownBlockType(YOUR_CUSTOM_PLOT_TYPE_NAME, new TownBlockData() {
+		@Override
+		public String getMapKey() {
+			return "@" // A single character to be shown on the /towny map and /towny map hud
+		}
+		@Override
+		public double getCost() {
+			return 100.0 // A cost that will be paid to set the plot type.
+		}
+	});
+	try {
+		TownBlockTypeHandler.registerType(customPlot);
+	} catch (TownyException e) {
+		YourLogger.severe(e.getMessage());
+	}
+}
+```
+It is important to call the above method in your onLoad() and also have it ready to be called from a listener class:
+
+```java
+
+// Re-register the TownBlockType when/if Towny reloads itself.
+@EventHandler
+public void onTownyLoadTownBlockTypes(TownBlockTypeRegisterEvent event) {
+	YOUR_PLUGIN_INSTANCE.registerCustomPlot();
+}
+```
+
+The above code will mean that a player can use /plot set `YOUR_CUSTOM_PLOT_TYPE_NAME` to set the plot type to your custom type.
+
+TownBlockTypes offer much more than just MapKeys and Costs, you can see what is available to use by reading about [TownBlockData](https://github.com/TownyAdvanced/Towny/blob/master/src/com/palmergames/bukkit/towny/object/TownBlockData.java) which all TownBlockTypes have.
+
+Events you'll want to consider listening to in order to add more logic to your Custom TownBlockType will include: 
+  - PlayerChangePlotTypeEvent
+  - PlotPreChangeTypeEvent
+  - TownBlockStatusScreenEvent
+  - TownPreUnclaimCmdEvent
+
 ### Adding your own language strings
 
 As of version 0.98.0.0, you can inject language strings into Towny, which you can then display to players (in their own locale,) using TownyMessaging.
@@ -362,7 +413,7 @@ translations hashmap. Enabling the given plugin to use Towny's built-in
 messaging and translating so that messages will display in the player's own
 Locale (determined by the client's locale setting.)
 
-Language files should be saved in your plugin's resources\lang\ folder, using
+Language files should be saved in your plugin's `resources\lang\` folder, using
 valid Locale file names ie: en-US.yml, de-DE.yml. Locales which do not appear
 in Minecraft will not be used.
 
@@ -373,8 +424,7 @@ locales.
 Example: 
 ```java
     Plugin plugin = Towny.getPlugin();                                                     // replace Towny with your plugin's main Class.
-    Path langFolderPath = Paths.get(plugin.getDataFolder().getPath()).resolve("lang");
-    TranslationLoader loader = new TranslationLoader(langFolderPath, plugin, Towny.class); // replace Towny with your plugin's main Class.
+    TranslationLoader loader = new TranslationLoader(plugin);
     loader.load();
     TownyAPI.addTranslations(plugin, loader.getTranslations());
 ````
