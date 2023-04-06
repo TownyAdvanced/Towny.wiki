@@ -404,6 +404,7 @@
     -   spawn - Admin command to spawn at at town spawn.    
     -   outpost # - Admin command to spawn at any towns outposts.
     -   delete - Admin command to delete a town.
+    -   buy .... - Admin command to use the buy command as though you were a part of the town.
     -   rank {add/remove} {name} {rank} - Admin command to give/remove a rank to a town member.
     -   toggle [any /t toggle command]... - Use a town's toggles for them.
         - forcepvp - Set the town's AdminEnabledPVP setting to true or false.
