@@ -86,7 +86,6 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.nation.transfer
         -   towny.command.townyadmin.nation.withdraw
     -   towny.command.townyadmin.toggle.* - Allows use of '/ta toggle ...'
-        -   towny.command.townyadmin.toggle.war
         -   towny.command.townyadmin.toggle.neutral
         -   towny.command.townyadmin.toggle.npc
         -   towny.command.townyadmin.toggle.devmode
@@ -424,8 +423,6 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.command.towny.time
     -   towny.command.towny.universe
     -   towny.command.towny.version
-    -   towny.command.towny.war
-    -   towny.command.towny.war.hud
     -   towny.command.towny.spy
 
 ## /Townyworld Nodes
