@@ -446,7 +446,7 @@ Events thrown by Towny can be imported here:
 ```java
 import com.palmergames.bukkit.towny.event.*EventNameHere*
 ```
-[For a full list of Events check out the github.](https://github.com/TownyAdvanced/Towny/tree/master/src/com/palmergames/bukkit/towny/event)
+[For a full list of Events check out the github.](https://github.com/TownyAdvanced/Towny/tree/master/Towny/src/main/java/com/palmergames/bukkit/towny/event)
 
 # Towny Action Events
 
@@ -485,7 +485,7 @@ Of note: event.setMessage() will use Towny's internal messaging to send your can
 
 # Of use to Shop Plugin developers:
 
--   Our [ShopPlotUtil](https://github.com/TownyAdvanced/Towny/blob/master/src/com/palmergames/bukkit/towny/utils/ShopPlotUtil.java) provides easy-to-use tests to query if a player can make a shop at a location.
+-   Our [ShopPlotUtil](https://github.com/TownyAdvanced/Towny/blob/master/Towny/src/main/java/com/palmergames/bukkit/towny/utils/ShopPlotUtil.java) provides easy-to-use tests to query if a player can make a shop at a location.
 
 # Working with Town and TownBlock MetaData
 
