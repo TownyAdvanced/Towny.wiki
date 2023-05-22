@@ -395,7 +395,7 @@ public void onTownyLoadTownBlockTypes(TownBlockTypeRegisterEvent event) {
 
 The above code will mean that a player can use /plot set `YOUR_CUSTOM_PLOT_TYPE_NAME` to set the plot type to your custom type.
 
-TownBlockTypes offer much more than just MapKeys and Costs, you can see what is available to use by reading about [TownBlockData](https://github.com/TownyAdvanced/Towny/blob/master/src/com/palmergames/bukkit/towny/object/TownBlockData.java) which all TownBlockTypes have.
+TownBlockTypes offer much more than just MapKeys and Costs, you can see what is available to use by reading about [TownBlockData](https://github.com/TownyAdvanced/Towny/blob/master/Towny/src/main/java/com/palmergames/bukkit/towny/object/TownBlockData.java) which all TownBlockTypes have.
 
 Events you'll want to consider listening to in order to add more logic to your Custom TownBlockType will include: 
   - PlayerChangePlotTypeEvent
