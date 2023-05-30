@@ -157,6 +157,10 @@ _Introduced as of v0.98.5.0_
 
 _Introduced as of v0.99.0.0_
 - `%townyadvanced_townblock_next_claim_price%` - Displays the cost of the player's town's next claim, taking into account any townblock price increase rules. 
+
+_Introduced as of v0.99.1.0_
+- `%townyadvanced_resident_primary_rank_spaced%` - Displays a resident's primary rank with a space afterwards.
+- `%townyadvanced_player_status%` - Displays Nomad, Resident, Mayor or King, depending on what position the player is in.
 </details>
 
 <details open>
@@ -194,6 +198,8 @@ _Introduced as of v0.99.0.0_
 - `%townyadvanced_towny_postfix%` - Displays surname if it exists, falls back to mayor and king postfixes.
 - `%townyadvanced_town_ranks%` - Displays either Mayor, or the various town ranks a player has or nothing if they have none.
 - `%townyadvanced_nation_ranks%` - Displays either King, or the various nation ranks a player has or nothing if they have none.
+- `%townyadvanced_resident_primary_rank%` - Displays a prefix associated with a player's highest-priority nation or town rank.
+- `%townyadvanced_resident_primary_rank_spaced%` - Displays a resident's primary rank with a space afterwards.
 - `%townyadvanced_player_status%` - Displays Nomad, Resident, Mayor or King, depending on what position the player is in.
 - `%townyadvanced_towny_colour%` - Used to show colours before nomads, residents, mayors and kings. (Set in the config.yml.)  
 
