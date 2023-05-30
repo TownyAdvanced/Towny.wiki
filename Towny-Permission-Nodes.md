@@ -308,7 +308,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     - towny.command.town.delete : player can delete their town
     - towny.command.town.join : a player can join an open town
     - towny.command.town.add : player can add a player to their town.
-    - towny.command.town.kick :player can kick a player from their town.
+    - towny.command.town.kick : player can kick a player from their town.
+    - towny.command.town.takeoverclaim : player can use the /t takeoverclaim command to steal land from overclaimed towns.
     - towny.command.town.claim.*
         -   towny.command.town.claim.town : User is able to expand his town with /town claim (used when world is set as unclaimable in /townyworld)
         -   towny.command.town.claim.outpost : to allow/block claiming of outposts via permissions. (Will still require outposts to be enabled in the config.)
@@ -320,6 +321,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.invite.manage.* : User can manage invites.
             -   towny.command.town.add : User can add residents to towns.
                 -   towny.command.town.invite.add 
+                -   towny.command.town.invite.add.multiple : When set to false, mayors/assistants will not be able to send out more than one town invite at a time, preventing spamming townless players. 
             -   towny.command.town.invite.accept
             -   towny.command.town.invite.deny
         -   towny.command.town.invite.sent : User can see sent invites from their town.
