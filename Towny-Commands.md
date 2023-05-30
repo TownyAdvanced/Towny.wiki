@@ -264,6 +264,7 @@
         -   taxpercent - Turn on/off taxing by percent/flatrate.
         -   nationzone - Turn on/off the town's NationZone.
         -   open - Turn on/off public joining to your town.
+    -   takeoverclaim - Used by a mayor to take over land from an overclaimed town, when overclaiming is allowed in the config.
     -   join {townname} - Command to join a town that doesn't require invites.
     -   jail
         -   list - Shows jail number, name, coord, cellcount and which jail is the primary jail.
@@ -407,6 +408,8 @@
     -   buy .... - Admin command to use the buy command as though you were a part of the town.
     -   rank {add/remove} {name} {rank} - Admin command to give/remove a rank to a town member.
     -   toggle [any /t toggle command]... - Use a town's toggles for them.
+        - conquered - Set the town's conquered status off.
+        - forcemobs - Set the town's forced-mobs setting true or false.
         - forcepvp - Set the town's AdminEnabledPVP setting to true or false.
         - forcedisablepvp - Sets the town's AdminDisabledPVP setting to true or false.
         - unlimitedclaims - Removes the townblock limit for the given town.
@@ -562,6 +565,7 @@
   - list  - Shows a list of invites you have received from towns.
   - accept {town}  - Accepts an invite to join a town.
   - deny {town}  - Denies an invite to join a town.
+  - deny all - Denies all of a player's received town invites.
 
 
 []()Chat Commands
