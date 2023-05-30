@@ -370,6 +370,31 @@ As of Towny 0.96.3.0 you can set a maximum price that the `price_purchased_bonus
 
 Admins are able to give/take these purchased townblocks from towns using the `/ta town TOWNNAME giveboughtblocks [#|unset]` command. Use a negative number to remove townblocks, or unset to remove all purchased townblocks.
 
+### []()Overclaiming Townblocks
+
+As of Towny 0.99.1.0, a feature called Overclaiming has been added to Towny. It is disabled by default and has to be enabled at `town.overclaiming.being_overclaimed_allows_other_towns_to_steal_land` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+
+When the feature is enabled towns which have become "overclaimed". Towns are considered "overclaimed" when their townblock limit is less than what they have claimed, ie: 120/100 TownBlocks.
+
+Land is stolen one plot at a time using the the `/t overclaim` command. It has some requirements:
+- This command must be used at the edge of a town, which is adjacent to your town.
+- Your own town cannot be overclaimed.
+- You must be able to pay the special cost set in the config at `economy.takeoverclaim.price`
+- Towns can only have land stolen from them until they are no longer overclaimed!
+
+TownBlocks that can be stolen will have a [TakeoverClaim Available] added to their ChunkNotification.
+
+Mayors of overclaimed towns, and potentially-soon-overclaimed towns will see various messages warning them:
+- on login while being overclaimed, 
+- when they approach their claim limit while claiming land, 
+- and when they lose a resident that would put them at risk of being overclaimed.
+
+Overclaiming does not allow a town to be split into two separate parts, requiring the Town that is stealing land to work from the outside inwards.
+
+Important: 
+- It is highly recommended to only use this on servers where outposts are disabled, and requiring a number of adjacent claims over 1 is enabled.
+- There is an option to prevent stealing land too close to a Town's HomeBlock in the config at `town.overclaiming.overclaiming_prevented_by_homeblock_radius`!
+
 []()Plot Groups
 ---------------
 Plots can be grouped together into _plot groups_. This allows plots to be sold/bought and manipulated as if it were one Plot. To create a group a player must have the proper permissions to operate on it. The player then stands in the plot and executes: `/plot group add {group_name}`, Towny will add the plot you're standing in, into a group if it exists, or create a new one if a group with that name doesn't exist. Simply repeat the command `/plot group add {same_group_as_above}` while standing in other plots to add those plots to the group. 
@@ -1017,6 +1042,8 @@ While ruined a town is subject to the following:
 
 Town ruining is a useful method of preventing conquered towns from escaping their Nation by deleting their town and immediately and reclaiming their land under a new town. Town ruining was originally developed by Goosius for [SiegeWar](https://github.com/TownyAdvanced/SiegeWar).
 
+As of Towny 0.99.1.0 you can cause the town's remaining bank balance to be sent to the nation bank. This is disabled by default but can be enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_ruining.town_ruins.town_bank_is_sent_to_nation`.
+
 ### Town Reclaiming
 Town reclaiming is enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_ruining.town_ruins.reclaim_enabled`. When enabled any town member will be able to use the `/town reclaim` command in order to become the town's new mayor. This command will cost money, which is configured at `economy.new_expand.price_reclaim_ruined_town` and can be seen in the `/towny prices` screen.
 
@@ -1249,6 +1276,18 @@ Some ranks are assigned by Mayors or Kings, and supplement the ranks the players
 A resident of a town can see the ranks within their town using `/town ranklist`. A mayor can use `/town rank {add|remove} {playername} {rankname}` to give a player a new rank within their town. A king can use `/nation rank {add|remove} {playername} {rankname}` to give a player a new rank within their nation.
 
 As of Towny 0.97.1.0 admins are able to edit the townyperms.yml ingame using the `/ta townyperms` command. See `/ta townyperms ?` for commands and information.
+
+As of Towny 0.99.1.0 admins are able to assign priorities to Town and Nation ranks, allowing a prefix to be set for ranked players. The Town and Nation ranks in the townyperms.yml can now be assigned two permission nodes:
+- towny.rankpriority.#
+- towny.rankprefix.<somewordshere>
+
+Ex: Assistant rank can be given:
+- towny.rankpriority.100
+- towny.rankprefix.&a<Assistant>&r
+The Sheriff rank can be given:
+- towny.rankpriority.500
+- towny.rankprefix.&b<Sheriff>&r
+A player that has both the sheriff and assistant rank will show the assistant prefix using the below PAPI placeholder.
 
 ------------------------------------------------------------------------
 
