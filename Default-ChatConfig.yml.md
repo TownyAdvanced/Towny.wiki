@@ -1,10 +1,9 @@
 ```  
-  
 version:
   # This is the current version of Towny.  Please do not edit.
-  version: '0.103'
+  version: '0.106'
   # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: '0.103'
+  last_run_version: '0.106'
   
 ############################################################
 # +------------------------------------------------------+ #
@@ -44,6 +43,8 @@ version:
 # {permgroupsuffix} - Permission group suffix.
 # {permprefix} - Permission group and user prefix.
 # {permsuffix} - Permission group and user suffix.
+#
+# {primaryresidentrank} - When a resident has a primary rank with a prefix this will display their prefix with a space added to the end.
 #
 # {playername} - Default player name.
 # {modplayername} - Modified player name (use if Towny is over writing some other plugins changes).
