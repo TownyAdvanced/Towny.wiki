@@ -990,6 +990,7 @@ As of Towny 0.96.6.0 there are bank history commands which open book GUIs showin
 
 As of Towny 0.98.5.0 the ability to use `/t deposit {$} {townname}` to deposit into other towns has been added. This requires the server admin to give the permission node `towny.command.town.deposit.othertown` in the townyperms.yml file, this permission node is not given by default.
 
+Admins can deposit/withdraw from town banks using `/ta town {townname} deposit|withdraw {$}` and from nation banks using `/ta nation {nationname} deposit|withdraw {$}`.
 
 []()Town Bankruptcy
 -------------------
