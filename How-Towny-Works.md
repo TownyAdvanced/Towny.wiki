@@ -922,7 +922,7 @@ Taxes are collected on the town level from residents and on the nation level fro
     -   This has a maximum amount which can be set in the config at `economy.daily_taxes.max_plot_tax_amount`.
 </blockquote>
 
-Nation leaders can use one command to set a tax on their towns.
+Nation leaders can use 2 command to set taxes on their towns.
 
 <blockquote>
 
@@ -937,6 +937,11 @@ Nation leaders can use one command to set a tax on their towns.
             -   This charges a town within the nation a percentage of their money. If a town has no money left, they pay no taxes and are not kicked from the nation.
             -   A maximum amount taken by the taxpercent can be configured per-nation using `/nation set  taxpercentcap {$}`.
             -   This has maximum amounts which can be set in the config at `economy.daily_taxes.max_nation_tax_percent` and `economy.daily_taxes.max_nation_tax_percent_amount`.
+
+-   `/nation set conqueredtax {$}`
+    -   This tax is charged daily on the nation's towns which have the Conquered status, something gained from losing in a war.
+    -   Failure to pay can place a town into bankruptcy (if bankruptcy is enabled.)
+    -   A nation's default conquered tax, and maximum conquered tax can be configured in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at the `nation.default_taxes.default_nation_conquered_tax` and `nation.default_taxes.max_nation_conquered_tax` settings.
 </blockquote>
 
 Admins can set options in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) for controlling maximum/minimum tax amounts on towns. The above `max_town|nation|plot_tax_amount` options default to 1000 and `max_town_tax_percent` & `max_nation_tax_percent` which default to 25%. Which one is used depends on how the town is taxing, a flat rate or by percentage. `town.default_taxes.minimumtax` sets the minimum tax required when mayors use the '/t set taxes' command. `nation.default_taxes.minimumtax` sets the minimum tax required when nation leaders use the '/n set taxes' command. There are also settings for default taxes in new nations and new towns which can set default plottax, embassy taxes, shop taxes.
