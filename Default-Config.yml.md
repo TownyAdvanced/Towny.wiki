@@ -1,10 +1,11 @@
 ```
   
+  
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.99.1.0
+  version: 0.99.2.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.99.1.0
+  last_run_version: 0.99.2.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -468,6 +469,12 @@ nation:
     # Do not forget to set the default_tax to more than 0 or new nations will still begin with a tax of zero.
     minimumtax: '0.0'
   
+    # The default amount of money that nations will charge their conquered towns.
+    default_nation_conquered_tax: '0'
+  
+    # The maximum amount of money that can be charge by a nation on their conquered towns.
+    max_nation_conquered_tax: '100'
+  
   
 ############################################################
 # +------------------------------------------------------+ #
@@ -761,6 +768,10 @@ global_town_settings:
   # Prevent players from using /town spawn while within unclaimed areas and/or enemy/neutral towns.
   # Allowed options: unclaimed,enemy,neutral,outlaw
   prevent_town_spawn_in: enemy,outlaw
+  
+  # When true, players will be allowed to spawn to peaceful/neutral towns in which they are considered enemies.
+  # Setting this to true will make town spawn points unsafe for private towns which are part of nations with enemies.
+  allow_enemies_spawn_to_peaceful_towns: 'false'
   
   # When this is true, players will respawn to respawn anchors on death rather than their own town. 1.16+ only.
   respawn_anchor_higher_precendence: 'true'
@@ -1180,7 +1191,7 @@ filters_colour_chat:
   # Regex fields used in validating inputs.
   regex:
     name_filter_regex: '[\\\/]'
-    name_check_regex: ^[\p{L}a-zA-Z0-9._\[\]-]*$
+    name_check_regex: ^[\p{L}\*a-zA-Z0-9._\[\]-]*$
     string_check_regex: ^[a-zA-Z0-9 \s._\[\]\#\?\!\@\$\%\^\&\*\-\,\*\(\)\{\}]*$
     name_remove_regex: '[^\P{M}a-zA-Z0-9\&._\[\]-]'
   
@@ -1214,6 +1225,11 @@ filters_colour_chat:
       resident: '&f'
       mayor: '&b'
       king: '&6'
+  
+  papi_leaderboard_formatting:
+  
+    # How the %townyadvanced_top_....% placeholders will appear, first %s being the town name, with the second being the balance, resident count or town size.
+    format: '%s - %s'
   
   # Colour codes used in the RELATIONAL placeholder %rel_townyadvanced_color% to display the relation between two players.
   papi_relational_formatting:
@@ -1255,12 +1271,12 @@ protection:
   # These are blocks in the world that will be protected by a town/resident/plot's switch setting.
   # Switches are blocks, that are in the world, which get right-clicked.
   # Towny will tell you the proper name to use in this list if you hit the block while holding a clay brick item in your hand.
-  # Group names you can use in this list: BOATS,MINECARTS,WOOD_DOORS,PRESSURE_PLATES,FENCE_GATES,TRAPDOORS,SHULKER_BOXES,BUTTONS.
+  # Group names you can use in this list: BOATS,MINECARTS,WOOD_DOORS,PRESSURE_PLATES,NON_WOODEN_PRESSURE_PLATES,FENCE_GATES,TRAPDOORS,SHULKER_BOXES,BUTTONS.
   # Note: Vehicles like MINECARTS and BOATS can be added here. If you want to treat other rideable mobs like switches add SADDLE
   #       to protect HORSES, DONKEYS, MULES, PIGS, STRIDERS (This is not recommended, unless you want players to not be able to
   #       re-mount their animals in towns they cannot switch in.)
   # A full list of proper names can be found here https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html 
-  switch_ids: CHEST,SHULKER_BOXES,TRAPPED_CHEST,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT
+  switch_ids: CHEST,SHULKER_BOXES,TRAPPED_CHEST,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,NON_WOODEN_PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT
   
   # Materials which can be lit on fire even when firespread is disabled.
   # Still requires the use of the flint and steel.
@@ -1286,7 +1302,7 @@ protection:
   # Remove living entities in the wilderness in all worlds that have wildernessmobs turned off.
   wilderness_mob_removal_entities: Monster,Flying,Slime,Shulker,SkeletonHorse,ZombieHorse
   
-  # Globally remove living entities in all worlds that have worldmmobs turned off
+  # Globally remove living entities in all worlds that have worldmobs turned off
   world_mob_removal_entities: Monster,Flying,Slime,Shulker,SkeletonHorse,ZombieHorse
   
   # Prevent the spawning of villager babies in the world.
