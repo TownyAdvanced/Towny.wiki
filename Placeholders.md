@@ -161,6 +161,13 @@ _Introduced as of v0.99.0.0_
 _Introduced as of v0.99.1.0_
 - `%townyadvanced_resident_primary_rank_spaced%` - Displays a resident's primary rank with a space afterwards.
 - `%townyadvanced_player_status%` - Displays Nomad, Resident, Mayor or King, depending on what position the player is in.
+
+_Introduced as of v0.99.2.0_
+- `%townyadvanced_town_map_color_minimessage_hex%` - Shows the town colour formatted for MiniMessage, (TownyChat-friendly.)
+- `%townyadvanced_nation_map_color_minimessage_hex%` - Shows the nation colour formatted for MiniMessage, (TownyChat-friendly.)
+- `%townyadvanced_top_town_balance_n%` - (Replace n with a number) Displays the nth Town by money in the town bank.
+- `%townyadvanced_top_town_residents_n%` - (Replace n with a number) Displays the nth Town by number of residents.
+- `%townyadvanced_top_town_land_n%` - (Replace n with a number) Displays the nth Town by number of townblocks claimed.
 </details>
 
 <details open>
@@ -223,6 +230,7 @@ _Introduced as of v0.99.1.0_
 - `%townyadvanced_is_town_public%` - Shows (Public) lang string when the player's town is public.
 - `%townyadvanced_is_town_open%` - Shows (Open) lang string when the player's town is open. 
 - `%townyadvanced_town_map_color_hex%` - Returns the colour set by the town.
+- `%townyadvanced_town_map_color_minimessage_hex%` - Shows the town colour formatted for MiniMessage, (TownyChat-friendly.)
 - `%townyadvanced_town_board%` - Displays a player's town's board message.
 - `%townyadvanced_town_reclaim_max_duration_hours%` - Shows the maximum number of hours a town can be ruined before it is deleted.
 - `%townyadvanced_town_reclaim_min_duration_hours%` - Shows the minimum number of hours a town can be ruined before it can be reclaimed.
@@ -235,6 +243,7 @@ _Introduced as of v0.99.1.0_
 - `%townyadvanced_nation_prefix%` - Display the config-defined prefix of the player's town (ex: lands, realms, ...)
 - `%townyadvanced_nation_postfix%` - Display the config-defined postfix of the player's nation (ex: lands, realms, ...)
 - `%townyadvanced_nation_map_color_hex%` - Returns the hex colour code of the nation's mapcolor set with /t set mapcolor (seen in dynmap-towny.)
+- `%townyadvanced_nation_map_color_minimessage_hex%` - Shows the nation colour formatted for MiniMessage, (TownyChat-friendly.)
 - `%townyadvanced_is_nation_peaceful%` - If the player has a nation which is peaceful the language string "status_town_title_peaceful" will be shown: "&b(Peaceful)".
 - `%townyadvanced_nation_board%` - Displays a player's nation's board message.
 
@@ -273,6 +282,10 @@ _Introduced as of v0.99.1.0_
 - `%townyadvanced_town_merge_per_plot_percentage%` - Shows the percentage of the TownBlock claim price that the merging Town will have to pay in order to do a merge.
 - `%townyadvanced_town_reclaim_cost%` - Shows the cost to reclaim a town.
 
+#### Leaderboard:
+- `%townyadvanced_top_town_balance_n%` - (Replace n with a number) Displays the nth Town by money in the town bank.
+- `%townyadvanced_top_town_residents_n%` - (Replace n with a number) Displays the nth Town by number of residents.
+- `%townyadvanced_top_town_land_n%` - (Replace n with a number) Displays the nth Town by number of townblocks claimed.
 
 #### Location:
 - `%townyadvanced_player_plot_type%` - Display the townblock's type at the resident's location (ex: shop), or "" if none.
