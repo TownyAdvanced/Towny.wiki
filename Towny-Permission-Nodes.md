@@ -372,6 +372,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	    -   towny.command.nation.set.capital
 	    -   towny.command.nation.set.taxes
 	    -   towny.command.nation.set.taxpercentcap
+            -   towny.command.nation.set.conqueredtax
 	    -   towny.command.nation.set.name
 	    -   towny.command.nation.set.title
 	    -   towny.command.nation.set.surname
