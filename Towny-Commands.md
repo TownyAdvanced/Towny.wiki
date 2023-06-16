@@ -339,6 +339,7 @@
             - {message} - Sets message seen by residents upon logging in.
             - none - Sets an empty board which will not be seen on login or in the /nation status screen.
         -   taxes {$} - Sets nationtax applied to the towns within the nation.
+        -   conqueredtax {$} - Sets a nation's conquered tax, which is paid by the conquered towns.
         -   taxpercentcap - Sets the maximum amount that a town will pay in nationtax, when the nation has percent-based taxation.
         -   name {name} - Sets the nation's name.
         -   spawn - Sets the nation spawn point.
