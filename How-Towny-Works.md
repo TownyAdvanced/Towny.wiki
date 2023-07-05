@@ -376,11 +376,13 @@ As of Towny 0.99.1.0, a feature called Overclaiming has been added to Towny. It 
 
 When the feature is enabled towns which have become "overclaimed". Towns are considered "overclaimed" when their townblock limit is less than what they have claimed, ie: 120/100 TownBlocks.
 
-Land is stolen one plot at a time using the the `/t overclaim` command. It has some requirements:
+Land is stolen one plot at a time using the the `/t takeoverclaim` command. It has some requirements:
 - This command must be used at the edge of a town, which is adjacent to your town.
 - Your own town cannot be overclaimed.
 - You must be able to pay the special cost set in the config at `economy.takeoverclaim.price`
 - Towns can only have land stolen from them until they are no longer overclaimed!
+- (Optionally) the town that is overclaiming land from another might have to be of a certain age, preventing new towns from being made to overclaim land.
+- (Optionally) there might be a cooldown on using the `/t takeoverclaim' command.
 
 TownBlocks that can be stolen will have a [TakeoverClaim Available] added to their ChunkNotification.
 
@@ -609,9 +611,10 @@ You can configure certain block types you don't want restored to prevent players
 
 Alternatively, you can use a whitelist to only restore blocks on the list:
 
->-   The whitelist is set in the world's PlotManagementWildRegenBlockWhitelist="" line.
+>-   The whitelist is set in the world's revertOnUnclaimWhitelistMaterials="" line.
 >    - When this is empty the whitelist does not function and the plotManagementIgnoreIds list is used instead.
->-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.wild_revert_on_explosion_block_whitelist`.
+>-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.revert_on_unclaim.block_whitelist`.
+>-   This list is useful for when you want only 'natural' blocks to regenerate like stone, grass, trees, etc., useful when you allow players to build/destroy in the wilderness.
 
 ### []()Deleting pre-defined blocks on unclaim
 
@@ -663,6 +666,11 @@ As of Towny 0.96.3.0 you can now specify a list of blocks whose explosions will 
 >-   The list of blocks whose explosions will revert is set in the towny\data\worlds\worldname.txt @ `PlotManagementWildRegenBlocks` 
 >-   The default list applied to new worlds is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) @ `new_world_settings.plot_management.wild_revert_on_block_explosion.blocks`
 
+Alternatively, you can use a whitelist to only restore blocks on the list:
+
+>-   The whitelist is set in the world's PlotManagementWildRegenBlockWhitelist="" line.
+>    - When this is empty the whitelist does not function and the PlotManagementWildRegenBlocks list is used instead.
+>-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.wild_revert_on_explosion_block_whitelist`.
 
 #### Explosion revert delay
 You can configure how quickly the blocks will regenerate, specifically how much time in between each block being reverted.
@@ -1013,7 +1021,6 @@ While bankrupt:
 ### Debt Caps
 How far a town can go into debt is up to the admin's discretion, but by default Towny will use the following formula to determine how much a town's debt-cap will be:
 
-
 `(Town Cost) + ((TownBlocks - 1)* Townblock Claim Cost) + (Outposts * (Outpost Cost - Townblock Claim Cost))`
 
 This roughly amounts to what the Town has had to spend to get to their current claims. The debt cap can be seen in the `/town` status screen.
@@ -1024,6 +1031,11 @@ This can be overriden in multiple ways:
 2. `economy.bankruptcy.debt_cap.override` : When set to greater than 0.0, this setting will override all other debt calculations and maximums, making all towns have the same debt cap.
 
 3. `economy.bankruptcy.debt_cap.debt_cap_uses_town_levels: true` : When true the debt_cap.override price will be multiplied by the debtCapModifier in the [town_level section](#configuring-town_level-and-nation_level) of the config. (Ex: debtCapModifier of 3.0 and debt_cap.override of 1000.0 would set a debtcap of 3.0 x 1000 = 3000.)
+
+<strong>Alternatively there is a second way that debt caps can be calculated, as of Towny 0.99.3.0:</strong>
+- In the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) is a `debt_cap_uses_fixed_days` setting, that when set to true will cause a town to have a debt cap of exactly their daily upkeep cost multiplied by the `economy.bankruptcy.debt_cap.allowed_days` value, (default 7 days.)
+- When paired with the `delete_towns_that_reach_debt_cap` option in the config, towns will be fully deleted in a pre-determined time frame.
+- This alternate system is good for servers that want to see bankrupt towns disappear in a predictable time frame. With the original system very large towns that have turned into ghost towns can sometimes take a long time to hit their debt cap and become deleted.
 
 ### Other bankruptcy rules
 When `economy.bankruptcy.upkeep.delete_towns_that_reach_debt_cap` is set to true a Town that hits their debt cap will be deleted. If it is false they will not be deleted, but not go further into debt.
