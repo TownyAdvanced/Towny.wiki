@@ -1,11 +1,10 @@
 ```
   
-  
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.99.2.0
+  version: 0.99.3.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.99.2.0
+  last_run_version: 0.99.3.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -363,6 +362,13 @@ town:
     # This prevents a town from having townblocks stolen surrounding their homeblocks.
     overclaiming_prevented_by_homeblock_radius: 'true'
   
+    # When in use, requires that a town be of a minimum age in order to overclaim another town. This prevents new towns being made just to overclaim someone.
+    # Default is for 7 days.
+    town_age_requirement: 7d
+  
+    # When in use, requires an amount of time to pass before the /t takeoverclaim command can be used again.
+    command_cooldown: 0m
+  
   # Maximum number of towns allowed on the server.
   town_limit: '3000'
   
@@ -578,7 +584,7 @@ new_world_settings:
   
       # These entities will be deleted upon a plot being unclaimed.
       # Valid EntityTypes can be found here: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html
-      unclaim_delete: ENDER_CRYSTAL
+      unclaim_delete: end_crystal
   
     # This section is applied to new worlds as default settings when new worlds are detected.
     mayor_plotblock_delete:
@@ -613,6 +619,13 @@ new_world_settings:
       # or revert-explosion features.
       block_ignore: ORES,LAPIS_BLOCK,GOLD_BLOCK,IRON_BLOCK,DIAMOND_BLOCK,EMERALD_BLOCK,NETHERITE_BLOCK,MOSSY_COBBLESTONE,TORCHES,SPAWNER,SIGNS,SHULKER_BOXES,BEACON,LODESTONE,RESPAWN_ANCHOR,NETHER_PORTAL,FURNACE,BLAST_FURNACE,SMOKER,BREWING_STAND,TNT,AIR,FIRE,SKULLS,DRAGON_EGG,CRYING_OBSIDIAN,MOVING_PISTON
   
+      # The list of blocks that are allowed to regenerate, if this list is empty then all blocks will regenerate.
+      # This list is useful for when you want only 'natural' blocks to regenerate like stone, grass, trees, etc.,
+      # useful when you allow players to build/destroy in the wilderness.
+      # Like other options in the new_world_settings section, this is only applied as a default setting for new worlds.
+      # Configure the list found in the towny\data\worlds\WORLDNAME.txt files.
+      block_whitelist: ''
+  
     # This section is applied to new worlds as default settings when new worlds are detected.
     wild_revert_on_mob_explosion:
   
@@ -621,7 +634,7 @@ new_world_settings:
       enabled: 'true'
   
       # The list of entities whose explosions should be reverted.
-      entities: CREEPER,ENDER_CRYSTAL,ENDER_DRAGON,FIREBALL,SMALL_FIREBALL,LARGE_FIREBALL,PRIMED_TNT,MINECART_TNT,WITHER,WITHER_SKULL
+      entities: CREEPER,END_CRYSTAL,ENDER_DRAGON,FIREBALL,SMALL_FIREBALL,TNT,TNT_MINECART,WITHER,WITHER_SKULL
   
       # How long before an entity-caused explosion begins reverting.
       delay: 20s
@@ -1981,6 +1994,13 @@ economy:
       # section of the config. (Ex: debtCapModifier of 3.0 and debt_cap.override of 1000.0 would set 
       # a debtcap of 3.0 x 1000 = 3000.
       debt_cap_uses_town_levels: 'false'
+  
+      # When true a town will only be allowed to be bankrupt for a specific number of days, before they will be deleted,
+      # requires delete_towns_that_reach_debt_cap to be true.
+      debt_cap_uses_fixed_days: 'false'
+  
+      # When debt_cap_uses_fixed_days is set to true, how many days will a town be allowed to be bankrupt?
+      allowed_days: '7'
   
     upkeep:
   
