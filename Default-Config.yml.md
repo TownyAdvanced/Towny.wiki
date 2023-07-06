@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.99.4.0
+  version: 0.99.5.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.99.4.0
+  last_run_version: 0.99.5.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
