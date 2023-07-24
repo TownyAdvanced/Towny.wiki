@@ -58,7 +58,7 @@ By default Towny will regenerate explosions in the wilderness, and when towns un
    * Settings for new towns and nations.
 4. Change the economy settings:
    * If you do not use an economy plugin, set `using_economy: false`.
-   * If you are using a UUID version of _EssentialsEco_, add _NPC:_ to the beginning of _Town-_ and _Nation-_ in `Economy Settings section`:
+   * If you are using a UUID version of _EssentialsEco_, add _NPC:_ to the beginning of _Town-_ and _Nation-_ in `Economy Settings` section:
      * From this:
          ```
          town_prefix: town-
