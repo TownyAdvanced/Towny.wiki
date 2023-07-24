@@ -58,20 +58,16 @@ By default Towny will regenerate explosions in the wilderness, and when towns un
    * Settings for new towns and nations.
 4. Change the economy settings:
    * If you do not use an economy plugin, set `using_economy: false`.
-   * If you are using a UUID version of _EssentialsEco_, add _NPC:_ to the beginning of _Town-_ and _Nation-_ in `new_world_settings`:
+   * If you are using a UUID version of _EssentialsEco_, add _NPC:_ to the beginning of _Town-_ and _Nation-_ in `Economy Settings section`:
      * From this:
          ```
-         town:
-         prefix: Town-
-         nation:
-         prefix: Nation-
+         town_prefix: town-
+         nation_prefix: nation-
          ```
      * To this:
          ```
-         town:
-         prefix: NPC:Town-
-         nation:
-         prefix: NPC:Nation-
+         town_prefix: NPC:town-
+         nation_prefix: NPC:nation-
          ```
 5. Save the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 6. Start your server. You are now ready to begin your own town.
