@@ -265,6 +265,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     - towny.command.town.outpost.list : Child node of towny.town.spawn.town
     - towny.command.town.plotgrouplist
     - towny.command.town.purge
+    - towny.command.town.reclaim
     - towny.command.town.set.*
         -   towny.command.town.set.board
         -   towny.command.town.set.mayor
