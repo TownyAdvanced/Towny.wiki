@@ -37,7 +37,7 @@ Use this page to learn how Towny works, how various settings affect the game pla
     -   [Townychat.jar](#townychatjar)
     -   [Chatconfig.yml](#chatconfigyml)
     -   [Chat Channels](#chat_channels)
-    -   [Nation Leaders' minions' prefixes and suffixes](#nation-leaders-minions-prefixes-and-suffixes)
+    -   [Towny titles and surnames](#towny-titles-and-surnames)
     -   [Spying on chat channels](#spying-on-chat-channels)
 -   [Multiworld](#multiworld)
     -   [World Toggles](#world-toggles)
@@ -1211,7 +1211,7 @@ Using the info|option|meta nodes provided by GroupManger, PEX and bPermissions i
                       towny_default_modes: 'admin'
 ```
 
-[]()Nation Leaders' minions' prefixes and suffixes
+[]()Towny titles and surnames
 -----------------------------------------
 
 Leaders of nations can use two commands to change the displayed chat names of their minions:
@@ -1221,6 +1221,18 @@ Leaders of nations can use two commands to change the displayed chat names of th
 -   `/nation set surname {resident} {text of suffix} `
     -   Adds a suffix to the player.
 -   A title/surname given to a mayor will override the MayorPrefix/MayorPostfix set in the townLevels of the config. He will still retain the colouring set on mayor names (default is light blue.)
+
+Mayors of towns can use two commands to change the displayed chat names of their minions:
+
+-   `/town set title {resident} {text of prefix} `
+    -   Adds a prefix to the player.
+-   `/town set surname {resident} {text of suffix} `
+    -   Adds a suffix to the player.
+-   A title/surname given to a mayor will override the MayorPrefix/MayorPostfix set in the townLevels of the config. He will still retain the colouring set on mayor names (default is light blue.)
+
+If you would like to prevent titles and surnames from allowing colour codes you need to edit the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)'s regex setting:
+`name_remove_regex: '[^\P{M}a-zA-Z0-9\&._\[\]-]'` to look like this: `name_remove_regex: '[^\P{M}a-zA-Z0-9._\[\]-]'`, doing so will prevent players using the & (and thus stopping colour codes being added.)
+
 
 []()Spying on chat channels
 ---------------------------
