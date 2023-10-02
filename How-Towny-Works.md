@@ -80,6 +80,8 @@ Towns usually grow outwards from their home block, the townblock the mayor stood
 
 As of Towny 0.95.1.0 it is possible to store MetaData on a town, see [here](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) for details.
 
+As of Towny 0.99.6.0 is it possible for towns to be put up for sale, using `/t forsale [$]` and bought by players using `/t buytown [townname]`. Towns are removed from sale using `/t notforsale`.
+
 []()Mayors
 ----------
 
@@ -403,6 +405,8 @@ Plots can be grouped together into _plot groups_. This allows plots to be sold/b
 
 Most of the other commands used to manipulate plots are the same with one exception, instead of starting with the prefix `/plot`, plot group operations start with the `/plot group` prefix. For example to set a property for sale you do `/plot fs 10000`, but for a plot group named highlands you would do `/plot group fs 10000`. Perms, types and others follow this convention. See `/plot group ?` for full command list.
 
+As of Towny 0.99.6.0 it is now possible to add plots to a plotgroup by walking into them with a new resident mode: `plotgroup`. When a player has a plotgroupname set in memory any plot they want into will automatically join the plot group. The plotgroupname is set into memory when a player uses the `/plot group add NAME` command. In this way, a player can use `/plot group add NAME` to begin a plot group, and then use `/res toggle plotgroup` to turn on the resident mode, then begin adding plots to the plot group by walking around, using `/res toggle plotgroup` when they are finished.
+
 []()Plot Types
 --------------
 <p><a href="https://www.youtube.com/watch?v=7nB8kUDkV-A"><img alt="Click here for Major Graft's Video about Plot Types" src="https://img.youtube.com/vi/7nB8kUDkV-A/0.jpg" align=right height="200"></a>
@@ -425,6 +429,9 @@ A custom plot type consists of 7 elements:
 | `itemUseIds` | If empty, will use values defined in the `protection.item_use_ids`. If not empty this defines what items are considered item_use actions when stood in the plot type.|
 | `switchIds` | If empty, will use values defined in the `protection.switch_ids`. If not empty this defines what blocks are considered switch actions when stood in the plot type.|
 | `allowedBlocks` | A list which will make it so players with build or destroy permissions are only able to affect those blocks, see the farm type for an example. When empty, the normal build/destroy blocks apply.| 
+
+
+As of Towny 0.99.6.0 you can apply colours to TownBlockTypes: by default new configs will have a `colour:` for each TownBlockType.  Older config files can add this option to their existing TownBlockTypes if they want. The colour will be used in the /towny map outputs.
 
 The plot types that Towny provides are as follows:
 
@@ -591,6 +598,8 @@ A larger version of the map can be seen using `/towny map big`.
 
 A hud version of the map can be seen using `/towny map hud`.
 
+As of Towny 0.99.6.0 it is possible to define the dimensions of the `/towny map` output in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at the `ascii_map_symbols.map_height` and `ascii_map_symbols.map_width` entries.
+
 []()Plot Regeneration & Unclaimed Plots
 ---------------------------------------
 
@@ -615,6 +624,8 @@ Alternatively, you can use a whitelist to only restore blocks on the list:
 >    - When this is empty the whitelist does not function and the plotManagementIgnoreIds list is used instead.
 >-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.revert_on_unclaim.block_whitelist`.
 >-   This list is useful for when you want only 'natural' blocks to regenerate like stone, grass, trees, etc., useful when you allow players to build/destroy in the wilderness.
+
+As of Towny 0.99.6.0, Towny now contains support for CoreProtect, and blocks which have been reverted by Towny should appear to CoreProtect, if you should have reason to want to revert a revert that already took place.
 
 ### []()Deleting pre-defined blocks on unclaim
 
@@ -930,6 +941,8 @@ Taxes are collected on the town level from residents and on the nation level fro
     -   This has a maximum amount which can be set in the config at `economy.daily_taxes.max_plot_tax_amount`.
 </blockquote>
 
+As of Towny 0.99.6.0 mayors also have the ability to exempt their plots which are personally-owned (owned by a player,) from charging the normal plottax. This is done using `/plot toggle taxed` and prevents that plot from charging tax for ownership.
+
 Nation leaders can use 2 command to set taxes on their towns.
 
 <blockquote>
@@ -953,6 +966,12 @@ Nation leaders can use 2 command to set taxes on their towns.
 </blockquote>
 
 Admins can set options in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) for controlling maximum/minimum tax amounts on towns. The above `max_town|nation|plot_tax_amount` options default to 1000 and `max_town_tax_percent` & `max_nation_tax_percent` which default to 25%. Which one is used depends on how the town is taxing, a flat rate or by percentage. `town.default_taxes.minimumtax` sets the minimum tax required when mayors use the '/t set taxes' command. `nation.default_taxes.minimumtax` sets the minimum tax required when nation leaders use the '/n set taxes' command. There are also settings for default taxes in new nations and new towns which can set default plottax, embassy taxes, shop taxes.
+
+#### []()How to pay set a negative town and nation tax
+
+As of Towny 0.99.6.0 it is not possible for towns and nations to set a negative tax rate, resulting in town tax being paid to town members, and nation tax being paid to the nation's towns.
+
+In the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `economy.daily_taxes.allow_negative_town_tax` you can enable the ability for a town to set their tax below zero, resulting in the town paying the residents if it can. Likewise at `economy.daily_taxes.allow_negative_nation_tax` you can enabled whether a nation can set a tax rate below zero, which will result in the nation paying their towns, if it can.
 
 #### []()How to pay landowners
 
@@ -1338,6 +1357,7 @@ Server admins can override the default language files in a number of ways:
 
 Important: Making any changes to the files in the `towny\settings\lang\reference\` folder will have no effect in-game.
 
+As of Towny 0.99.6.0 the entire command help menu system, usually found via `/[townycommand] ? or help` is now translatable!
 
 ------------------------------------------------------------------------
 
