@@ -37,6 +37,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 -   towny.command.townyadmin.*
     -   towny.command.townyadmin
     -   towny.command.townyadmin.set.*
+        -   towny.command.townyadmin.set.about - Allows admins the ability to alter a players /res about blurb.
         -   towny.command.townyadmin.set.founder
         -   towny.command.townyadmin.set.mayor
         -   towny.command.townyadmin.set.plot - For mods who don't have the full towny.admin permission node but are able to change plots to other towns.
@@ -54,6 +55,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.town.kick
         -   towny.command.townyadmin.town.delete
         -   towny.command.townyadmin.town.deposit
+        -   towny.command.townyadmin.town.forsale
+        -   towny.command.townyadmin.town.notforsale
         -   towny.command.townyadmin.town.rename
         -   towny.command.townyadmin.town.bankhistory
         -   towny.command.townyadmin.town.checkoutposts
@@ -196,6 +199,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.command.resident.jail
     -   towny.command.resident.otherresident
     -   towny.command.resident.set.*
+        -   towny.command.resident.set.about
         -   towny.command.resident.set.perm
         -   towny.command.resident.set.mode
     -   towny.command.resident.spawn
@@ -255,6 +259,9 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     - towny.command.town.deposit
     - towny.command.town.deposit.othertown - Not a child node of towny.command.town.deposit, must be given if you want to allow depositing to other towns.
     - towny.command.town.bankhistory
+    - towny.command.town.forsale
+    - towny.command.town.notforsale
+    - towny.command.town.buytown
     - towny.command.town.rank.*
     - towny.command.town.reslist
     - towny.command.town.jail
@@ -503,6 +510,10 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 - towny.tax_exempt - Grant this permisison to any rank you do not want to pay taxes. ** ONLY works in TownyPerms **. Will not work in external permission plugins.
 
 - towny.bypass_death_costs - Stops a player from paying the death costs.
+
+- towny.bypass_bed_restriction - Makes the player not subject to bed-use restrictions.
+
+- towny.receives-plot-notifications - Allows a player to see plot notifications, defaults to true.
 
 - towny.town.{townname}:
 
