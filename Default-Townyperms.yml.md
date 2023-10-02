@@ -70,6 +70,7 @@ nomad:
 - towny.town.spawn.public
 - towny.chat.general
 - towny.command.towny.war.hud
+- towny.command.resident.set.about
   
 # This section of permissions covers players who are members of a town.
 towns:
