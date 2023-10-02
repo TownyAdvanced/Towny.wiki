@@ -95,6 +95,7 @@
         -   pvp - Turn on/off pvp in the plot in which you stand.
         -   explosion - Turn on/off explosions in the plot in which you stand.
         -   mob - Turn on/off hostile mobspawning in the plot in which you stand.
+        -   taxed - Turn on/off whether a plot will charge a plotowner taxes, while they own the plot personally.
     -   clear - Command to remove list of block id's from a plot, used by a mayor on town-owned land, or by a plot-owner on their personal plots.
     -   group
         -   add|new|create {groupname} - Creates a plot group where a player is standing, also adds plots to an existing group.
@@ -152,6 +153,9 @@
             -   {build/destroy/switch/itemuse} {on/off}
             -   {friend/ally/outsider} {build/destroy/switch/itemuse} {on/off}
             -   reset - This takes the perm line seen in the /resident screen and applies it to all plots personally owned by the player typing it.
+        -   about
+            -   {message] - Sets a bio/about message shown in the /res status screen.
+            -   {clear|none|reset} - Removes the current about message.
     -   tax {resname} - Shows taxes a player pays.
 
 []()/town
@@ -209,6 +213,9 @@
     -   allylist {townname} - Displays a list of allies for the Town.
     -   enemylist {townname} - Displays a list of enemies for the Town.
     -   delete {town name} - Admin/Mayor command to delete a town from towny's data folder's files.
+    -   forsale|fs [$] - Puts up a town for sale at the specified amount.
+    -   notforsale|nfs - Removes a town being available for sale.
+    -   buytown {townname} - Prompts a player to buy a town which is set for sale.
     -   merge {town name} - {town name} is the town which will be merged into the town owned by the mayor using the command.
     -   outlawlist {town} - Displays a list of outlaws for a town.
     -   outlaw {add/remove} {name} - Adds or removes an outlaw from a town's outlaw list
@@ -392,6 +399,9 @@
     -   {oldname} rename {newname} - Admin command to manually rename a resident to a new name. Not need if TownyNameUpdater.jar is present.
     -   {residentname} friend [add|remove|clear|list] - Allows admins to manipulate a resident's friends list.
     -   {residentname} unjail - Admin command to unjail any resident.
+    -   {residentname} meta
+        - set [key] [value] - Sets a meta data key on a resident to the value.
+        - [add|remove] [key] - Adds or removes a metadata key to/from a resident.
     
   - town new {townname} {mayor} - Admin command to create a town for the mayor where the command sender is standing, does not charge money.
   - town new {townname} npc - Creates a new town with an NPC mayor, allowing admins to make a new town without having to leave their own.
@@ -407,6 +417,8 @@
     -   outpost # - Admin command to spawn at any towns outposts.
     -   delete - Admin command to delete a town.
     -   buy .... - Admin command to use the buy command as though you were a part of the town.
+    -   forsale|fs [$] - Sets a town for sale.
+    -   notforsale|nfs - Sets a town not for sale.
     -   rank {add/remove} {name} {rank} - Admin command to give/remove a rank to a town member.
     -   toggle [any /t toggle command]... - Use a town's toggles for them.
         - conquered - Set the town's conquered status off.
@@ -415,6 +427,7 @@
         - forcedisablepvp - Sets the town's AdminDisabledPVP setting to true or false.
         - unlimitedclaims - Removes the townblock limit for the given town.
         - upkeep - Toggles a town's hasUpkeep flag, set to false to stop a town paying upkeep costs.
+        - visibleontoplists - Toggles whetehr a town can be seen in the /towny top, /t list by commands (as well as the PAPI Placeholders.)
     -   set [any /t set command]... - Use a town's set command for them.
     -   settownlevel 
         - `#` - Manually overrides a town's townlevel to a number, 1 through x, where x is the last townlevel.
@@ -458,6 +471,9 @@
     -   ally [add|remove] {nationname} - Adds/Remove an ally for a nation.
     -   enemy [add|remove] {nationname} - Adds/Remove an enemy for a nation.
     -   merge {nationname} - Send a merge request to the other nation.
+    -   meta
+        - set [key] [value] - Sets a meta data key on a nation to the value.
+        - [add|remove] [key] - Adds or removes a metadata key to/from a nation.
     -   forcemerge {nationname} - Forcefully merges the 2nd nation into the first, without a confirmation.
     -   transfer [townname] - Places the given town into the given nation, removing any old nation if needed.
     
@@ -474,6 +490,7 @@
 
   - set
     - founder {townname} {foundername} - Sets the founder of a town.
+    - about {playername} {clear|none|reset|msg} - Sets or clears a resident About message.
     - plot {town} - Sets a plot to a town.
         -   When in a town only a single plot can be transfered at one time. Does not require a town to have available townblocks to claim.
         -   When in the wilderness two types of sub commands can be used to do area claims:
