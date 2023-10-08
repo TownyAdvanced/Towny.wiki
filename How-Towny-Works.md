@@ -357,7 +357,7 @@ As of 0.99.0.0 you can force Towns to claim their land in different shapes. The 
 
 You can change how many town blocks a town gets to claim. This is done in two places. Towny checks first in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at ` town_block_ratio: 8 ` and by default gives a town 8 townblocks per resident. You can override this by setting ` town_block_ratio: 0 ` and using the town_level section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) More information on the town_level line and how to configure it is [here.](#configuring-town_level-and-nation_level) The config setting `town.town_block_limit` determines the absolute maximum number of TownBlocks a Town can accrue, when the setting is larger than 0.
 
-As of Towny 0.98.0.0 it is possible for a town to receieve an unlimited amount of townblocks. This is done via the config, by setting the `town_block_ratio` to -1 (affecting all towns,) or via the `/ta town TOWNNAME toggle unlimitedclaims` command (affecting just one town.)
+As of Towny 0.98.0.0 it is possible for a town to receive an unlimited amount of townblocks. This is done via the config, by setting the `town_block_ratio` to -1 (affecting all towns,) or via the `/ta town TOWNNAME toggle unlimitedclaims` command (affecting just one town.)
 
 ### []()Buying Townblocks
 
