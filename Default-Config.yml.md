@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.99.6.0
+  version: 0.100.0.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.99.6.0
+  last_run_version: 0.100.0.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -1062,6 +1062,9 @@ global_nation_settings:
     # Number of seconds that must pass before a player who is not a member or ally can use /n spawn.
     unaffiliated_nation_spawn_cooldown_time: '30'
   
+  # When set to true, the nation's NationLevel is determined by the number of towns in the nations, instead of the number of residents.
+  nation_level_is_determined_by_town_count_instead_of_resident_count: 'false'
+  
   # If higher than 0, it will limit how many towns can be joined into a nation.
   # Does not affect existing nations that are already over the limit.
   max_towns_per_nation: '0'
@@ -1295,7 +1298,7 @@ protection:
   #       to protect HORSES, DONKEYS, MULES, PIGS, STRIDERS (This is not recommended, unless you want players to not be able to
   #       re-mount their animals in towns they cannot switch in.)
   # A full list of proper names can be found here https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html 
-  switch_ids: CHEST,SHULKER_BOXES,TRAPPED_CHEST,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,NON_WOODEN_PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT
+  switch_ids: CHEST,SHULKER_BOXES,TRAPPED_CHEST,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,NON_WOODEN_PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT,DECORATED_POT,CRAFTER
   
   # Materials which can be lit on fire even when firespread is disabled.
   # Still requires the use of the flint and steel.
