@@ -82,6 +82,7 @@
         -   farm - Set a plot to a farm plot.
         -   bank - Set a plot to a bank plot.
         -   outpost - Set a plot to an outpost plot, costs the same as /t claim outpost.
+            - spawn - Sets the spawn point inside of an existing outpost plot to where the player is standing.
         -   name - allows a mayor or plot-owner to rename plots they own, overwriting the ~Unowned message. Personal-plots display both the plot's given name and the name of the plot-owner.
         -   perm
             -   {on/off} - Edits the perm line of the single plot in which the player is standing. [See here for details.](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms)
@@ -195,6 +196,7 @@
         -   outpost <#|{name}|{name:#} - Claims an outpost for your town. {name} uses the plot name. {name:#} is used when a plot name begins with a number.
         -   {# (radius around current position)} - Claims an area of townblocks around you for your town.
         -   auto - Claims as many townblocks around you as is possible given money in townbank and available townblocks.
+        -   fill - Flood fills a surrounded section of plots. You must claim your border before using this command.
     -   unclaim - Mayor command to unclaim the townblock in which you stand.
         -   all - Mayor command to unclaim all townblocks.
         -   {# (radius around current position)} - Command to unclaim an area of townblocks around you.
@@ -428,7 +430,9 @@
         - unlimitedclaims - Removes the townblock limit for the given town.
         - upkeep - Toggles a town's hasUpkeep flag, set to false to stop a town paying upkeep costs.
         - visibleontoplists - Toggles whetehr a town can be seen in the /towny top, /t list by commands (as well as the PAPI Placeholders.)
-    -   set [any /t set command]... - Use a town's set command for them.
+    -   set 
+        - [any /t set command]... - Use a town's set command for them.
+        - foundingdate [unix timestamp] - Sets a town's founding date to the given time, use https://www.unixtimestamp.com/ to get a suitable timestamp number.
     -   settownlevel 
         - `#` - Manually overrides a town's townlevel to a number, 1 through x, where x is the last townlevel.
         - unset - Removes the manual override and returns a town to using the normal townlevel based on resident count.
@@ -461,7 +465,9 @@
     -   rename {newname} - Admin command to rename a nation.
     -   delete - Admin command to delete a town.
     -   toggle [any /n toggle command]... - Use a nation's toggles for them.
-    -   set [any /n set command]... - Use a nation's set command for them.
+    -   set 
+        - [any /n set command]... - Use a nation's set command for them.
+        - foundingdate [unix timestamp] - Sets a nation's founding date to the given time, use https://www.unixtimestamp.com/ to get a suitable timestamp number.
     -   {oldnation} merge {newnation}
         - Command to forcefully merge the oldnation into the newnation.
     -   kick [towns...] - Admin command to remove towns from a nation.
