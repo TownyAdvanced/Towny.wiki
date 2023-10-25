@@ -66,6 +66,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.town.outlaw
         -   towny.command.townyadmin.town.outpost
         -   towny.command.townyadmin.town.rank
+        -   towny.command.townyadmin.town.set.*
+            - towny.command.townyadmin.town.set.foundingdate
         -   towny.command.townyadmin.town.trust
         -   towny.command.townyadmin.town.trusttown
         -   towny.command.townyadmin.town.unruin
@@ -86,6 +88,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.nation.kick
         -   towny.command.townyadmin.nation.rank
         -   towny.command.townyadmin.nation.recheck
+        -   towny.command.townyadmin.nation.set.*
+            - towny.command.townyadmin.nation.set.foundingdate
         -   towny.command.townyadmin.nation.transfer
         -   towny.command.townyadmin.nation.withdraw
     -   towny.command.townyadmin.toggle.* - Allows use of '/ta toggle ...'
@@ -321,6 +325,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     - towny.command.town.claim.*
         -   towny.command.town.claim.town : User is able to expand his town with /town claim (used when world is set as unclaimable in /townyworld)
         -   towny.command.town.claim.outpost : to allow/block claiming of outposts via permissions. (Will still require outposts to be enabled in the config.)
+        -   towny.command.town.claim.fill : User is able to flood fill claim using /t claim fill.
         -   towny.command.town.claim.town.multiple : to allow/block claiming of multiple plots using /town claim auto, /town claim rect, etc. Not given by default, you will have to add this to the mayor group in the townyperms.yml if you'd like to allow your mayors to do this.
     - towny.command.town.unclaim : player is able to unclaim town land.
         -   towny.command.town.unclaim.all
