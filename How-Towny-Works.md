@@ -273,7 +273,7 @@ These are read as follows:
 These are read as follows:
 | variable | description | 
 |:----:|:---- | 
-|`numResidents: 10`| This is how many residents a nation must have to reach the nation level.|
+|`numResidents: 10`| This is how many residents a nation must have to reach the nation level.<br> **Note:** This can be determined by the number of Towns instead of Residents if the `global_nation_settings.nation_level_is_determined_by_town_count_instead_of_resident_count` is set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).|
 |`capitalPrefix: ''`| This is added to the front of the capital city of the nation.|
 |`capitolPostfix: ''`| This is added to the end of the capital city of the nation.|
 |`namePrefix: 'Federation of '`| This is added to the front of the nation name.|
@@ -342,6 +342,7 @@ Towns' residents can claim townblocks for the town as long as they have the righ
 |`/town claim circle #` | Claims a circle with a radius equal to the given #, sometimes down-sizing the radius to make a perfect circle, surrounding the command user. | 
 |`/town claim circle auto` | Claims all possible townblocks in a circle shape, centered around the command user. | 
 |`/town claim auto` | Claims all possible townblocks in a square shape centered around the command user.|
+|`/town claim fill` | Flood fills an area that has been surrounded by a border of claims. This will not work until a border/ring of claims has been made.|
 
 Using the `/town` command will list how many townblocks are available to be claimed. 
 
@@ -541,7 +542,7 @@ Bank plots are designated with `/plot set bank`. Bank plots can be used to limit
 []()Outposts
 ------------
 
-Normally townblocks are claimed around the home block, always connected to the town's other townblocks. To claim a townblock out in the wilderness or in another world, a mayor or assistant must claim an outpost. In order for players to claim outposts, the config must be set to `allow_outposts: true` and players require `towny.town.claim.outpost` in their permission node group. The outpost list can be viewed by using `/town outpost list` command. The spawn point inside of an outpost townblock can be moved using the `/t set outpost` command.
+Normally townblocks are claimed around the home block, always connected to the town's other townblocks. To claim a townblock out in the wilderness or in another world, a mayor or assistant must claim an outpost. In order for players to claim outposts, the config must be set to `allow_outposts: true` and players require `towny.town.claim.outpost` in their permission node group. The outpost list can be viewed by using `/town outpost list` command. The spawn point inside of an outpost townblock can be moved using the `/plot set outpost spawn` or `/t set outpost` command.
 
 The residents of the Town can teleport to outposts to using `/town outpost x|name|name:x`
 
