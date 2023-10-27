@@ -331,7 +331,7 @@ You change the townblock size in [config.yml](https://github.com/TownyAdvanced/T
 
 ### []()Claiming Townblocks
 
-Towns' residents can claim townblocks for the town as long as they have the right permission nodes. By default this is restricted to Mayors and people with the Assistant rank. The player uses `/town claim` or `/town claim #` or `/town claim rect|circle #|auto` or `/town claim auto` to claim townblocks for their town. 
+Towns' residents can claim townblocks for the town as long as they have the right permission nodes. By default this is restricted to Mayors and people with the Assistant rank. The player uses `/town claim` or `/town claim #` or `/town claim rect|circle #|auto` or `/town claim auto` to claim townblocks for their town. In order to claim more than one plot at a time you must ensure you have given your mayor the `towny.command.town.claim.town.multiple` permission node.
 
 |command | result|
 |:----:|:----|
