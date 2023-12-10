@@ -18,7 +18,7 @@ A: You have lots of options
 
 >  - Complex:
 >    - **[TheNewEconomy](https://www.spigotmc.org/resources/the-new-economy.7805/)**  
->    - **[HyperConomy](https://www.spigotmc.org/resources/hyperconomy-1-13-2.65028/)**
+>    - **[lightEconomy](https://www.spigotmc.org/resources/%E2%9A%A1-lighteconomy%E2%84%A2-1-20-3-ready-animated-titles-the-must-have-economy-solution-for-your-server.83862/)**
 >  - Simple:
 >    - **[HellConomy](https://www.spigotmc.org/resources/hellconomy.67355/)**
 >    - **[iConomy5](https://github.com/iconomy5legacy/iConomy "May not receive future updates")**
