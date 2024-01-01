@@ -23,5 +23,5 @@ A: You have lots of options
 >    - **[HellConomy](https://www.spigotmc.org/resources/hellconomy.67355/)**
 >    - **[iConomy5](https://github.com/iconomy5legacy/iConomy "May not receive future updates")**
 >  - Just about every economy plugin will work. You will still need either Vault or Reserve for Towny to be able to communicate with your economy plugin of choice.
->  - Plugins known to not work: aConomy, Economy by Scruffyboy12, NextEconomy, EssentialsEconomy, EconomyPlus, Sunlight, EconomyX by SlayorPlayzXD, DKCoins, LiteEco, WorldServer, Economy by Pro_Nil, PEconomy, PlayerPoints, XConomy by YiC200333
+>  - Plugins known to not work: aConomy, Economy by Scruffyboy12, NextEconomy, EssentialsEconomy, EconomyPlus, Sunlight, EconomyX by SlayorPlayzXD, DKCoins, LiteEco, WorldServer, Economy by Pro_Nil, PEconomy, PlayerPoints, XConomy by YiC200333, CoinEngine.
 .
