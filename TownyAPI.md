@@ -14,7 +14,7 @@
  * [Some useful events](#some-useful-events)
  * [Towny Action Events](#towny-action-events)
  * [Of use to Shop Plugin developers](#of-use-to-shop-plugin-developers)
- * [Working with Town and TownBlock MetaData](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI#working-with-town-and-townblock-metadata)
+ * [# Working with TownyObject MetaData](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI#working-with-townyobject-metadata)
 
 Using the Towny API in your plugins is quite simple. There are two versions of the API.
 
@@ -487,7 +487,7 @@ Of note: event.setMessage() will use Towny's internal messaging to send your can
 
 -   Our [ShopPlotUtil](https://github.com/TownyAdvanced/Towny/blob/master/Towny/src/main/java/com/palmergames/bukkit/towny/utils/ShopPlotUtil.java) provides easy-to-use tests to query if a player can make a shop at a location.
 
-# Working with Town and TownBlock MetaData
+# Working with TownyObject MetaData
 
-Visit [this](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) page for instructions on manipulating MetaData Towny can save for you.
+Visit [this](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towny-objects.) page for instructions on manipulating MetaData Towny can save for you.
 
