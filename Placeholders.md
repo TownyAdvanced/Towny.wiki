@@ -168,6 +168,10 @@ _Introduced as of v0.99.2.0_
 - `%townyadvanced_top_town_balance_n%` - (Replace n with a number) Displays the nth Town by money in the town bank.
 - `%townyadvanced_top_town_residents_n%` - (Replace n with a number) Displays the nth Town by number of residents.
 - `%townyadvanced_top_town_land_n%` - (Replace n with a number) Displays the nth Town by number of townblocks claimed.
+
+_Introduced as of v0.100.1.0_
+- `%townyadvanced_daily_resident_tax%` - A placeholder that shows how much a resident will pay daily in taxes. This number is the total of any town tax as well as any plot taxes they owe. Taxes owed are cached for a period of time using the config's economy.bank_account_cache_timeout setting.
+- `%townyadvanced_daily_resident_tax_unformatted%` - A placeholder that shows how much a resident will pay daily in taxes, but unformatted, just a raw number.
 </details>
 
 <details open>
@@ -281,6 +285,9 @@ _Introduced as of v0.99.2.0_
 - `%townyadvanced_town_merge_cost%` - Shows the base cost to merge a town.
 - `%townyadvanced_town_merge_per_plot_percentage%` - Shows the percentage of the TownBlock claim price that the merging Town will have to pay in order to do a merge.
 - `%townyadvanced_town_reclaim_cost%` - Shows the cost to reclaim a town.
+- `%townyadvanced_daily_resident_tax%` - A placeholder that shows how much a resident will pay daily in taxes. This number is the total of any town tax as well as any plot taxes they owe. Taxes owed are cached for a period of time using the config's economy.bank_account_cache_timeout setting.
+- `%townyadvanced_daily_resident_tax_unformatted%` - A placeholder that shows how much a resident will pay daily in taxes, but unformatted, just a raw number.
+
 
 #### Leaderboard:
 - `%townyadvanced_top_town_balance_n%` - (Replace n with a number) Displays the nth Town by money in the town bank.
