@@ -6,6 +6,15 @@ The Towny API has a list of properties already hooked to towny objects that are 
 * Metadata allows for custom fields in towny objects like the ones already included, ie: pvp, explosions, residents.
 * Plugins do not have to worry about towny objects like towns, nations, or residents changing names and losing data associated with them.
 
+### Objects which can hold Metadata:
+All TownyObjects can use hold MetaData and these include:
+- Towns
+- Nations
+- Residents
+- TownyWorlds
+- TownBlocks
+- PlotGroups
+
 ### Example plugins using Metadata
 Check out [Plugins using Metadata](https://github.com/TownyAdvanced/Towny/wiki/Plugins-using-the-Towny-API#plugins-using-metadata)
 
