@@ -141,11 +141,13 @@ Two nations can decide to join in an alliance, which allows them to be protected
 
 Also, as of 0.91.0.0, you may restrict who can create, join and maintain a nation by requiring a minimum number of residents. See the Global Town Settings section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). 
 
-As of 0.92.0.0, you may set a maximum distance between the nation capital and towns which are allowed to join the nation. See the Global Town Settings section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). 
-
 As of 0.93.0.0, nations can grant a NationZone which surrounds the towns which are members. This is enabled at `global_nation_settings.nationzone.enable` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). NationZones are just like normal wilderness except the only players which can modify the area are members of the nation. This can be useful to prevent greifing near to towns who have a nation. NationZones can be increased in size by increasing the population of the nation using the NationLevels in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), you can optionally make the capital town have a larger NationZone. NationZones can be disabled during war time in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_nation_settings.nationzone.war_disables`. As of 0.97.3.0 NationZones can be toggled off by a mayor using `/t toggle nationzone`, and admins can set a specific size of NationZone for a Town using `/ta town set nationzoneoverride #`.
 
 As of 0.96.2.0 you can configure a maximum number of residents per-town if they do not have a nation, at `global_town_settings.maximum_number_residents_without_nation`. When set above 0 towns will have to form nations to add more residents.
+
+As of 0.100.1.0, you may set a maximum distance between the nation capital and towns which are allowed to join the nation. See the proximity section within the Global Nation Settings section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). There are options that determine whether each town has to be close to the capital, and options that allow for the towns to be within a proximity of other towns in the nation (allowing nations to go wider,) as well as an optional hard-cap on how far a town can be from the Nation capital when they are within range of another town in the nation.
+
+As of 0.100.1.0, nations can sanction towns. Doing this allows nations to prevent towns from using /n join to join the nation. It also prevents players using /n spawn [nationname] when the nation is considered public. Sanctioning towns is done via the `/nation  sanctiontown` command.
 
 Nations can grant many perks to their towns which can increase as the nation population increases, these include:
 
@@ -352,7 +354,9 @@ As of 0.95.0.0 you may make the cost of claiming townblocks increase at `economy
 
 As of 0.96.3.0 you can set the maximum price that the `economy.new_expand.price_claim_townblock_increase` can reach. This is set at `economy.new_expand.max_price_claim_townblock` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 
-As of 0.99.0.0 you can force Towns to claim their land in different shapes. The `town.min_adjacent_blocks` found in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) sets a rule on how many adjacent townblocks must be next to a plot in order to be claimed by a town. By default this is set to -1 and is inactive but when set to 2 or 3 it can be used to prevent claiming in straight lines.
+As of 0.99.0.0 you can force Towns to claim their land in different shapes. The `claiming.min_adjacent_blocks` found in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) sets a rule on how many adjacent townblocks must be next to a plot in order to be claimed by a town. By default this is set to -1 and is inactive but when set to 2 or 3 it can be used to prevent claiming in straight lines.
+
+As of 0.100.1.0 you can now blocks town claiming in ocean biomes and separately unwanted biomes. Both options are found the biome rules section within the claiming section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). TownBlocks which would have too high a percentage of the ocean or unwanted biomes will not be allowed to be claimed. Using these features you can make oceans, rivers, mountains unclaimable, allowing for a unique look.
 
 ### []()Setting How Many Town Blocks A Town Receives
 
@@ -399,6 +403,8 @@ Overclaiming does not allow a town to be split into two separate parts, requirin
 Important: 
 - It is highly recommended to only use this on servers where outposts are disabled, and requiring a number of adjacent claims over 1 is enabled.
 - There is an option to prevent stealing land too close to a Town's HomeBlock in the config at `town.overclaiming.overclaiming_prevented_by_homeblock_radius`!
+
+As of 0.100.1.0 there is an option that can limit Overclaiming of nations' land to only be done by enemies. This is located at `claiming.overclaiming.nations_required_to_be_enemies` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 
 []()Plot Groups
 ---------------
@@ -538,6 +544,8 @@ Farm plots also allow player to kill animals in the plot. In order to kill the c
 ### []()Bank Plots
 
 Bank plots are designated with `/plot set bank`. Bank plots can be used to limit town and nation bank depositing/withdrawing. By default this setting is off but can be turned on at `bank.is_banking_limited_to_bank_plots ` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) Bank plots are more useful for other plugins which would want to limit their banking features to within Towny bank plots.
+
+As of 0.100.1.0 there is an option that forces town deposit/withdraw to happen only in bank plots, preventing the use of the homeblock, when a town has at least one bank plot. This is enabled at `bank.do_homeblocks_not_work_when_a_town_has_bank_plots` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 
 []()Outposts
 ------------
