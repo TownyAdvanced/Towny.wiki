@@ -135,6 +135,9 @@
         -   list - Returns a list of your friends.
     -   list - Lists residents in towny's data folder who are online.
     -   jail paybail - Allows a player to pay to get out of jail. Funds go to the town which owns the Jail.
+    -   plotlist
+        - {#} - Shows a player their own list of plots, with an optional page number.
+        - [name] {#} - Shows a list of plots for the given player name, with an optional page number.
     -   spawn - If deny_bed_use: true and player has a current bed spawn, command will teleport player to their bed.
     -   toggle
         -   map - Turns on map which refreshes when moving across plot borders.
@@ -340,6 +343,11 @@
         -   add {nation} .. {nation} - Add a nation to your nation's enemy list.
         -   remove {nation} .. {nation} - Removes a nation from your nation's enemy list.
     -   rank {add|remove} {playername} {rankname} - Grants or removes a rank to a resident of the nation.
+    -   sanctiontown
+        -   add [townname] - Adds a town to the sanctioned town list.
+        -   remove [townname] - Removes a town from the sanctioned town list.
+        -   list - Lists your nation's sanctioned towns.
+        -   list [nationname] - Lists the sanctioned towns of other nations.
     -   say {msg} - Broadcast a message to online nation members.
     -   set
         -   king {resident} - King command to change the king of the nation.
@@ -378,9 +386,10 @@
     -   allylist (nation)
         -   (nation) is optional, to show allylist of a nation you aren't a part of.
         -   lists all allies of a nation.
-    - enemylist (nation)
+    -   enemylist (nation)
         -   (nation) is optional, to show enemylist of a nation you aren't a part of.
         -   lists all enemies of a nation.
+
 
 []()/townyadmin
 ---------------
@@ -482,7 +491,10 @@
         - [add|remove] [key] - Adds or removes a metadata key to/from a nation.
     -   forcemerge {nationname} - Forcefully merges the 2nd nation into the first, without a confirmation.
     -   transfer [townname] - Places the given town into the given nation, removing any old nation if needed.
-    
+    -   sanctiontown
+        - add [townname] - Adds a town to the sanctioned town list.
+        - remove [townname] - Removes a town from the sanctioned town list.
+        - list - Lists the nation's sanctioned towns.    
   - reset - resets the towny config.yml to its current default.
 
   - toggle
