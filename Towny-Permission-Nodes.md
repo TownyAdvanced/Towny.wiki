@@ -88,6 +88,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.nation.kick
         -   towny.command.townyadmin.nation.rank
         -   towny.command.townyadmin.nation.recheck
+        -   towny.command.townyadmin.nation.sanctiontown
         -   towny.command.townyadmin.nation.set.*
             - towny.command.townyadmin.nation.set.foundingdate
         -   towny.command.townyadmin.nation.transfer
@@ -202,6 +203,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.command.resident.tax
     -   towny.command.resident.jail
     -   towny.command.resident.otherresident
+    -   towny.command.resident.plotlist
     -   towny.command.resident.set.*
         -   towny.command.resident.set.about
         -   towny.command.resident.set.perm
@@ -299,7 +301,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.set.taxpercentcap
         -   towny.command.town.set.title
         -   towny.command.town.set.surname
-    - towny.command.town.buy
+    - towny.command.town.buy.*
+        -   towny.command.town.buy.bonus
     - towny.command.town.othertown
     - towny.command.town.plots : Use of the /town {name} plots
     - towny.command.town.say
@@ -326,7 +329,6 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.claim.town : User is able to expand his town with /town claim (used when world is set as unclaimable in /townyworld)
         -   towny.command.town.claim.outpost : to allow/block claiming of outposts via permissions. (Will still require outposts to be enabled in the config.)
         -   towny.command.town.claim.fill : User is able to flood fill claim using /t claim fill.
-        -   towny.command.town.claim.town.multiple : to allow/block claiming of multiple plots using /town claim auto, /town claim rect, etc. Not given by default, you will have to add this to the mayor group in the townyperms.yml if you'd like to allow your mayors to do this.
     - towny.command.town.unclaim : player is able to unclaim town land.
         -   towny.command.town.unclaim.all
     - towny.command.town.online
@@ -375,6 +377,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	-   towny.command.nation.rank.*
 	-   towny.command.nation.king
 	-   towny.command.nation.othernation
+	-   towny.command.nation.sanctiontown
 	-   towny.command.nation.say
 	-   towny.command.nation.join
 	-   towny.command.nation.set.*
