@@ -13,6 +13,7 @@
     * [Adding your own language strings](#adding-your-own-language-strings)
  * [Some useful events](#some-useful-events)
  * [Towny Action Events](#towny-action-events)
+ * [Of use to Economy Plugin developers](#of-use-to-economy-plugin-developers)
  * [Of use to Shop Plugin developers](#of-use-to-shop-plugin-developers)
  * [# Working with TownyObject MetaData](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI#working-with-townyobject-metadata)
 
@@ -46,7 +47,7 @@ The builds of Towny beyond version 0.94.0.12 are available on Maven.
 	<dependency>
 	    <groupId>com.github.TownyAdvanced</groupId>
 	    <artifactId>towny</artifactId>
-	    <version>0.100.0.0</version>
+	    <version>0.100.1.0</version>
 	    <scope>provided</scope>
 	</dependency>
   </dependencies>  
@@ -59,7 +60,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.TownyAdvanced:Towny:0.100.0.0'
+    compileOnly 'com.github.TownyAdvanced:Towny:0.100.1.0'
 }
 
 ```
@@ -81,7 +82,7 @@ As of Towny 0.97.5.7, Towny's has been available at Glare's repo.
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>towny</artifactId>
-      <version>0.100.0.0</version>
+      <version>0.100.1.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
@@ -95,7 +96,7 @@ repositories {
     }
 
 dependencies {
-    compileOnly 'com.palmergames.bukkit.towny:towny:0.100.0.0'
+    compileOnly 'com.palmergames.bukkit.towny:towny:0.100.1.0'
 }
 
 ```
@@ -142,7 +143,7 @@ After you've configured your settings.xml file above you may enter the text belo
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>Towny</artifactId>
-      <version>0.100.0.0</version>
+      <version>0.100.1.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>  
@@ -481,6 +482,16 @@ The above example uses event.isInWilderness(), event.getPlayer(), event.getMater
 Of note: event.setMessage() will use Towny's internal messaging to send your cancellation message instead of Towny's default cancellation message.
 
 [Check out the javadoc for more information.](https://javadoc.jitpack.io/com/github/TownyAdvanced/Towny/0.96.4.0/javadoc/com/palmergames/bukkit/towny/event/actions/package-summary.html)
+
+# Of use to Economy Plugin developers:
+
+-   As of Towny 0.100.1.0 we have made it easier to get the UUID associated with Towny's named economy-having objects:
+    -   `TownyEconomyHandler#getTownyObjectUUID(String accountName)` is a method which will return to you the internal UUID used for our EconomyAccounts (or null.) These are held by:
+        - Towns,
+        - Nations,
+        - A server account used in our Closed Economy feature.
+    -   You can pass account names through this method and if Towny has an associated object we will return the UUID we use, otherwise we'll return null and you can do what you want with the account.
+-   If you want your life to be easier all around, consider adding your comment on [this PR which will bring full UUID support to VaultAPI.](https://github.com/MilkBowl/VaultAPI/pull/138)
 
 
 # Of use to Shop Plugin developers:
