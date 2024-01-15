@@ -337,8 +337,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
             -   towny.command.town.add : User can add residents to towns.
                 -   towny.command.town.invite.add 
                 -   towny.command.town.invite.add.multiple : When set to false, mayors/assistants will not be able to send out more than one town invite at a time, preventing spamming townless players. 
-            -   towny.command.town.invite.accept
-            -   towny.command.town.invite.deny
+            -   towny.command.town.invite.accept: User can accept an invite from a nation to join that nation.
+            -   towny.command.town.invite.deny: User can deny an invite from a nation to join that nation.
         -   towny.command.town.invite.sent : User can see sent invites from their town.
         -   towny.command.town.invite.received : User can see received invites for their town.
         -   towny.command.town.invite : User can see invite help page.
