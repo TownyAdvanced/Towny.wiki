@@ -63,4 +63,4 @@ uses towny metadata to limit or prevent growth in towns.
 
 **[Towny Spawn Menu](https://www.spigotmc.org/resources/towny-spawn-menu.105225/)** - Menu that allows you to navigate and teleport to each town in your server.
 
-**[Quarters](https://www.spigotmc.org/resources/quarters.113194/)** - A plugin which lets mayors create cuboid "living quarters" in their town, which can be personally owned by players.
+**[Quarters](https://modrinth.com/plugin/quarters)** - A plugin which lets mayors create cuboid "living quarters" in their town, which can be personally owned by players.
