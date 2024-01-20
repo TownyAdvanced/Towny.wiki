@@ -52,7 +52,8 @@ The following plugins have used the Towny API to use their features according to
 
 **[TownyWild](https://www.spigotmc.org/resources/townywild.107829/)** - Timed wilderness protection when exiting a town for the Towny plugin.
 
-**[WorldDynamics Engine](https://github.com/thatguycy/WorldDynamics-Engine)** - ```diff @@ WorldDynamics Engine@@``` is a sophisticated roleplay and feature plugin designed for geopolitical servers. It allows players to immerse themselves in dynamic political landscapes, manage resources, engage in diplomacy, and shape the world with their decisions.
+**[WorldDynamics Engine](https://github.com/thatguycy/WorldDynamics-Engine)** - ```diff 
+@@ WorldDynamics Engine@@``` is a sophisticated roleplay and feature plugin designed for geopolitical servers. It allows players to immerse themselves in dynamic political landscapes, manage resources, engage in diplomacy, and shape the world with their decisions.
 
 ## Plugins using Metadata
 
