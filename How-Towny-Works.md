@@ -1396,6 +1396,9 @@ There are some servers whose economy plugins cannot use unicode characters, or s
 
 As of Towny 0.97.2.0, Towny will automatically rename towns and nations which have characters which are not allowed by the regex. This solves the issue of your operating system not supporting characters when the town and nation files are saved. The renamed towns and nations are given very generic names.
 
+If you would like to prevent titles and surnames from allowing colour codes you need to edit the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)'s regex setting:
+`name_remove_regex: '[^\P{M}a-zA-Z0-9\&._\[\]-]'` to look like this: `name_remove_regex: '[^\P{M}a-zA-Z0-9._\[\]-]'`, doing so will prevent players using the & (and thus stopping colour codes being added.)
+
 ------------------------------------------------------------------------
 
 []()Towny's Database
