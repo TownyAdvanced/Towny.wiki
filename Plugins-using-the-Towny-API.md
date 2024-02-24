@@ -6,8 +6,6 @@ The following plugins have used the Towny API to use their features according to
 
 **[ChestShop](https://www.spigotmc.org/resources/chestshop.51856/)** - Limit creation of chest shops to Towny shop plots. Requires [ChestShop-Towny.](https://github.com/TownyAdvanced/ChestShop-towny/releases) 
 
-**[WorldDynamics Engine](https://github.com/thatguycy/WorldDynamics-Engine)** - $\textcolor{green}{\textsf{WorldDynamics Engine}}$ is a sophisticated roleplay and feature plugin designed for geopolitical servers. It allows players to immerse themselves in dynamic political landscapes, manage resources, engage in diplomacy, and shape the world with their decisions.
-
 **[ecoCreature](http://dev.bukkit.org/bukkit-plugins/ecocreature/)** - Increase and decrease monetary rewards from killing monsters according to towns. 
 
 **[Faction Mobs](http://dev.bukkit.org/bukkit-plugins/faction-mobs)** - Faction Mobs (originally called Towny Mobs) allows you to spawn mobs aligned to your Town. They'll attack enemy players and monsters. 
@@ -53,6 +51,8 @@ The following plugins have used the Towny API to use their features according to
 **[TownyElections](https://github.com/lofi-enjoyer/TownyElections)** - Elections plugins for Towny if it feels too authoritarian for you
 
 **[TownyWild](https://www.spigotmc.org/resources/townywild.107829/)** - Timed wilderness protection when exiting a town for the Towny plugin.
+
+**[WorldDynamics Engine](https://github.com/thatguycy/WorldDynamics-Engine)** - $\textcolor{green}{\textsf{WorldDynamics Engine}}$ is a sophisticated roleplay and feature plugin designed for geopolitical servers. It allows players to immerse themselves in dynamic political landscapes, manage resources, engage in diplomacy, and shape the world with their decisions.
 
 ## Plugins using Metadata
 
