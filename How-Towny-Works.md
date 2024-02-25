@@ -31,6 +31,7 @@ Use this page to learn how Towny works, how various settings affect the game pla
     -   [Town and Nation Banks](#town-and-nation-banks)
     -   [Town Bankruptcy](#town-bankruptcy)
 -   [Town Ruins](#town-ruins)
+-   [Town Conquering](#town-conquering)
 -   [Towny War](#towny-war)
 -   [Chat](#chat)
     -   [PlaceholderAPI Support](#placeholderapi-support)
@@ -1095,6 +1096,17 @@ Town reclaiming is enabled in the [config.yml](https://github.com/TownyAdvanced/
 
 Town reclamation can be limited to only be allowed after an amount of time has passed, configured at `town_ruining.town_ruins.min_duration_hours` which by default is set to 4 hours.
   
+------------------------------------------------------------------------
+
+[]()Town Conquering
+=========
+
+Towns can become conquered by other plugins. When a town is conquered they cannot leave their nation (which is who they are conquered by.) Conquering can last forever, or it can be something which lasts for a pre-determined number of days. If it is set to a number of days, every time there is a Towny new day (when taxes are taken,) the conquered towns' conquered-days is reduced by one day. When the number of days has been reduced to zero, on the next new day the towns which are conquered become unconquered, and are once again able to use `/nation leave` to leave the nation.
+
+While a town is conquered the town cannot leave their nation and they could be subject to an added nation conquered tax (if the nation has decided to use it.)
+
+Towns become conquered by other plugins which use the Towny API. Plugins known to conquer towns are SiegeWar and EventWar.
+
 ------------------------------------------------------------------------
 
 []()Towny War
