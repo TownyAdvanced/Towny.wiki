@@ -304,7 +304,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.set.surname
     - towny.command.town.buy.*
         -   towny.command.town.buy.bonus
-    - towny.command.town.othertown
+    - towny.command.town.othertown - Allows someone to use /t {townname} for a town to which they do not belong.
     - towny.command.town.plots : Use of the /town {name} plots
     - towny.command.town.say
     - towny.command.town.merge : Use of the /town merge {other-town-name}
@@ -377,7 +377,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	-   towny.command.nation.baltop
 	-   towny.command.nation.rank.*
 	-   towny.command.nation.king
-	-   towny.command.nation.othernation
+	-   towny.command.nation.othernation - Allows someone to use /n {nationname} for a nation to which they don't belong.
 	-   towny.command.nation.sanctiontown
 	-   towny.command.nation.say
 	-   towny.command.nation.join
