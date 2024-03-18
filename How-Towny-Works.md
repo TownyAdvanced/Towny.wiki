@@ -921,6 +921,12 @@ Plots can have their pvp status controlled individually with this in-game comman
 
 If you do not want Towny to have anything to do with money you can set `using_economy: false` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) and no taxes/upkeep will occur, and no claiming or town/nation creation will cost money.
 
+There are settings for prices in the Economy section of the config file. The most basic settings are found in the new_expand section including:
+
+- price_new_nation: the cost of creating a nation.
+- price_new_town: the cost of creating a town.
+- price_claim_townblock: the base price of claiming a townblock using `/t claim`.
+
 []()Taxes and Upkeep
 --------------------
 
