@@ -127,7 +127,9 @@ Players that enter into a town where they are considered to be an outlaw will se
 
 Outlaws can be jailed if they die in the town where they are considered to be an outlaw. This requires the `jail.is_jailing_attacking_outlaws` option in the Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) to be set to true. It also requires the person who's done the killing to have the `towny.outlaw.jailer` permission node. It also requires the town to own at least one jail plot. By default only Mayors, Assistants and Sheriff ranks have the `towny.outlaw.jailer` permission node. 
 
-A town member can view their town's outlaw list using `/town outlawlist`. Anyone can view any town's outlawlist using `/town outlawlist {townname}`
+A town member can view their town's outlaw list using `/town outlawlist`. Anyone can view any town's outlawlist using `/town outlawlist {townname}`.
+
+A player can use `/res outlawlist {playername}` to display the list of towns in which the given playername is outlawed in. Leave out the optional player name to see the towns in which you are an outlaw.
 
 As of Towny 0.96.4.0 you can optionally have outlaws teleport away from the towns they're not allowed in. When `allow_outlaws_to_enter_town` is set to false in the Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) outlaws will be teleported away. The `outlaw_teleport_warmup` setting will determine how quickly this will happen, when set to 0 it will be instant or it can be any number of seconds.
 
@@ -305,6 +307,8 @@ The townblock they are standing in will be the home block for the town, the exac
 
 More townblocks can be claimed using `/town claim`. These townblocks need to be directly adjacent to already claimed townblocks, unless it is an [outpost](#outposts).
 
+As of Towny 0.100.2.0 it is possible to grant new towns a one-time bonus number of TownBlocks. This is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at the `claiming.new_town_bonus_claims` setting.
+
 []()Joining Towns
 -----------------
 
@@ -334,6 +338,7 @@ You change the townblock size in [config.yml](https://github.com/TownyAdvanced/T
 
 ### []()Claiming Townblocks
 
+#### []()Town Claiming
 Towns' residents can claim townblocks for the town as long as they have the right permission nodes. By default this is restricted to Mayors and people with the Assistant rank. The player uses `/town claim` or `/town claim #` or `/town claim rect|circle #|auto` or `/town claim auto` to claim townblocks for their town. In order to claim more than one plot at a time you must ensure you have given your mayor the `towny.command.town.claim.town.multiple` permission node.
 
 |command | result|
@@ -358,6 +363,12 @@ As of 0.96.3.0 you can set the maximum price that the `economy.new_expand.price_
 As of 0.99.0.0 you can force Towns to claim their land in different shapes. The `claiming.min_adjacent_blocks` found in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) sets a rule on how many adjacent townblocks must be next to a plot in order to be claimed by a town. By default this is set to -1 and is inactive but when set to 2 or 3 it can be used to prevent claiming in straight lines.
 
 As of 0.100.1.0 you can now blocks town claiming in ocean biomes and separately unwanted biomes. Both options are found the biome rules section within the claiming section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). TownBlocks which would have too high a percentage of the ocean or unwanted biomes will not be allowed to be claimed. Using these features you can make oceans, rivers, mountains unclaimable, allowing for a unique look.
+
+#### []()Personal (Player) Claiming
+When a townblock has been claimed by a town using `/town claim` the mayor can put the townblock/plot up for sale using `/plot fs {optional cost}`. After a plot is put up for sale, a town resident can claim the land personally using `/plot claim`. Likewise, plots are unclaimed by residents by using `/plot unclaim`.
+
+### []() Cede-ing Land
+As of Towny 0.100.2.0 players can now voluntarily give up land to other towns. This is done using the `/town cede plot [townname]` command. In order to a town to be able to cede land, the town inheriting the plot must be able to claim the land if it were unclaimed and available to use `/t claim.` This means that the interiting town must have the available townblock to claim, must have an adjacent claim and must also obey all proximity rules. When the `/t cede plot [townname]` command is used the player using the command must confirm their command, and the receiving mayor must also be online to confirm recieving the plot.
 
 ### []()Setting How Many Town Blocks A Town Receives
 
@@ -585,6 +596,10 @@ Land is sold by Mayors to Residents that are a part of their town. `using_econom
 </blockquote>
 To put a plot up for sale a mayor, while standing in the plot, type `/plot forsale {optional cost}`. The resident would then type `/plot claim` (while standing in the plot,) to buy it.
 
+Mayors can specify a date range that the resident must be a member of the town for, in order to claim the land. This is done using two commands: `/t plot set minjoindays {#}` and `/plot set maxjoindays {#}`. When these commands are used, this means that residents cannot use `/plot claim` on the plot that is for sale, unless they have been a resident for a long or short enough amount of time.  When set, the min join days number will mean that a resident would have to be a resident of the town for a minimum of X days. When set, the max join days number will mean that a resident would have to be a resident of the town for a maximum of X days. These values are showing on the `/plot info` screen, as well as in the denial message seen when `/plot claim` fails.
+
+Embassy plots are not affected by the min and max join days, unless it is being claimed by a town resident. In order to remove the requirements, mayors can use the word `clear` in place of the `{#}`. 
+
 []()Preventing areas from being claimed
 ------------------
 
@@ -692,6 +707,12 @@ Alternatively, you can use a whitelist to only restore blocks on the list:
 >-   The whitelist is set in the world's PlotManagementWildRegenBlockWhitelist="" line.
 >    - When this is empty the whitelist does not function and the PlotManagementWildRegenBlocks list is used instead.
 >-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.wild_revert_on_explosion_block_whitelist`.
+
+These two kinds of Wilderness Regeneration also come with an optional list of blocks that won't be overwritten. This is useful in a situation where someone dies in a creeper explosion, and you use a death chest plugin. Without adding CHEST to the list, your player death chests might be replaced by the ground that is reverted in the explosion's pit.
+
+>-   The list is set in the world's wildRegenBlocksToNotOverwrite="" line.
+>    - When this is empty every sort of block will be replaced. 
+>-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.wild_revert_explosions_blocks_to_not_replace`.
 
 #### Explosion revert delay
 You can configure how quickly the blocks will regenerate, specifically how much time in between each block being reverted.
@@ -856,6 +877,8 @@ A player may add or remove another player as trusted in their plots using `/plot
 Plot perm overrides lets a player make very specific changes to how specific players are able to use plots. To begin a player is added or removed from a plot's perm overrides using `/plot perm add|remove {name}`. After a player is on this list, the plot owner can use `/plot perm gui` to open a GUI showing an inventory of player heads (the players who've been added to the plot perm override with `/plot perm add {name}.`) When a head is clicked on, a new inventory will display the options for Build/Destroy/Switch/ItemUse and a clickable book which explains how the rest of the system works. Players on the perm overrides list will have specific build/destroy/switch/itemuse permissions in the plot, overriding any other plot perm settings.
 
 As of Towny 0.98.5.0 there is the ability to use /t trusttown add {townname}, which would make an entire Town's residentslist "trusted" by your town. This means that anyone in the 2nd town can do any build/destroy/switch/itemuse as if they were a mayor in the first town. Obviously this should only be given out under very limited circumstances, anyone added to the 2nd town after trust is given will also have full plot perm rights in the first town. There is a confirmation warning the player that uses the /t trusttown add command.
+
+As of Towny 0.100.2.0 you can choose whether Town-Trusted players are able to use personally-owned town land as well. This is configured at `global_town_settings.do_trusted_players_get_full_perms_in_personally_owned_land` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). When true any trusted players will get permissions in town owned land, and the personally-owned land in that town. When false, trusted players get permissions only in the town-owned land, leaving player-owned plots to their normal plot perms.
 
 []()Protection Additions Found in Towny Advanced
 ------------------------------------------------
@@ -1097,6 +1120,8 @@ Town ruining is a useful method of preventing conquered towns from escaping thei
 
 As of Towny 0.99.1.0 you can cause the town's remaining bank balance to be sent to the nation bank. This is disabled by default but can be enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_ruining.town_ruins.town_bank_is_sent_to_nation`.
 
+As of Towny 0.100.2.0 ruined towns can slowly open up their plot permissions. This is enabled at `town_ruining.town_ruins.do_plots_permissions_change_to_allow_all` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). If this is true, when a town becomes a ruin, every hour more and more of their plots will have their permissions turned to allow build, destroy, switch, itemuse to on. This will affect the newest claims first and progress until the first claims made are opened up right before the max_duration_hours have passed. When a town has more claims than max_duration_hours, multiple plots will be opened up each hour, ie: 500 claims and 72 max hours = 7 claims per hour. If a Town has less claims than max_duration hours, those claims' permissions are opened up much more slowly with hours passing between plots opening up, ie: 36 claims and 72 max hours = 1 claim every 2 hours. This system is meant to give players across many time zones the chance to loot a town when it falls into ruin.
+
 ### Town Reclaiming
 Town reclaiming is enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_ruining.town_ruins.reclaim_enabled`. When enabled any town member will be able to use the `/town reclaim` command in order to become the town's new mayor. This command will cost money, which is configured at `economy.new_expand.price_reclaim_ruined_town` and can be seen in the `/towny prices` screen.
 
@@ -1278,6 +1303,8 @@ Mayors of towns can use two commands to change the displayed chat names of their
 
 If you would like to prevent titles and surnames from allowing colour codes you need to edit the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)'s regex setting:
 `name_remove_regex: '[^\P{M}a-zA-Z0-9\&._\[\]-]'` to look like this: `name_remove_regex: '[^\P{M}a-zA-Z0-9._\[\]-]'`, doing so will prevent players using the & (and thus stopping colour codes being added.)
+
+Optionally, you can allow colour codes via the regex and still configure whether a mayor or nation leader is allowed to use colour codes via a permission node. This must be enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `filters_colour_chat.modify_chat.does_adding_colour_codes_require_permission_node`. When true, a mayor or nation leader will need the permission node in order to add colour codes to residents' titles and surtitles. Nation leaders require towny.command.nation.set.title.colours, mayors require towny.command.town.set.title.colours. These nodes are not given out by the default townyperms.yml and must be added to the mayor and king section when this setting has been made true.
 
 
 []()Spying on chat channels
