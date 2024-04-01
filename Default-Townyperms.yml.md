@@ -71,6 +71,8 @@ nomad:
 - towny.chat.general
 - towny.command.towny.war.hud
 - towny.command.resident.set.about
+- towny.command.resident.jail
+- towny.command.resident.outlawlist
   
 # This section of permissions covers players who are members of a town.
 towns:
