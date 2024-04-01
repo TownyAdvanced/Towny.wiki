@@ -203,6 +203,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.command.resident.tax
     -   towny.command.resident.jail
     -   towny.command.resident.otherresident
+    -   towny.command.resident.outlawlist
     -   towny.command.resident.plotlist
     -   towny.command.resident.set.*
         -   towny.command.resident.set.about
@@ -301,6 +302,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.set.tag
         -   towny.command.town.set.taxpercentcap
         -   towny.command.town.set.title
+        -   towny.command.town.set.title.colours - Must be given if you enable does_adding_colour_codes_require_permission_node in the config.yml.
         -   towny.command.town.set.surname
     - towny.command.town.buy.*
         -   towny.command.town.buy.bonus
@@ -330,8 +332,10 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.town.claim.town : User is able to expand his town with /town claim (used when world is set as unclaimable in /townyworld)
         -   towny.command.town.claim.outpost : to allow/block claiming of outposts via permissions. (Will still require outposts to be enabled in the config.)
         -   towny.command.town.claim.fill : User is able to flood fill claim using /t claim fill.
+        -   towny.command.town.claim.town.multiple: User is allowed to use /t claim auto|rect|circle to claim multiple plots at once.
     - towny.command.town.unclaim : player is able to unclaim town land.
         -   towny.command.town.unclaim.all
+    - towny.command.town.cede.plot: User can use /t cede plot {townname}.
     - towny.command.town.online
     - towny.command.town.invite.*
         -   towny.command.town.invite.manage.* : User can manage invites.
@@ -392,6 +396,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
             -   towny.command.nation.set.conqueredtax
 	    -   towny.command.nation.set.name
 	    -   towny.command.nation.set.title
+	    -   towny.command.nation.set.title.colours - Must be given if you enable does_adding_colour_codes_require_permission_node in the config.yml.
 	    -   towny.command.nation.set.surname
 	    -   towny.command.nation.set.tag
 	    -   towny.command.nation.set.mapcolor
