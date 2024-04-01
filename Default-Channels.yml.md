@@ -118,7 +118,7 @@ Channels:
   general:
     commands: g
     type: GLOBAL
-    channelTag: '&f[g]'
+    channeltag: '&f[g]'
     messagecolour: '&f'
     permission: towny.chat.general
     default: 'true'
@@ -127,7 +127,7 @@ Channels:
   town:
     commands: tc
     type: TOWN
-    channelTag: '&f[&3TC&f]'
+    channeltag: '&f[&3TC&f]'
     messagecolour: '&b'
     permission: towny.chat.town
     range: '-1'
@@ -135,7 +135,7 @@ Channels:
   nation:
     commands: nc
     type: NATION
-    channelTag: '&f[&6NC&f]'
+    channeltag: '&f[&6NC&f]'
     messagecolour: '&e'
     permission: towny.chat.nation
     range: '-1'
@@ -143,7 +143,7 @@ Channels:
   alliance:
     commands: ac
     type: ALLIANCE
-    channelTag: '&f[&2AC&f]'
+    channeltag: '&f[&2AC&f]'
     messagecolour: '&a'
     permission: towny.chat.alliance
     range: '-1'
@@ -151,24 +151,23 @@ Channels:
   admin:
     commands: a,admin
     type: DEFAULT
-    channelTag: '&f[&4ADMIN&f]'
+    channeltag: '&f[&4ADMIN&f]'
     messagecolour: '&c'
     permission: towny.chat.admin
     range: '-1'
   mod:
     commands: m,mod
     type: DEFAULT
-    channelTag: '&f[&9MOD&f]'
+    channeltag: '&f[&9MOD&f]'
     messagecolour: '&5'
     permission: towny.chat.mod
     range: '-1'
   local:
     commands: l,lc
     type: GLOBAL
-    channelTag: '&f[local]'
+    channeltag: '&f[local]'
     messagecolour: '&f'
     permission: towny.chat.local
-    default: 'true'
     range: '100'
 
 ```
