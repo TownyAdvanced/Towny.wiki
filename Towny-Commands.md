@@ -90,6 +90,12 @@
             -   {build/destroy/switch/itemuse} {on/off}
             -   {resident/ally/outsider} {build/destroy/switch/itemuse} {on/off}
             -   reset - Resets the plot in which you stand to the default perm line of the /town or /resident screen (depending on if the plot is owned personally or by the town.)
+        -   minjoindays 
+            - {#] - Sets the # of days, or removes the minjoindays amount when clear is used.
+            - clear - Removes the minjoindays requirement.
+        -   maxjoindays 
+            - {#] - Sets the # of days, or removes the maxjoindays amount when clear is used.
+            - clear - Removes the maxjoindays requirement.
 
     -   toggle
         -   fire - Turn on/off firespread in the plot in which you stand.
@@ -135,6 +141,7 @@
         -   list - Returns a list of your friends.
     -   list - Lists residents in towny's data folder who are online.
     -   jail paybail - Allows a player to pay to get out of jail. Funds go to the town which owns the Jail.
+    -   outlawlist {playername} - Display the list of towns in which a resident is outlawed in. Leave out the optional player name to see the towns in which you are an outlaw.
     -   plotlist
         - {#} - Shows a player their own list of plots, with an optional page number.
         - [name] {#} - Shows a list of plots for the given player name, with an optional page number.
@@ -189,6 +196,7 @@
     -   kick {resident} .. {resident} - Mayor command to remove residents from your town.
     -   invite - Show a list of players who've been sent invites to your town.
         -   sent - Show a list of players who've been sent invites to your town.
+            - removeall - Denies all of your town's sent invites.
         -   received - Show a list of invites your town has received from nations.
         -   accept {nationname} - Accept an invite to join a nation.
         -   deny {nationname} - Deny an invite to join a nation.
@@ -204,6 +212,8 @@
         -   all - Mayor command to unclaim all townblocks.
         -   {# (radius around current position)} - Command to unclaim an area of townblocks around you.
         -   outpost - Used to unclaim glitched outposts on MySQL Towny servers pre-0.92.0.0
+    - /town cede plot {townname}
+        - Attempts to give the townblock the player is stood in, to the given town.
     -   withdraw 
         - {$} - Removes money from town bank.
         - all - Withdraws all of the money from the town bank.
