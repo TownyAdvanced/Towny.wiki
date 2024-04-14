@@ -7,7 +7,7 @@
 - [**Discord**](https://discord.gg/gnpVs5m) - Get involved with other Towny Admins, Plugin Developers, Testers. Support, General Discussion welcome.
 
 ---
-
+test
 ### Setup
 - [**Installation**](https://github.com/TownyAdvanced/Towny/wiki/Installation)
 - [**Updating Towny**](https://github.com/TownyAdvanced/Towny/wiki/Updating-Towny) 
