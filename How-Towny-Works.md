@@ -504,10 +504,18 @@ Jail plots are designated with `/plot set jail`.
 
 Players can become jailed if:
 -   The player's mayor/sheriffs send them to jail using one of the following commands:
+    - **When Bail is Disabled:**
     - `/town jail [name]` - Jails the given player for 1 hour, must be a resident of your own town.
     - `/town jail [name] {hours}` - Jails the given player for the given hours.
     - `/town jail [name] {hours} {jail}` - Jails the given player for the given hours, in the given jail plot (which is a number.)
     - `/town jail [name] {hours} {jail} {cell}` - Jails the given player for the given hours, in the given jail plot and jail cell (which are both numbers.)
+    - **When Bail is Enabled:**
+    - `/town jail [name]` - Jails the given player for 1 hour, must be a resident of your own town, with the default bail amount.
+    - `/town jail [name] {hours}` - Jails the given player for the given hours, with the default bail amount.
+    - `/town jail [name] {hours} {bail}` - Jails the given player for the given hours, with the given bail amount.
+    - `/town jail [name] {hours} {bail} {jail}` - Jails the given player for the given hours, with the given bail amount, in the given jail plot (which is a number.)
+    - `/town jail [name] {hours} {bail} {jail} {cell}` - Jails the given player for the given hours, with the given bail amount, in the given jail plot and jail cell (which are both numbers.)
+
 -   An attacker who attacks a town which considers him an Enemy (Nation-relationship) dies in that Town. He is sent to the defending town's primaryjail.
 -   An attacker who attacks a town which considers him an Outlaw dies in that Town by a player with the `towny.outlaw.jailer` permission node. He is sent to the defending town's primaryjail. In the config `jail.is_jailing_attacking_outlaws` must be true.
 
@@ -538,6 +546,8 @@ Jail plots can have multiple jail cells in them. Jail cells are made using `/plo
 A town can see a list of their jails using `/town jail list`. A town sets their primaryjail using `/town set primaryjail` while standing in a jail plot. Their first jail will automatically become the primaryjail.
 
 Players which are jailed will receive a nice book explaining to them how they can get out of jail, with information pulled from the the server's config file.
+
+The Bail System available to jails is something which must be enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `jail.bail.is_allow_bail`. While enabled players can pay money in order to get released from jail. There are default bail costs for when outlaws and enemies are jailed via being killed, as well as default amounts for mayors and kings which are killed. When a town resident is jailed via the jail command, the bail can be specified in the command used, with player being limited to a maximum value which is configured at `jail.bail.bailmax_amount` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 
 ### []()Farm Plots
 <p><a href="https://www.youtube.com/watch?v=gJihLaYeWR4"><img alt="Click here for Major Graft's Video about Plot Types" src="https://img.youtube.com/vi/gJihLaYeWR4/0.jpg" align=right height="200"></a></p>
