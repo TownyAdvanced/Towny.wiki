@@ -290,10 +290,17 @@
     -   join {townname} - Command to join a town that doesn't require invites.
     -   jail
         -   list - Shows jail number, name, coord, cellcount and which jail is the primary jail.
+        -   **When Bail is not Enabled:**
         -   {name} - Jails the given player for 1 hour, must be a resident of your own town.
         -   {name} {hours} - Jails the given player for the given hours.
         -   {name} {hours} {jail} - Jails the given player for the given hours, in the given jail plot (which is a number.)
         -   {name} {hours} {jail} {cell} - Jails the given player for the given hours, in the given jail plot and jail cell (which are both numbers.)
+        -   **When Bail is Enabled:**
+        -   {name} - Jails the given player for 1 hour, must be a resident of your own town, with the default bail amount.
+        -   {name} {hours} - Jails the given player for the given hours, with the default bail amount.
+        -   {name} {hours} {bail} - Jails the given player for the given hours, with the given bail amount.
+        -   {name} {hours} {bail} {jail} - Jails the given player for the given hours, with the given bail amount, in the given jail plot (which is a number.)
+        -   {name} {hours} {bail} {jail} {cell} - Jails the given player for the given hours, with the given bail amount, in the given jail plot and jail cell (which are both numbers.)
     -   unjail {name} - Unjails someone in your town's jail.
     -   trust 
         -   add {name} - Adds a player as Trusted to the entire town.
