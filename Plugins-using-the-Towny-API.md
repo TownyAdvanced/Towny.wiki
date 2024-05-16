@@ -54,6 +54,8 @@ The following plugins have used the Towny API to use their features according to
 
 **[WorldDynamics Engine](https://github.com/thatguycy/WorldDynamics-Engine)** - $\textcolor{green}{\textsf{WorldDynamics Engine}}$ is a sophisticated roleplay and feature plugin designed for geopolitical servers. It allows players to immerse themselves in dynamic political landscapes, manage resources, engage in diplomacy, and shape the world with their decisions.
 
+**[TheGoldEconomy](https://www.spigotmc.org/resources/thegoldeconomy-1-18-1-20-6-simple-gold-based-economy.102242/)** - A simple gold based economy plugin.
+
 ## Plugins using Metadata
 
 **[Floristics](https://github.com/JayAvery/floristics)** - A plugin that applies natural plant growth to Minecraft 
