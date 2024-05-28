@@ -82,7 +82,7 @@ As of Towny 0.97.5.7, Towny's has been available at Glare's repo.
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>towny</artifactId>
-      <version>0.100.1.0</version>
+      <version>0.100.2.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
