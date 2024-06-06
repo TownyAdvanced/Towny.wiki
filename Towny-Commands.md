@@ -456,6 +456,7 @@
         - unlimitedclaims - Removes the townblock limit for the given town.
         - upkeep - Toggles a town's hasUpkeep flag, set to false to stop a town paying upkeep costs.
         - visibleontoplists - Toggles whetehr a town can be seen in the /towny top, /t list by commands (as well as the PAPI Placeholders.)
+        - allowedtowar - Toggles whether a town can have a war made against it, (dependent on the war plugin supporting this feature.)
     -   set 
         - [any /t set command]... - Use a town's set command for them.
         - foundingdate [unix timestamp] - Sets a town's founding date to the given time, use https://www.unixtimestamp.com/ to get a suitable timestamp number.
