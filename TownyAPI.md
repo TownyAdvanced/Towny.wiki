@@ -431,6 +431,22 @@ Example:
     TownyAPI.addTranslations(plugin, loader.getTranslations());
 ````
 
+Finally, add a EventHandler to a Listener class:
+```java
+	/* Handle re-adding the lang string into Towny when Towny reloads the Translation Registry. */
+	@EventHandler
+	public void onTownyLoadLang(TranslationLoadEvent event) {
+		Plugin plugin = SimplePlugin.getPlugin();
+		Path langFolderPath = Paths.get(plugin.getDataFolder().getPath()).resolve("lang");
+		TranslationLoader loader = new TranslationLoader(langFolderPath, plugin, SimplePlugin.class);
+		loader.load();
+		Map<String, Map<String, String>>  translations = loader.getTranslations();
+		for (String language : translations.keySet())
+			for (Map.Entry<String, String> map : translations.get(language).entrySet())
+				event.addTranslation(language, map.getKey(), map.getValue());
+	}
+```
+
 And that's it, your language files will be injected into Towny! You can begin to use them like so:
 
 ``` java
