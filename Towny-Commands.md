@@ -508,6 +508,7 @@
         - set [key] [value] - Sets a meta data key on a nation to the value.
         - [add|remove] [key] - Adds or removes a metadata key to/from a nation.
     -   forcemerge {nationname} - Forcefully merges the 2nd nation into the first, without a confirmation.
+    -   recheck - Tests the towns within the nation, removing any towns which do not meet the distance rules.
     -   transfer [townname] - Places the given town into the given nation, removing any old nation if needed.
     -   sanctiontown
         - add [townname] - Adds a town to the sanctioned town list.
