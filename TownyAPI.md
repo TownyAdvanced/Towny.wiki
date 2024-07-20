@@ -466,7 +466,7 @@ import com.palmergames.bukkit.towny.event.*EventNameHere*
 
 # Towny Action Events
 
-[Towny's action events](https://javadoc.jitpack.io/com/github/TownyAdvanced/Towny/0.96.4.0/javadoc/com/palmergames/bukkit/towny/event/actions/package-summary.html) are events that Towny throws when something is decided via the Towny plot permissions. When someone builds, destroy, switches, uses an item. Or when something blows up or burns.
+[Towny's action events](https://townyadvanced.github.io/Towny/javadoc/prerelease/com/palmergames/bukkit/towny/event/actions/package-summary.html) are events that Towny throws when something is decided via the Towny plot permissions. When someone builds, destroy, switches, uses an item. Or when something blows up or burns.
 
 Towny uses these events internally, to determine the outcome of plot permissions during war time, but it also fires these events so that plugins using the Towny API can override Towny outcomes.
 
