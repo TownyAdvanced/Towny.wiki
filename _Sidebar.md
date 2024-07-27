@@ -25,8 +25,8 @@
 ---
 
 ### Changelogs
-- [**Towny Changelog**](https://raw.githubusercontent.com/TownyAdvanced/Towny/master/resources/ChangeLog.txt)
-- [**TownyChat Changelog**](https://raw.githubusercontent.com/TownyAdvanced/TownyChat/master/resources/changelog.txt)
+- [**Towny Changelog**](https://github.com/TownyAdvanced/Towny/blob/master/Towny/src/main/resources/ChangeLog.txt)
+- [**TownyChat Changelog**](https://github.com/TownyAdvanced/TownyChat/blob/master/resources/changelog.txt)
 
 ---
 
