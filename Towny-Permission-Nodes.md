@@ -159,6 +159,11 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.command.plot.unclaim
     -   towny.command.plot.notforsale
     -   towny.command.plot.forsale
+    -   towny.command.plot.district.*
+        - towny.command.plot.district.add
+        - towny.command.plot.district.remove
+        - towny.command.plot.district.delete
+        - towny.command.plot.district.rename
     -   towny.command.plot.evict
     -   towny.command.plot.jailcell
     -   towny.command.plot.perm
