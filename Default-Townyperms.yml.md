@@ -18,7 +18,7 @@
 # /ta townyperms group [name] addperm [node] command.                                       #
 #                                                                                           #
 # You may change the names of any of the ranks except: nomad, default, mayor, king, ranks,  #
-# peaceful.                                                                                 #
+# peaceful, conquered, unconquered.                                                         #
 #                                                                                           #
 # If you want to, you can negate permissions nodes from nodes by doing the following:       #
 # Ex:                                                                                       #
