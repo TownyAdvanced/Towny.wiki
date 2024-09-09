@@ -16,6 +16,7 @@ Use this page to learn how Towny works, how various settings affect the game pla
 -   [Plot System of Land Ownership](#plot-system-of-land-ownership)
     -   [Town Blocks](#town-blocks)
     -   [Plot Groups](#plot-groups)
+    -   [Districts](#districts)
     -   [Plot Types](#plot-types)
     -   [Outposts](#outposts)
     -   [Buying and Selling Land](#buying-and-selling-land)
@@ -425,6 +426,16 @@ Plots can be grouped together into _plot groups_. This allows plots to be sold/b
 Most of the other commands used to manipulate plots are the same with one exception, instead of starting with the prefix `/plot`, plot group operations start with the `/plot group` prefix. For example to set a property for sale you do `/plot fs 10000`, but for a plot group named highlands you would do `/plot group fs 10000`. Perms, types and others follow this convention. See `/plot group ?` for full command list.
 
 As of Towny 0.99.6.0 it is now possible to add plots to a plotgroup by walking into them with a new resident mode: `plotgroup`. When a player has a plotgroupname set in memory any plot they want into will automatically join the plot group. The plotgroupname is set into memory when a player uses the `/plot group add NAME` command. In this way, a player can use `/plot group add NAME` to begin a plot group, and then use `/res toggle plotgroup` to turn on the resident mode, then begin adding plots to the plot group by walking around, using `/res toggle plotgroup` when they are finished.
+
+[]()Districts
+---------------
+Plots can be grouped together into _districts_. Districts are similar to Plot Groups but come with less restrictions: Districts' townblocks are not required to have the same plot permissions, plot type, owner or plot name. 
+
+Districts are handy for naming sections of a town, or creating neighbourhoods.
+
+Districts show their name in the chunk notifications, map hud, and in the `/towny map` hover text.
+
+Townblocks in a district are required to be adjacent to each other.
 
 []()Plot Types
 --------------
