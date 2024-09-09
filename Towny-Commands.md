@@ -62,6 +62,12 @@
     -   {notforsale/nfs} - Set a plot to not be for sale.
         -   circle/rect - Set a shape.
             -   {# (radius around current position)} - Radius of the area to set notforsale.
+    -   district
+        - create|new [name] - Creates a new district, with the given name.
+        - add {name} - Adds a townblock to the given district. If you are actively adding to a district you do not need to continue supplying the name.
+        - rename [name] - Changes the name of a district.
+        - remove - Remove the townblock you are stood in from a district.
+        - delete - Deletes the district you are stood in.
     -   evict - Used to remove a plot from a plot owner, usually by the mayor or assistant.
     -   trust
         - add {name} - Adds a player as Trusted on the plot.
@@ -147,11 +153,18 @@
         - [name] {#} - Shows a list of plots for the given player name, with an optional page number.
     -   spawn - If deny_bed_use: true and player has a current bed spawn, command will teleport player to their bed.
     -   toggle
+        -   pvp - Changes a resident's personally owned plots' PVP status.
+        -   fire - Changes a resident's personally owned plots' fire status.
+        -   explosion- Changes a resident's personally owned plots' explosions status.
+        -   mobs - Changes a resident's personally owned plots' mobs status.
         -   map - Turns on map which refreshes when moving across plot borders.
         -   townclaim - Turns on mode where /town claim is automatically used when moving across plot borders.
+        -   townunclaim - Turns on mode where /town unclaim is automatically used when moving across plot borders.
         -   plotborder - Turns on smokey plot-border view. Border shows when players cross to different townblocks.
         -   constantplotborder - Turns on smokey plot-border view. Border doesn't disappear.
+        -   townborder - Turns on smokey plot-border view of the town you are stood in. Border doesn't disappear.
         -   bordertitles - Turns on/off the Title messages seen when entering/leaving town, when using_titles is true in the config.
+        -   plotgroup - Turns on a mode that will automatically add plots you enter into, into the plot group you are constructing.
         -   spy - Admins can turn on chat-channel spying.
         -   ignoreplots - Turns on/off plot notifications in town.
         -   reset - This turns off all modes that are active.
@@ -166,7 +179,8 @@
             -   reset - This takes the perm line seen in the /resident screen and applies it to all plots personally owned by the player typing it.
         -   about
             -   {message] - Sets a bio/about message shown in the /res status screen.
-            -   {clear|none|reset} - Removes the current about message.
+            -   {clear} - Removes all of your modes.
+            -   {reset} - Removes all of your modes and re-assigns your default modes.
     -   tax {resname} - Shows taxes a player pays.
 
 []()/town
@@ -427,6 +441,7 @@
     -   {oldname} rename {newname} - Admin command to manually rename a resident to a new name. Not need if TownyNameUpdater.jar is present.
     -   {residentname} friend [add|remove|clear|list] - Allows admins to manipulate a resident's friends list.
     -   {residentname} unjail - Admin command to unjail any resident.
+    -   {residentname} about clear - Admin command to remove a resident's About line.
     -   {residentname} meta
         - set [key] [value] - Sets a meta data key on a resident to the value.
         - [add|remove] [key] - Adds or removes a metadata key to/from a resident.
