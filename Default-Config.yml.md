@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.100.3.0
+  version: 0.100.4.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.100.3.0
+  last_run_version: 0.100.4.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -375,7 +375,7 @@ nation:
     # The default amount of money that nations will charge their conquered towns.
     default_nation_conquered_tax: '0'
   
-    # The maximum amount of money that can be charge by a nation on their conquered towns.
+    # The maximum amount of money that can be charged by a nation on their conquered towns.
     max_nation_conquered_tax: '100'
   
   
@@ -588,7 +588,7 @@ global_town_settings:
   # plots having their PVP toggled using /plot toggle pvp.
   pvp_cooldown_time: '30'
   
-  # Number of seconds that must pass before peacfulness can be toggled by a town or nation.
+  # Number of seconds that must pass before peacefulness can be toggled by a town or nation.
   peaceful_cooldown_time: '30'
   
   # Number of seconds that must pass before a player that has deleted their town can create a new one.
@@ -829,6 +829,14 @@ global_nation_settings:
     # Amount of buffer added to nation zone width surrounding capitals only. Creates a larger buffer around nation capitals.
     capital_bonus_size: '0'
   
+    # When set to true, players which are part of a conquered town, will not have access to their nation's nationzone.
+    # They will still be able to use the nation_zone outside of their own town.
+    not_for_conquered_towns: 'false'
+  
+    # When set to true, the nation zone of a conquered town will only be usable by the conquered town's players.
+    # The players belonging to the conquering nation will not be able to use the nation zone.
+    protect_conquered_towns: 'false'
+  
     # When set to true, nation zones are disabled during the the Towny war types.
     war_disables: 'true'
   
@@ -1046,7 +1054,7 @@ claiming:
     # Towns take land using /t takeoverclaim.
     being_overclaimed_allows_other_towns_to_steal_land: 'false'
   
-    # While true, overclaiming is stopped by the min_distance_from_town_homeblock setting below.
+    # While true, overclaiming is stopped by the min_distance_from_town_homeblock setting.
     # This prevents a town from having townblocks stolen surrounding their homeblocks.
     overclaiming_prevented_by_homeblock_radius: 'true'
   
@@ -1189,6 +1197,9 @@ spawning:
     # when there is a war or peace.
     allow_nation_spawn_travel_ally: 'true'
   
+    # When set to true, towns conquered by their nation will not be allowed to use /n spawn.
+    deny_conquered_towns_use_of_nation_spawn: 'false'
+  
     spawning_cooldowns:
   
       # Number of seconds that must pass before a player of the same nation can use /n spawn.
@@ -1284,9 +1295,6 @@ plugin:
     # If day_interval is set to something like 20m, the new_day_time is not used, day_interval will be used instead.
     new_day_time: 12h
   
-    # If enabled (disabled by default), a Java Timer will be used for scheduling new days, which is more accurate than Towny's Bukkit timer task but uses an extra thread.
-    uses_java_timer: 'false'
-  
     # Whether towns with no claimed townblocks should be deleted when the new day is run.
     delete_0_plot_towns: 'false'
   hour_timer:
@@ -1355,6 +1363,11 @@ filters_colour_chat:
     # Maximum length of Town and Nation names. Setting this to a number below your current max_name_length could result in
     # safe mode if the new value is below of your existing town and nation name lengths.
     max_name_length: '20'
+  
+    # Maximum number of capital letters that can be used in Town and Nation names. Set to -1 to disable this feature.
+    # This count does not include the first letter of a town, and does not count capitalized letters that come after a _ character.
+    # This means that a town named New_York would register 0 capitals. While McDonalds would register 1. COOLTOWN would register 7 capital letters.
+    max_name_capital_letters: '-1'
   
     # Maximum length for Town and Nation tags.
     max_tag_length: '4'
@@ -1590,6 +1603,7 @@ notification:
     notforsale: '&e[Not For Sale]'
     type: '&6[%s]'
   group: '&f[%s]'
+  district: '&2[%s]'
   
   # When set to true, town's names are the long form (townprefix)(name)(townpostfix) configured in the town_level section.
   # When false, it is only the town name.
@@ -1839,6 +1853,10 @@ resident_settings:
   # The default resident about text, shown in the resident's status screen.
   default_about: /res set about [msg]
   
+  # How long does a resident have to wait to join a town, after joining the server.
+  # Set to 0m to disable. 1m = 1 minute, 1h = 1 hour, 1d = 1 day.
+  min_time_to_join_town: 0m
+  
   
 ############################################################
 # +------------------------------------------------------+ #
@@ -2053,6 +2071,11 @@ economy:
     # if a resident can't pay his town tax then he is kicked from the town.
     # if a town or nation fails to pay it's upkeep it is deleted.
     enabled: 'true'
+  
+    # When true, a town's mayor will pay the town tax.
+    # This feature is a bit redundant because the mayor can withdraw from the bank anyways,
+    # but it might keep towns from being deleted for not paying their upkeep.
+    do_mayors_pay_town_tax: 'false'
   
     # Maximum tax amount allowed for townblocks sold to players.
     max_plot_tax_amount: '1000.0'
@@ -2324,7 +2347,7 @@ townblocktypes:
     colour: ''
     itemUseIds: ''
     switchIds: ''
-    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,NETHER_WART_BLOCK,FLOWERING_AZALEA_LEAVES,WHEAT,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,AZALEA,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,JUNGLE_WOOD,CHERRY_LEAVES,PUMPKIN_SEEDS,RED_TULIP,SPORE_BLOSSOM,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WARPED_STEM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
+    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,AZALEA,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,CHERRY_LEAVES,JUNGLE_WOOD,PUMPKIN_SEEDS,SPORE_BLOSSOM,RED_TULIP,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WARPED_STEM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
   - name: bank
     cost: 0.0
     tax: 0.0
