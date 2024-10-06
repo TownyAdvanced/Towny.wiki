@@ -473,6 +473,22 @@ These plots do not need any specific command to be designated. They are put up f
 
 Shop plots are designated with `/plot set shop`. A mayor can use `/town set shopprice {$$}` to set how much shop plots are sold at by default. This can be overridden when a mayor puts the actual plot up for sale with `/plot forsale {$$}`. A mayor can also charge an additional shoptax with `/town set shoptax {$$}`. This tax is charged in addition to the normal plottax.
 
+Some shop plugins are able to be restricted to Shop Plots only. This can be nice for enforcing shopping districts.
+
+A shop plugin that wants to use Towny's API to limit their shops to Shop Plots can do so easily using the information found on the [TownyAPI wiki page.](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI#of-use-to-shop-plugin-developers)
+
+Shop Plugins that already support this include (but are not limited to,)
+- [ChestShop](https://www.spigotmc.org/resources/chestshop.51856/) (with [ChestShop-Towny](https://github.com/TownyAdvanced/ChestShop-towny/releases).)
+- [TheNewEconomy](https://www.spigotmc.org/resources/the-new-economy.7805/) (with [TNE-Towny](https://www.spigotmc.org/resources/towny-tne.71240/).)
+- [QuickShop ReRemake](https://www.spigotmc.org/resources/quickshop-reremake-1-20-2-ready-multi-currency.62575/)
+- [DisplayShops](https://github.com/XZot1K/DisplayShops)
+- [QuickShop Hikari](https://github.com/true-og/QuickShop-Hikari)
+- [CustomShop](https://github.com/solarrabbit99/CustomShop)
+- [VillagerMarket](https://github.com/Bestem0r/VillagerMarket)
+- [iShop](https://github.com/Beez0r/iShop)
+- [EzChestShop](https://github.com/ItzAmirreza/EzChestShop)
+
+
 ### []()Arena Plots
 
 Arena plots are designated with `/plot set arena.` PVP is on all the time in arena plots as well as friendly-fire damage. Town health regen is also disabled in arena plots.
