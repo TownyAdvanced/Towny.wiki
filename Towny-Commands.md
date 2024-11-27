@@ -160,6 +160,7 @@
         -   map - Turns on map which refreshes when moving across plot borders.
         -   townclaim - Turns on mode where /town claim is automatically used when moving across plot borders.
         -   townunclaim - Turns on mode where /town unclaim is automatically used when moving across plot borders.
+        -   bedspawn - Turns on the mode where you will prefer your bed spawn over your town spawn.
         -   plotborder - Turns on smokey plot-border view. Border shows when players cross to different townblocks.
         -   constantplotborder - Turns on smokey plot-border view. Border doesn't disappear.
         -   townborder - Turns on smokey plot-border view of the town you are stood in. Border doesn't disappear.
@@ -559,7 +560,6 @@
     - nationzoneoverride [town] [size] - Sets a town's NationZone size.
 
   - givebonus {town} {#} - Gives extra townblocks to a town.
-  - depositall {amount} - Deposits given amount to all town and nation banks.
   - reload 
     - all - Reloads everything.
     - database - Reloads the database.
@@ -587,6 +587,12 @@
     - group [groupname] addperm|removeperm [node] : adds or removes a node to/from a group.
     - townrank addrank|removerank [rank] : adds or removes a town rank.
     - nationrank addrank|removerank [rank] : adds or removes a nation rank.
+  - eco
+    - info [Town|Nation|Resident|ServerAccount] {name} - Shows you information about the given Towny object account.
+    - convert modern - Converts your Towny economy implementation from the legacy to modern system.
+    - convert {economy plugin} - Converts your Towny accounts from your existing economy plugin to the given economy plugin.
+    - depositall {amount} - Gives the amount to all Town and Nation banks.
+    - resetbanks - Removes all money from Town and Nation banks.
 
 
 []()/townyworld
