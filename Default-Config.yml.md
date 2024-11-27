@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.100.4.0
+  version: 0.101.0.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.100.4.0
+  last_run_version: 0.101.0.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -191,6 +191,7 @@ levels:
   # One note: You can add and remove levels from this list, but you should never remove the first numResidents: 0 block.
   nation_level:
   - kingPostfix: ''
+    nationCapitalBonusOutpostLimit: 0
     capitalPostfix: ''
     upkeepModifier: 1.0
     kingPrefix: 'Leader '
@@ -205,6 +206,7 @@ levels:
     nationZonesSize: 1
     nationTownUpkeepModifier: 1.0
   - kingPostfix: ''
+    nationCapitalBonusOutpostLimit: 0
     capitalPostfix: ''
     upkeepModifier: 1.0
     kingPrefix: 'Count '
@@ -219,6 +221,7 @@ levels:
     nationZonesSize: 1
     nationTownUpkeepModifier: 1.0
   - kingPostfix: ''
+    nationCapitalBonusOutpostLimit: 0
     capitalPostfix: ''
     upkeepModifier: 1.0
     kingPrefix: 'Duke '
@@ -233,6 +236,7 @@ levels:
     nationZonesSize: 1
     nationTownUpkeepModifier: 1.0
   - kingPostfix: ''
+    nationCapitalBonusOutpostLimit: 0
     capitalPostfix: ''
     upkeepModifier: 1.0
     kingPrefix: 'King '
@@ -247,6 +251,7 @@ levels:
     nationZonesSize: 2
     nationTownUpkeepModifier: 1.0
   - kingPostfix: ''
+    nationCapitalBonusOutpostLimit: 0
     capitalPostfix: ''
     upkeepModifier: 1.0
     kingPrefix: 'Emperor '
@@ -261,6 +266,7 @@ levels:
     nationZonesSize: 2
     nationTownUpkeepModifier: 1.0
   - kingPostfix: ''
+    nationCapitalBonusOutpostLimit: 0
     capitalPostfix: ''
     upkeepModifier: 1.0
     kingPrefix: 'God Emperor '
@@ -583,6 +589,15 @@ global_town_settings:
     # When true players cannot become hungrier when in their own or an allied town.
     also_prevent_saturation_loss: 'true'
   
+  # These beacons settings will only work on Paper or Paper-derived servers. They will not have any effect on Spigot servers.
+  beacons:
+  
+    # When true, a beacon placed in a town will only affect the allies of the town. This includes residents, nation residents and allied nation residents.
+    beacons_for_allies_only: 'false'
+  
+    # When true, conquered towns are not considered allies.
+    exclude_conquered_towns: 'false'
+  
   # Number of seconds that must pass before pvp can be toggled by a town.
   # Applies to residents of the town using /res toggle pvp, as well as
   # plots having their PVP toggled using /plot toggle pvp.
@@ -721,6 +736,9 @@ global_town_settings:
   # If People should keep their experience on death in an arena townblock.
   # Is not guaranteed to work with other keep experience plugins!
   keep_experience_on_death_in_arena: 'false'
+  
+  # While true, weapons and armour items worn by players in Arena plots will not lose durability.
+  prevent_item_degrading_in_arenas: 'false'
   
   # The Maximum price that a town can be put for sale at. This refers to the price that
   # someone could pay if they ran /t buytown, to buy a town that has been put up for sale.
@@ -867,6 +885,11 @@ global_nation_settings:
   
   # The maximum amount of allies that a nation can have, set to -1 to have no limit.
   max_allies: '-1'
+  
+  # While true, conquered towns will be considered a member of good standing in the nation.
+  # When set to false CombatUtil#isAlly() tests will treat conquered towns and their nations as not allied.
+  # Setting this to false could result in strange unforseen behaviour.
+  are_conquered_towns_considered_allies: 'true'
   
   proximity:
   
@@ -1087,6 +1110,10 @@ claiming:
 ############################################################
   
 spawning:
+  
+  # If enabled tries to find a safe location when teleporting to a town spawn/nation spawn/outpost
+  # can be used to prevent players from making kill boxes at those locations.
+  safe_teleport: 'false'
   
   # Decides whether confirmations should appear if you spawn to an area with an associated cost.
   spawn_cost_warnings: 'true'
@@ -1965,7 +1992,7 @@ economy:
     # The price for a town to expand one townblock.
     price_claim_townblock: '25.0'
   
-    # How much every additionally claimed townblock increases in cost. Set to 1 to deactivate this. 1.3 means +30% to every bonus claim block cost.
+    # How much every additionally claimed townblock increases in cost. Set to 1 to deactivate this. 1.3 means +30% to the cost of every townblock claimed.
     price_claim_townblock_increase: '1.0'
   
     # The maximum price for an additional townblock. No matter how many blocks a town has the price will not be above this. Set to -1 to deactivate this.
@@ -2143,6 +2170,10 @@ economy:
     # If set to true the penalty is calculated (# of plots overclaimed X price_town_overclaimed_upkeep_penalty).
     price_town_overclaimed_upkeep_penalty_plotbased: 'false'
   
+    # An optional price that a town must pay for each outpost they own. This number is added to the town upkeep
+    # before any other upkeep modifiers are applied to the Town's upkeep costs.
+    per_outpost_cost: '0.0'
+  
     # If enabled and you set a negative upkeep for the town
     # any funds the town gains via upkeep at a new day
     # will be shared out between the plot owners.
@@ -2228,6 +2259,17 @@ economy:
   
       # Does a conquered town which cannot pay the nation tax get deleted?
       does_nation_tax_delete_conquered_towns_that_cannot_pay: 'false'
+  
+  advanced:
+  
+    # When enabled, Towny will use UUIDs when communicating with your economy plugin.
+    # Most users will never have to touch this, but for existing servers this option will automatically be set to false.
+    # If this option is disabled and you wish to avoid losing data, use the `/townyadmin eco convert modern` command to convert.
+    modern: 'true'
+  
+    # The UUID version to use for non-player accounts. This is used so that economy plugins can more easily differentiate between player and NPC accounts.
+    # The default is -1, which disables modifying npc uuids.
+    npc_uuid_version: '-1'
   
   
 ############################################################
@@ -2347,7 +2389,7 @@ townblocktypes:
     colour: ''
     itemUseIds: ''
     switchIds: ''
-    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,AZALEA,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,CHERRY_LEAVES,JUNGLE_WOOD,PUMPKIN_SEEDS,SPORE_BLOSSOM,RED_TULIP,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WARPED_STEM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
+    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,AZALEA,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,CORNFLOWER,PUMPKIN_STEM,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,JUNGLE_WOOD,CHERRY_LEAVES,PUMPKIN_SEEDS,RED_TULIP,SPORE_BLOSSOM,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WARPED_STEM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
   - name: bank
     cost: 0.0
     tax: 0.0
