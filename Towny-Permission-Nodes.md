@@ -103,10 +103,14 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.toggle.npc
         -   towny.command.townyadmin.toggle.regenerations
         -   towny.command.townyadmin.toggle.wildernessuse
+    -   towny.command.townyadmin.eco.* - Allows use of '/ta eco ...'
+        -   towny.command.townyadmin.eco.depositall
+        -   towny.command.townyadmin.eco.resetbanks
+        -   towny.command.townyadmin.eco.info
+        -   towny.command.townyadmin.eco.convert
     -   towny.command.townyadmin.givebonus - Allows use of '/ta givebonus...'
     -   towny.command.townyadmin.reload - Allows use of '/ta reload'
     -   towny.command.townyadmin.reset - Generate a fresh config.yml and perform a full reload of Towny.
-    -   towny.command.townyadmin.resetbanks - Permission to reset town/nation banks en masse.
     -   towny.command.townyadmin.townyperms - Allows for ingame editing of the townyperms.yml.
     -   towny.command.townyadmin.tpplot - Permission to use /ta tpplot.
     -   towny.command.townyadmin.install - Permission to use /ta install.
@@ -214,18 +218,25 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.resident.set.about
         -   towny.command.resident.set.perm
         -   towny.command.resident.set.mode
+            -   towny.command.resident.set.mode.clear
     -   towny.command.resident.spawn
     -   towny.command.resident.toggle.*
         -   towny.command.resident.toggle.pvp
         -   towny.command.resident.toggle.explosion
         -   towny.command.resident.toggle.fire
         -   towny.command.resident.toggle.mobs
+        -   towny.command.resident.toggle.bedspawn
         -   towny.command.resident.toggle.bordertitles
-        -   towny.command.resident.toggle.townclaim
-        -   towny.command.resident.toggle.plotborder
         -   towny.command.resident.toggle.constantplotborder
+        -   towny.command.resident.toggle.plotborder
         -   towny.command.resident.toggle.ignoreplots
+        -   towny.command.resident.toggle.ignoreotherchannels
+        -   towny.command.resident.toggle.infotool
         -   towny.command.resident.toggle.map
+        -   towny.command.resident.toggle.plotgroup
+        -   towny.command.resident.toggle.townborder
+        -   towny.command.resident.toggle.townclaim
+        -   towny.command.resident.toggle.townunclaim
     -   towny.command.resident.friend
 
 ## /Town Nodes
