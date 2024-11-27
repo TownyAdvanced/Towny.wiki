@@ -27,6 +27,7 @@ Use this page to learn how Towny works, how various settings affect the game pla
     -   [Towny Plot Perms](#towny-plot-perms)
     -   [Protection Additions Found in Towny Advanced](#protection-additions-found-in-towny-advanced)
 -   [How Towny Controls PVP Combat](#how-towny-controls-pvp-combat)
+-   [Resident Modes](#resident-modes)
 -   [Money](#money)
     -   [Taxes and Upkeep](#taxes-and-upkeep)
     -   [Town and Nation Banks](#town-and-nation-banks)
@@ -491,7 +492,9 @@ Shop Plugins that already support this include (but are not limited to,)
 
 ### []()Arena Plots
 
-Arena plots are designated with `/plot set arena.` PVP is on all the time in arena plots as well as friendly-fire damage. Town health regen is also disabled in arena plots.
+Arena plots are designated with `/plot set arena.` PVP is on all the time in arena plots as well as friendly-fire damage. Town health regen is also disabled in arena plots. 
+
+As of 0.101.0.0 it is possible to make arena plots prevent weapons and armour from degrading. This is set at `global_town_settings.prevent_item_degrading_in_arenas` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 
 ### []()Embassy Plots
 
@@ -973,6 +976,33 @@ Additionally, admins have `/ta town {townname} toggle forcepvp` which will set a
 Plots can have their pvp status controlled individually with this in-game command
 
 >- `/plot toggle pvp` - This toggles a single plot's pvp status.
+
+------------------------------------------------------------------------
+
+[]()Resident Modes
+==================
+
+Towny has a system called Resident Modes. Modes are applied by players to themselves using the command /res toggle {modename}, allowing them to make Towny treat them differently, or show them information, or execute commands.
+
+The following modes are available:
+| mode | explanation | 
+|:----:|:---- | 
+| `name` | the name used for this townblock, in-game and in the database.|
+| `adminbypass` | Used by admins, either OPs or players with the `towny.admin` permission node, to have Towny ignore their status and test them as a normal player. Very useful when you need to test something and be treated like a normal player. |
+| `bedspawn` | Makes a player spawn at their bed instead of their town's spawn point. |
+| `bordertitles` | Determines whether a player see the Title messages upon entering/exiting towns. Requires using_titles to be true in the config.yml. |
+| `ignoreotherchannels` | Used to ignore the TownyChat channels which you are not directly speaking in. |
+| `ignoreplots` | Causes the chunk notifications to be ignored. |
+| `infotool` | Used by admins to get block information. While active an admin can hit a block while holding a CLAY_BRICK, and Towny will output valuable information about the block's name, and more. |
+| `map` | Used to show the player the map in their Chat when they change plots. |
+| `plotgroup` | Used to add the plots you walk into, into the plotgroup you have started making. |
+| `townborder` | Used to turn on smoke particles to see the edges of the Town you are stood in. |
+| `spy` | Used by admins to spy on all of the channels within TownyChat. |
+| `constantplotborder` | Used to show a constant smoke particle effect showing the edge of the plot you are stood in. |
+| `plotborder` | Used to show a periodic smoke particle effect showing the edge of the plot you are stood in. |
+| `townclaim` | Attempts to claim the wilderness plot you have walked into for your town. |
+| `townunclaim` | Attempts to unclaim the town plot you have walked into. |
+
 
 ------------------------------------------------------------------------
 
