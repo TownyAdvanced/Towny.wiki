@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny.  Please do not edit.
-  version: '0.116'
+  version: '0.117'
   # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: '0.116'
+  last_run_version: '0.117'
   
 ############################################################
 # +------------------------------------------------------+ #
@@ -68,10 +68,8 @@ version:
 #
 # Hex Chat Coloring
 # -----------------
-# Valid formats: 
-# #RRGGBB
-# &#RRGGBB
-# {#RRGGBB}
+# Valid format: 
+# <#RRGGBB>
 chatconfigcomments: ''
   
 channel_formats:
@@ -102,6 +100,13 @@ colour:
   nomad: '&f'
   
 modify_chat:
+  
+  # The priority used for the AsyncPlayerChatEvent listener in TownyChat. This option will decide when TownyChat listens to the Chat event thrown by Bukkit-based servers.
+  # Valid settings are: lowest, low, normal, high, highest
+  # Lowest is the earliest listener, allowing TownyChat to act upon chat before Low, Normal, High, and Highest priority plugins.
+  # Highest will cause TownyChat to change chat after other plugins operating on lower priorities.
+  # If you don't know what any of this means leave it at normal.
+  listener_priority: normal
   # When true Towny will format all ChannelTypes,
   # When false Towny will only format TOWN, NATION, ALLIANCE, DEFAULT types.
   # When false Towny will not format GLOBAL types, leaving other chat plugins to do the work.
