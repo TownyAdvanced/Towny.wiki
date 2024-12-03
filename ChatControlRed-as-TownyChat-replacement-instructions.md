@@ -134,6 +134,91 @@ then deny
 
 Now when you execute for example the command /tc, you will join the town channel and you execute the command /tc message it will redirect the message to the town channel but won't make you join in it.
 
+### Step 5:
+
+Assign the required permissions for the player group via your Permissions plugin in order for them to have access to your General/Global channel:
+
+_For General/Global chat I use the standard channel, replace it with what you wish to use instead of._
+```
+- chatcontrol.channel.autojoin.standard.read
+- chatcontrol.channel.autojoin.standard.write
+- chatcontrol.channel.join
+- chatcontrol.channel.join.standard.read
+- chatcontrol.channel.join.standard.write
+- chatcontrol.channel.leave
+- chatcontrol.channel.send
+- chatcontrol.channel.send.standard
+- chatcontrol.chat.read
+- chatcontrol.chat.write
+```
+
+### Step 6:
+
+Go to `home/plugins/Towny/settings/townyperms.yml` and add these permission nodes:
+
+Under the towns category, add these permissions for the `default` group:
+```
+  - chatcontrol.channel.autojoin.town.read
+  - chatcontrol.channel.join.town.read
+  - chatcontrol.channel.join.town.write
+  - chatcontrol.channel.send.town
+```
+
+And finally, under the nations category, add these permission nodes for the `default` group:
+```
+  - chatcontrol.channel.autojoin.nation.read
+  - chatcontrol.channel.join.nation.read
+  - chatcontrol.channel.join.nation.write
+  - chatcontrol.channel.send.nation
+  - chatcontrol.channel.autojoin.ally.read
+  - chatcontrol.channel.join.ally.read
+  - chatcontrol.channel.join.ally.write
+  - chatcontrol.channel.send.ally
+```
+
+### Step 7:
+
+Go to `home/plugins/ChatControlRed/rules/chat.rs` and add these rules:
+```
+# -------------------------------------------------------------------------------
+# Kick townless/nationless users from the town, nation and ally channels
+# -------------------------------------------------------------------------------
+
+match ^.*
+require channel town
+ignore perm towny.chat.town
+then replace
+then console ch leave town {player}
+then console ch join standard write {player}
+then warn &cYou are no longer in a town.
+
+match ^.*
+require channel nation
+ignore perm towny.chat.nation
+then replace
+then console ch leave nation {player}
+then console ch join standard write {player}
+then warn &cYou are no longer in a nation.
+
+match ^.*
+require channel ally
+ignore perm towny.chat.alliance
+then replace
+then console ch leave ally {player}
+then console ch join standard write {player}
+then warn &cYou are no longer in a nation.
+```
+
+These rules only apply if a user has already joined in the corresponding chat, if they are only in standard, they won't trigger and won't have to.
+
+These rules ignore users that have the permissions, meaning they'll only be active for townless and/or nationless users.
+
+If the rule triggers, it will replace the user's text with nothing, meaning it will delete the message they'll try to type in the channel that they shouldn't belong to anymore.
+
+Once the rule triggers, it will force kick the user from the corresponding channel and add them to the standard channel.
+
+It will then print a message in chat to the user "You are no longer in a town/nation", you can change that or even remove it completely.
+
 ----
 
 Credit to mindifirollneed and plonkatronix who figured this out.
