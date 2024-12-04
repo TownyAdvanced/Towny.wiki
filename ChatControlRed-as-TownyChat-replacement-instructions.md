@@ -59,7 +59,7 @@ prefix:
 Personally I made it look similar (not completely identical though) to how TownyChat itself looks
 
 ### Step 4:
-Now go to home/plugins/ChatControlRed/rules/command.rs in order to create the rules for the commands that we created on Step 1 to work properly and add these:
+Now go to `home/plugins/ChatControlRed/rules/command.rs` in order to create the rules for the commands that we created on Step 1 to work properly and add these:
 
 Note: I use the names of the channels as they were created in Step 2 for the rules to work, if you use different names, you'll need to edit the rules below accordingly.
 ```
@@ -218,6 +218,21 @@ If the rule triggers, it will replace the user's text with nothing, meaning it w
 Once the rule triggers, it will force kick the user from the corresponding channel and add them to the standard channel.
 
 It will then print a message in chat to the user "You are no longer in a town/nation", you can change that or even remove it completely.
+
+### (Optional) If you use DiscordSRV:
+
+If you are using the DiscordSRV's feature with ChatControlRed, you'll need to add an extra line in the rules `ignore discord`, or else whenever someone is typing a message through Discord, it will produces errors in the console. It should look like this:
+
+```
+match ^.*
+require channel town
+ignore discord
+ignore perm towny.chat.town
+then replace
+then console ch leave town {player}
+then console ch join standard write {player}
+then warn &cYou are no longer in a town.
+```
 
 ----
 
