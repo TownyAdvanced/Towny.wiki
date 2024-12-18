@@ -183,6 +183,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.plot.toggle.mobs
     -   towny.command.plot.trust
     -   towny.command.plot.set.*
+        -   towny.command.plot.set.name : You need this for your residents to use "plot.set.{type}"
         -   towny.command.plot.set.perm
         -   towny.command.plot.set.reset
         -   towny.command.plot.set.shop
