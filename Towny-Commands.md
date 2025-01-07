@@ -69,6 +69,7 @@
         - remove - Remove the townblock you are stood in from a district.
         - delete - Deletes the district you are stood in.
     -   evict - Used to remove a plot from a plot owner, usually by the mayor or assistant.
+        - forsale - Evicts the plot owner and puts the plot up for sale immediately.
     -   trust
         - add {name} - Adds a player as Trusted on the plot.
         - remove {name} - Removes a player from being Trusted on the plot.
