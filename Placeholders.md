@@ -172,6 +172,15 @@ _Introduced as of v0.99.2.0_
 _Introduced as of v0.100.1.0_
 - `%townyadvanced_daily_resident_tax%` - A placeholder that shows how much a resident will pay daily in taxes. This number is the total of any town tax as well as any plot taxes they owe. Taxes owed are cached for a period of time using the config's economy.bank_account_cache_timeout setting.
 - `%townyadvanced_daily_resident_tax_unformatted%` - A placeholder that shows how much a resident will pay daily in taxes, but unformatted, just a raw number.
+
+_Introduced as of v0.101.1.0_
+- `%townyadvanced_town_formatted_with_town_minimessage_colour%` - A placeholder that uses the towny config's town placeholder formatting, but inserts the town's colour code (in minimessage format) before the town name.
+- `%townyadvanced_nation_formatted_with_nation_minimessage_colour%` - A placeholder that uses the towny config's nation placeholder formatting, but inserts the nation's colour code (in minimessage format) before the nation name.
+- `%townyadvanced_towny_tag_override_with_minimessage_colour%` - A placeholder that uses the towny config's "both" placeholder formatting, but inserts the town or nation's colour code (in minimessage format) before the town or nation name (or tag if they have one set.)
+- `%townyadvanced_resident_join_date_unformatted%` - Returns the long value of the time in epoch milliseconds that a player joined the server.
+- `%townyadvanced_resident_join_date_formatted%` - Returns a human-readable date and time at which the player joined the server.
+- `%townyadvanced_player_location_town_forsale_cost%` - Displays the cost of the town at the player's location, or "Not for sale." if it is not for sale.
+
 </details>
 
 <details open>
@@ -180,14 +189,17 @@ _Introduced as of v0.100.1.0_
 #### Town & Nation Prefixes/Tags
 - `%townyadvanced_town%` - Displays town name (if they have one.)
 - `%townyadvanced_town_formatted%` - Displays long-form town name (if they have one.)
+- `%townyadvanced_town_formatted_with_town_minimessage_colour%` - A placeholder that uses the towny config's town placeholder formatting, but inserts the town's colour code (in minimessage format) before the town name.
 - `%townyadvanced_town_unformatted%` - Shows the player's townname, if they have one.
 - `%townyadvanced_town_tag%` - Displays town tag (if they have one.)
 - `%townyadvanced_town_tag_override%` - Displays town tag (if they have one,) or the full town name.
+
 
 - `%townyadvanced_nation_or_town_name%` - Displays a player's nation name or, if no nation, their town name or, blank if they have no town.
 
 - `%townyadvanced_nation%` - Displays nation name (if they have one.)
 - `%townyadvanced_nation_formatted%` - Displays long-form nation name (if they have one.)
+- `%townyadvanced_nation_formatted_with_nation_minimessage_colour%` - A placeholder that uses the towny config's nation placeholder formatting, but inserts the nation's colour code (in minimessage format) before the nation name.
 - `%townyadvanced_nation_unformatted%` -  Shows the player's nationname, if they have one.
 - `%townyadvanced_nation_tag%` - Displays nation tag (if they have one.)
 - `%townyadvanced_nation_tag_override%` - Displays nation tag (if they have one,) or the full nation name.
@@ -197,6 +209,7 @@ _Introduced as of v0.100.1.0_
 
 - `%townyadvanced_towny_tag%` - Displays town and nation tags.
 - `%townyadvanced_towny_tag_override%` - Displays town and nation tags if they exist, falling back to names if they don't.
+- `%townyadvanced_towny_tag_override_with_minimessage_colour%` - A placeholder that uses the towny config's "both" placeholder formatting, but inserts the town or nation's colour code (in minimessage format) before the town or nation name (or tag if they have one set.)
 - `%townyadvanced_towny_tag_formatted%` - Displays town and nation tags if they exist, falling back to long-form names if they don't.
 
 
@@ -213,6 +226,8 @@ _Introduced as of v0.100.1.0_
 - `%townyadvanced_resident_primary_rank_spaced%` - Displays a resident's primary rank with a space afterwards.
 - `%townyadvanced_player_status%` - Displays Nomad, Resident, Mayor or King, depending on what position the player is in.
 - `%townyadvanced_towny_colour%` - Used to show colours before nomads, residents, mayors and kings. (Set in the config.yml.)  
+- `%townyadvanced_resident_join_date_unformatted%` - Returns the long value of the time in epoch milliseconds that a player joined the server.
+- `%townyadvanced_resident_join_date_formatted%` - Returns a human-readable date and time at which the player joined the server.
 
 - `%townyadvanced_resident_friends_amount%` - Number of friends a resident has.
 - `%townyadvanced_has_town%` - Returns true or false whether the resident has a town.
@@ -311,6 +326,7 @@ _Introduced as of v0.100.1.0_
 - `%townyadvanced_player_location_nation_board%` - Displays the board message of the nation where the player is stood.
 - `%townyadvanced_player_location_plotgroup_name%`- Shows the PlotGroup name if the player location has a PlotGroup.
 - `%townyadvanced_player_location_plot_forsale%` - Shows For Sale lang string when a plot is for sale.
+- `%townyadvanced_player_location_town_forsale_cost%` - Displays the cost of the town at the player's location, or "Not for sale." if it is not for sale.
 - `%townyadvanced_player_town_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the town.
 - `%townyadvanced_player_plot_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the plot.
 - `%townyadvanced_number_of_towns_in_server%` - Shows the number of Towns on the server.
