@@ -116,7 +116,7 @@ public void manipulateData(TownBlock townBlock) {
         // Get the generic data field from the townblock.
         // In later versions, this process can be simplified via TownyObject#getMeta(key, IntegerDataField.class) 
         // which will fetch the data field matching the key as an IntegerDataField.
-        CustomDataField cdf = townBlock.getMeta(idf.getKey());
+        CustomDataField cdf = townBlock.getMetadata(idf.getKey());
         // Make sure that the datafield is an integer data field which is what 'idf' is.
         if (cdf instanceof IntegerDataField) {
             // Cast the data field to an integer data field.
@@ -168,7 +168,7 @@ public class Plugin extends JavaPlugin {
         // Check that the town has the metadata key.
         if (t.hasMeta(myCustomIntField.getKey())) {
             // Get the metadata from the town using the key.
-            CustomDataField cdf = t.getMetaData(myCustomIntField.getKey());
+            CustomDataField cdf = t.getMetadata(myCustomIntField.getKey());
             // Check that it's an IntegerDataField
             if (cdf instanceof IntegerDataField) {
                 // Cast to IntegerDataField
@@ -188,7 +188,7 @@ public class Plugin extends JavaPlugin {
         // Check that the town has the metadata key.
         if (t.hasMeta(myCustomIntField.getKey())) {
             // Get the metadata from the town using the key.
-            CustomDataField cdf = t.getMetaData(myCustomIntField.getKey());
+            CustomDataField cdf = t.getMetadata(myCustomIntField.getKey());
             // Check that it's an IntegerDataField
             if (cdf instanceof IntegerDataField) {
                 // Cast to IntegerDataField
