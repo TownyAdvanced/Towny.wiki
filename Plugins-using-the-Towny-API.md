@@ -66,3 +66,5 @@ uses towny metadata to limit or prevent growth in towns.
 **[Towny Spawn Menu](https://www.spigotmc.org/resources/towny-spawn-menu.105225/)** - Menu that allows you to navigate and teleport to each town in your server.
 
 **[Quarters](https://modrinth.com/plugin/quarters)** - A plugin which lets mayors create cuboid "living quarters" in their town, which can be personally owned by players.
+
+**[TownyPersistentToggle](https://github.com/SulkyWhale/TownyPersistentToggle)** - A plugin that preserves the state of Towny resident modes and HUDs across player logins and server restarts, uses Towny metadata to store the state for each player.
