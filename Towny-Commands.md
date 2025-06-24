@@ -624,6 +624,7 @@
         -   plotcleardelete - Turn on/off whether the `/plot clear` command can be used.
         -   unclaimblockdelete {on|off} - Turns on/off the delete-blocks-on-unclaim feature in the world.
         -   unclaimentitydelete {on|off} - Toggles a world's unclaiming-deletes-entities feature off and on.
+        -   wildernessuse {on|off} - Turns on/off the build/destroy/switch/itemuse properties in the world.
     -   set
         -   wildname {name} - Sets name of the wilderness.
         -   wildperm {perm} .. {perm} - Deprecated.
