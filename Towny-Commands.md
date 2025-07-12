@@ -167,6 +167,7 @@
         -   townborder - Turns on smokey plot-border view of the town you are stood in. Border doesn't disappear.
         -   bordertitles - Turns on/off the Title messages seen when entering/leaving town, when using_titles is true in the config.
         -   plotgroup - Turns on a mode that will automatically add plots you enter into, into the plot group you are constructing.
+        -   district - Turns on a mode that will automatically add plots you enter into, into the district you are constructing.
         -   spy - Admins can turn on chat-channel spying.
         -   ignoreplots - Turns on/off plot notifications in town.
         -   reset - This turns off all modes that are active.
