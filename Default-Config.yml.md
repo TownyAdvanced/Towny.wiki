@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.101.1.0
+  version: 0.101.2.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.101.1.0
+  last_run_version: 0.101.2.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -624,6 +624,12 @@ global_town_settings:
   # If false players will not be shown any notifications when they move in and out of towns, between plots.
   show_town_notifications: 'true'
   
+  # While true, outlaws can always be harmed in towns they are outlawed in.
+  force_pvp_on_outlaws: 'false'
+  
+  # While true, outlaws can always harm players in towns they are outlawed in, despite the town pvp setting.
+  allows_outlaws_to_always_pvp: 'false'
+  
   # Can outlaws roam freely on the towns they are outlawed in?
   # If false, outlaws will be teleported away if they spend too long in the towns they are outlawed in.
   # The time is set below in the outlaw_teleport_warmup.
@@ -683,7 +689,7 @@ global_town_settings:
   # If set to true, if a nation is disbanded due to a lack of residents, the capital will be refunded the cost of nation creation.
   refund_disband_low_residents: 'true'
   
-  # List of animals which can be killed on farm plots by town residents.
+  # List of animals which can be killed on farm plots by players who have been given destroy plot permissions to destroy.
   farm_animals: PIG,COW,CHICKEN,SHEEP,MOOSHROOM
   
   # The maximum number of residents that can be joined to a town. Setting to 0 disables this feature.
@@ -890,6 +896,12 @@ global_nation_settings:
   # When set to false CombatUtil#isAlly() tests will treat conquered towns and their nations as not allied.
   # Setting this to false could result in strange unforseen behaviour.
   are_conquered_towns_considered_allies: 'true'
+  
+  # While true, conquered towns will be considered a member of good standing in the nation, and will be
+  # treated as normal nation members when plot perms are calculated.
+  # When set to false plot permission tests will treat conquered towns' residents as not members of their nations,
+  # preventing them from using their host nation's plots while the nation's towns have nation plot perms enabled.
+  are_conquered_towns_given_nation_plot_perms: 'true'
   
   proximity:
   
@@ -1308,7 +1320,7 @@ plugin:
       world_name_uses_world_key: 'false'
   
       # The url that players will be prompted to open when clicking on a coordinate in a status screen.
-      # Valid placeholders are {world}, {x}, and {y}, for the world name, x, and y coordinates respectively.
+      # Valid placeholders are {world}, {x}, and {z}, for the world name, x, and z coordinates respectively.
       url: https://example.com/map/?worldname={world}&mapname=flat&zoom=5&x={x}&y=64&z={z}
   
   day_timer:
@@ -1457,11 +1469,33 @@ filters_colour_chat:
     enemy: '&c'
   
   
-############################################################
-# +------------------------------------------------------+ #
-# |             block/item/mob protection                | #
-# +------------------------------------------------------+ #
-############################################################
+###########################################################################
+# +---------------------------------------------------------------------+ #
+# |                      block/item/mob protection                      | #
+# |                                                                     | #
+# | This section has settings for what is considered a item_use item    | #
+# | and switch blocks, as well as settings related to mobs and their    | #
+# | interactions.                                                       | #
+# | In the item_use and switch ids sections you are able to use the     | #
+# | Bukkit Material names which are listed at this webpage:             | #
+# | https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html   | #
+# |                                                                     | #
+# | You are also able to use groups that are made in Towny. Group names | #
+# | include:                                                            | #
+# | AXES, SWORDS, BOWS, WEAPONS, ARMOURS, DYES, REDSTONE_INTERACTABLES, | #
+# | POTTED_PLANTS, FLOWERS, ORES, SAPLINGS, PLANTABLES, CROPS, TREES,   | #
+# | LEAVES, BEDS, SIGNS, TORCHES, SKULLS, BOATS, MINECARTS, WOOD_DOORS, | #
+# | DOORS, FENCE_GATES, TRAPDOORS, SHULKER_BOXES, BUTTONS, BUCKETS,     | #
+# | PRESSURE_PLATES, NON_WOODEN_PRESSURE_PLATES, COPPER_BLOCKS,         | #
+# | WEATHERABLE_BLOCKS, PROJECTILE_TRIGGERED_REDSTONE, WAXED_BLOCKS,    | #
+# | CANDLES, ITEM_FRAMES, HANGING_ENTITIES, CAMPFIRES, BOOK_CONTAINERS, | #
+# | PLACEABLE_BOOKS, HARVESTABLE_BERRIES, MINECART_KILLERS, AIR_TYPES,  | #
+# | UNSTRIPPED_WOOD, CAULDRONS, FILLED_CAULDRONS, PLANTS, LIQUID_BLOCKS,| #
+# | CAULDRON_FILLABLE, HOES, BANNERS, BRUSHABLE_BLOCKS, CORAL_FANS,     | #
+# | PROJECTILE_BREAKABLE_BLOCKS, NOT_SOLID_BLOCKS, FALLING_BLOCKS,      | #
+# | EXPLODABLE_ATTACHABLES                                              | #
+# +---------------------------------------------------------------------+ #
+###########################################################################
   
 protection:
   
@@ -1543,11 +1577,11 @@ protection:
   
   # permitted Potion Types https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html
   # ABSORPTION, BLINDNESS, CONFUSION, DAMAGE_RESISTANCE, FAST_DIGGING, FIRE_RESISTANCE, HARM, HEAL, HEALTH_BOOST, HUNGER, 
-  # INCREASE_DAMAGE, INVISIBILITY, JUMP, NIGHT_VISION, POISON, REGENERATION, SATURATION, SLOW , SLOW_DIGGING, 
-  # SPEED, WATER_BREATHING, WEAKNESS, WITHER.
+  # INCREASE_DAMAGE, INVISIBILITY, JUMP, NIGHT_VISION, POISON, REGENERATION, SATURATION, SLOW, SLOW_DIGGING, 
+  # SPEED, WATER_BREATHING, WEAKNESS, WITHER, WIND_CHARGED, WEAVING, INFESTED, OOZING.
   
   # When preventing PVP prevent the use of these potions.
-  potion_types: BLINDNESS,CONFUSION,HARM,HUNGER,POISON,SLOW,SLOW_DIGGING,WEAKNESS,WITHER
+  potion_types: BLINDNESS,CONFUSION,HARM,HUNGER,POISON,SLOW,SLOW_DIGGING,WEAKNESS,WITHER,WIND_CHARGED,WEAVING,INFESTED,OOZING
   
   # When set to true, players with the Frost Walker enchant will need to be able to build where they are attempting to freeze.
   prevent_frost_walker_freezing: 'false'
@@ -1803,6 +1837,18 @@ invite_system:
   # Command used to cancel some towny actions/tasks
   #e.g Purging database or removing a large amount of townblocks
   cancel_command: cancel
+  
+  # The format applied to the clickable confirmations.
+  #e.g [/accept] would appear as default.
+  confirmation_format: '[/%s]'
+  
+  # The colour used to show the accept and confirm commands.
+  # Allowed colours: <black>,<dark_blue>,<dark_green>,<dark_aqua>,<dark_red>,<dark_purple>,<gold>,<gray>,<dark_gray>,<blue>,<green>,<aqua>,<red>,<light_purple>,<yellow>,<white>
+  confirmation_yes_colour: <green>
+  
+  # The colour used to show the deny and cancel commands.
+  # Allowed colours: <black>,<dark_blue>,<dark_green>,<dark_aqua>,<dark_red>,<dark_purple>,<gold>,<gray>,<dark_gray>,<blue>,<green>,<aqua>,<red>,<light_purple>,<yellow>,<white>
+  confirmation_no_colour: <red>
   
   # How many seconds before a confirmation times out for the receiver.
   # This is used for cost-confirmations and confirming important decisions.
@@ -2173,8 +2219,9 @@ economy:
     # If set to true the penalty is calculated (# of plots overclaimed X price_town_overclaimed_upkeep_penalty).
     price_town_overclaimed_upkeep_penalty_plotbased: 'false'
   
-    # An optional price that a town must pay for each outpost they own. This number is added to the town upkeep
-    # before any other upkeep modifiers are applied to the Town's upkeep costs.
+    # An optional price that a town must pay for each outpost they own.
+    # This number is added to the town upkeep before other upkeep modifiers are applied to the Town's upkeep costs.
+    # Note: when town_plotbased_upkeep is true, this cost is added after all other upkeep modifiers are applied.
     per_outpost_cost: '0.0'
   
     # If enabled and you set a negative upkeep for the town
@@ -2392,7 +2439,7 @@ townblocktypes:
     colour: ''
     itemUseIds: ''
     switchIds: ''
-    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,AZALEA,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,CHERRY_LEAVES,JUNGLE_WOOD,PUMPKIN_SEEDS,RED_TULIP,SPORE_BLOSSOM,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WARPED_STEM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
+    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,POTTED_PALE_OAK_SAPLING,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,CLOSED_EYEBLOSSOM,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,PALE_OAK_LOG,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,SHORT_GRASS,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,AZALEA,SPRUCE_SAPLING,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,PALE_OAK_LEAVES,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,PALE_OAK_WOOD,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,CHERRY_LEAVES,JUNGLE_WOOD,PUMPKIN_SEEDS,SPORE_BLOSSOM,RED_TULIP,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WILDFLOWERS,WARPED_STEM,OPEN_EYEBLOSSOM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,PALE_OAK_SAPLING,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,CACTUS_FLOWER,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
   - name: bank
     cost: 0.0
     tax: 0.0
