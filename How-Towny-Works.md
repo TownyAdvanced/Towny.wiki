@@ -8,6 +8,7 @@ Use this page to learn how Towny works, how various settings affect the game pla
     -   [Outlaws](#outlaws)
     -   [Nations](#nations)
     -   [Nation Leaders](#nation-leaders)
+    -   [Town and Nation Ranks](#town-and-nation-ranks) 
     -   [Configuring Mayor and Nation leader Titles, Town and Nation Names](#configuring-mayor-and-nation-leader-titles-town-and-nation-names)
     -   [Configuring town_level and nation_level](#configuring-town_level-and-nation_level)
 -   [How Towns Grow](#how-towns-grow)
@@ -135,6 +136,8 @@ A player can use `/res outlawlist {playername}` to display the list of towns in 
 
 As of Towny 0.96.4.0 you can optionally have outlaws teleport away from the towns they're not allowed in. When `allow_outlaws_to_enter_town` is set to false in the Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) outlaws will be teleported away. The `outlaw_teleport_warmup` setting will determine how quickly this will happen, when set to 0 it will be instant or it can be any number of seconds.
 
+As of Towny 0.101.2.0 you can make outlaws always subject to PVP in the towns they are outlawed in. In the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), at `global_town_settings.force_pvp_on_outlaws`, you can set this to true in order to make outlaws always attackable. Alternatively you can make it so that outlaws can always be able to fight back in towns they are outlawed in by setting `global_town_settings.allows_outlaws_to_always_pvp` to true.
+
 []()Nations
 -----------
 <p><a href="https://www.youtube.com/watch?v=A8DD8050SUI"><img alt="Click here for Major Graft's Towns & Nations Video" src="https://img.youtube.com/vi/A8DD8050SUI/0.jpg" align=right height="200"></a>
@@ -172,6 +175,25 @@ Leaders have the ability to set titles (prefixes) and surnames (postfixes) to th
 -   `/nation set surname {name} surnamegoeshere`
 
 Typing the commands with nothing after the player's name resets the title or surname to blank.
+
+
+[]() Town and Nation Ranks
+----------
+
+Inside of Towny's [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml file you will find two ranks sections, one in the town section and one in the nation section. You'll find pre-configured ranks that include things like assistant and sheriff ranks. You can include any permission nodes from any plugins you would like here.
+
+As of Towny 0.101.2.0 it is now possible to lock certain ranks behind a town's town_level and a nation's nation_level. By adding a permission node to a town rank you will set this requirement:
+```
+      - towny.town_level_requirement.4
+```
+Adding this to a town rank will require the Town to have a town_level of 4 or more to be able to assign that rank to their residents. If the town lost population the residents with a rank beyond their town's town_level will have that rank removed from them. When their town regains enough population, that rank will automatically be re-assigned to the resident. When a town rank does not contain this node it will have no town_level requirement.
+
+Likewise, nation ranks support an optional nation_level requirement, Ex:
+```
+      - towny.nation_level_requirement.4
+```
+When added to a nation rank this rank will only be granted when a nation is of level 4 or greater. When a nation rank does not include this node it will not require any nation_level.
+
 
 []()Configuring Mayor and Nation Leader Titles, Town and Nation Names
 ------------------------------------------------------------
@@ -437,6 +459,8 @@ Districts are handy for naming sections of a town, or creating neighbourhoods.
 Districts show their name in the chunk notifications, map hud, and in the `/towny map` hover text.
 
 Townblocks in a district are required to be adjacent to each other.
+
+A player can grow their district without using `/plot district add` in each plot by activating the `/res toggle district` mode. While this mode is active the player will automatically add each eligible plot they enter into, into the district.
 
 []()Plot Types
 --------------
@@ -1204,6 +1228,9 @@ Towns can become conquered by other plugins. When a town is conquered they canno
 While a town is conquered the town cannot leave their nation and they could be subject to an added nation conquered tax (if the nation has decided to use it.)
 
 Towns become conquered by other plugins which use the Towny API. Plugins known to conquer towns are SiegeWar and EventWar.
+
+As of Towny 0.101.2.0 it is now possible to keep conquered towns' residents from receiving plot build, destroy, switch and itemuse permissions in plots that allow nation members to work. This is configured in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_nation_settings.are_conquered_towns_given_nation_plot_perms`. When set to false those conquered towns will not be able to act in plots their nation would otherwise allow nation members to act in.
+
 
 ------------------------------------------------------------------------
 
