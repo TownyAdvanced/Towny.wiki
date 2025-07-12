@@ -229,6 +229,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.resident.toggle.bordertitles
         -   towny.command.resident.toggle.constantplotborder
         -   towny.command.resident.toggle.plotborder
+        -   towny.command.resident.toggle.district
         -   towny.command.resident.toggle.ignoreplots
         -   towny.command.resident.toggle.ignoreotherchannels
         -   towny.command.resident.toggle.infotool
