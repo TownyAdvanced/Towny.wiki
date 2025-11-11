@@ -181,6 +181,14 @@ _Introduced as of v0.101.1.0_
 - `%townyadvanced_resident_join_date_formatted%` - Returns a human-readable date and time at which the player joined the server.
 - `%townyadvanced_player_location_town_forsale_cost%` - Displays the cost of the town at the player's location, or "Not for sale." if it is not for sale.
 
+_Introduced as of v0.102.0.0_
+- `%townyadvanced_town_tag_unformatted%` - The town tag without any formatting from the Towny config.yml.
+- `%townyadvanced_town_tag_override_unformatted%` - The town tag (or town name if no tag is set,) without any formatting from the Towny config.yml.
+- `%townyadvanced_nation_tag_unformatted%` - The nation tag without any formatting from the Towny config.yml.
+- `%townyadvanced_nation_tag_override_unformatted%` - The nation tag (or nation name if no tag is set,) without any formatting from the Towny config.yml.
+- `%townyadvanced_daily_town_upkeep_unformatted%` - An unformatted town upkeep amount.
+- `%townyadvanced_daily_nation_upkeep_unformatted%` - An unformatted nation upkeep amount.
+
 </details>
 
 <details open>
@@ -193,6 +201,8 @@ _Introduced as of v0.101.1.0_
 - `%townyadvanced_town_unformatted%` - Shows the player's townname, if they have one.
 - `%townyadvanced_town_tag%` - Displays town tag (if they have one.)
 - `%townyadvanced_town_tag_override%` - Displays town tag (if they have one,) or the full town name.
+- `%townyadvanced_town_tag_unformatted%` - The town tag without any formatting from the Towny config.yml.
+- `%townyadvanced_town_tag_override_unformatted%` - The town tag (or town name if no tag is set,) without any formatting from the Towny config.yml.
 
 
 - `%townyadvanced_nation_or_town_name%` - Displays a player's nation name or, if no nation, their town name or, blank if they have no town.
@@ -205,6 +215,8 @@ _Introduced as of v0.101.1.0_
 - `%townyadvanced_nation_tag_override%` - Displays nation tag (if they have one,) or the full nation name.
 - `%townyadvanced_nation_tag_town_formatted%` - Shows the nation tag and the full town name. If nation tag is not set, only the town name is shown.
 - `%townyadvanced_nation_tag_town_name%` - Displays nation tag (if set, otherwise blank,) followed by the Town name (if the player is part of a town.)
+- `%townyadvanced_nation_tag_unformatted%` - The nation tag without any formatting from the Towny config.yml.
+- `%townyadvanced_nation_tag_override_unformatted%` - The nation tag (or nation name if no tag is set,) without any formatting from the Towny config.yml.
 
 
 - `%townyadvanced_towny_tag%` - Displays town and nation tags.
@@ -281,7 +293,9 @@ _Introduced as of v0.101.1.0_
 - `%townyadvanced_town_balance_unformatted%` - Shows the town's raw cached bank balance.
 - `%townyadvanced_nation_balance_unformatted%` - Shows the nation's raw cached bank balance.
 - `%townyadvanced_daily_town_upkeep%` - Shows town's upkeep cost.
+- `%townyadvanced_daily_town_upkeep_unformatted%` - An unformatted town upkeep amount.
 - `%townyadvanced_daily_nation_upkeep%` - Shows nation's upkeep cost.
+- `%townyadvanced_daily_nation_upkeep_unformatted%` - An unformatted nation upkeep amount.
 - `%townyadvanced_daily_town_tax%` - Displays the daily tax charged by the town on the residents.
 - `%townyadvanced_daily_nation_tax%` - Displays the daily tax charged by the nation on the towns.
 - `%townyadvanced_daily_town_per_plot_upkeep%` - Shows the amount of upkeep paid per-plot by a Town.
@@ -302,7 +316,6 @@ _Introduced as of v0.101.1.0_
 - `%townyadvanced_town_reclaim_cost%` - Shows the cost to reclaim a town.
 - `%townyadvanced_daily_resident_tax%` - A placeholder that shows how much a resident will pay daily in taxes. This number is the total of any town tax as well as any plot taxes they owe. Taxes owed are cached for a period of time using the config's economy.bank_account_cache_timeout setting.
 - `%townyadvanced_daily_resident_tax_unformatted%` - A placeholder that shows how much a resident will pay daily in taxes, but unformatted, just a raw number.
-
 
 #### Leaderboard:
 - `%townyadvanced_top_town_balance_n%` - (Replace n with a number) Displays the nth Town by money in the town bank.
