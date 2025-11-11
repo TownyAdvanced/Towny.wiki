@@ -246,7 +246,7 @@ Towny gives you the ability to customize the naming scheme applied to Mayors, Na
 These are read as follows:
 | variable | description | 
 |:----:|:---- | 
-|`numresidents: 1` | This is how many residents a town needs to reach the town_level.|
+|`numresidents: 1` | This is how many residents a town needs to reach the town_level.<br> **Note:** This can be determined by the number of TownBlocks a town has claimed instead of Residents if the `global_town_settings.town_level_is_determined_by_townblock_count_instead_of_resident_count` is set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).|
 |`namePrefix: ''`| This is added to the front of the town name. | 
 |`namePostfix: ' (Settlement)'` | This is added to the end of the town name.| 
 |`mayorPrefix: 'Hermit '` | This is added to the front of the mayor's name. |
@@ -602,6 +602,8 @@ A town can see a list of their jails using `/town jail list`. A town sets their 
 Players which are jailed will receive a nice book explaining to them how they can get out of jail, with information pulled from the the server's config file.
 
 The Bail System available to jails is something which must be enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `jail.bail.is_allow_bail`. While enabled players can pay money in order to get released from jail. There are default bail costs for when outlaws and enemies are jailed via being killed, as well as default amounts for mayors and kings which are killed. When a town resident is jailed via the jail command, the bail can be specified in the command used, with player being limited to a maximum value which is configured at `jail.bail.bailmax_amount` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+
+Players can be prevented from being jailed on a world-by-world basis using the command `/tw toggle jailing`.
 
 ### []()Farm Plots
 <p><a href="https://www.youtube.com/watch?v=gJihLaYeWR4"><img alt="Click here for Major Graft's Video about Plot Types" src="https://img.youtube.com/vi/gJihLaYeWR4/0.jpg" align=right height="200"></a></p>
