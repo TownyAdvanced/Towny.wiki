@@ -146,6 +146,7 @@
         -   remove+ {resident} .. {resident} - Resident removes offline player from their friends list.
         -   clearlist - Removes all friends from a resident's friend list.
         -   list - Returns a list of your friends.
+        -   list online - Returns a list of your friends which are currently online.
     -   list - Lists residents in towny's data folder who are online.
     -   jail paybail - Allows a player to pay to get out of jail. Funds go to the town which owns the Jail.
     -   outlawlist {playername} - Display the list of towns in which a resident is outlawed in. Leave out the optional player name to see the towns in which you are an outlaw.
@@ -169,6 +170,7 @@
         -   plotgroup - Turns on a mode that will automatically add plots you enter into, into the plot group you are constructing.
         -   district - Turns on a mode that will automatically add plots you enter into, into the district you are constructing.
         -   spy - Admins can turn on chat-channel spying.
+        -   ignoreinvites - Turns on/off receiving invites to towns.
         -   ignoreplots - Turns on/off plot notifications in town.
         -   reset - This turns off all modes that are active.
         -   infotool - Allows an admin to use the clay brick tool to determine the Bukkit names/classes of blocks and entities.
@@ -200,6 +202,7 @@
         - by resident {page #} - order by town with most residents.
         - by balance {page #} - order by town with the highest nation bank balance.
         - by townblocks {page #} - order towns by how many townblocks they have claimed.
+        - by forsale {page #} - order towns based on whether they are for sale, by price.
         - by online {page #} - order by how many players are online at that moment.
         - by open {page #} - lists open towns first, in order of most residents to least residents.
         - by public {page #} - lists public towns first, in order of most residents to least residents.
@@ -588,12 +591,16 @@
     - group [groupname] : lists the nodes held by a group.
     - group [groupname] addperm|removeperm [node] : adds or removes a node to/from a group.
     - townrank addrank|removerank [rank] : adds or removes a town rank.
+    - townrank renamerank [oldrankname] [newrankname] : renames a town rank.
     - nationrank addrank|removerank [rank] : adds or removes a nation rank.
+    - nationrank renamerank [oldrankname] [newrankname] : renames a nation rank.
   - eco
     - info [Town|Nation|Resident|ServerAccount] {name} - Shows you information about the given Towny object account.
     - convert modern - Converts your Towny economy implementation from the legacy to modern system.
     - convert {economy plugin} - Converts your Towny accounts from your existing economy plugin to the given economy plugin.
     - depositall {amount} - Gives the amount to all Town and Nation banks.
+    - depositalltowns {amount} - Gives the amount to all Town banks.
+    - depositallnations {amount} - Gives the amount to all Nation banks.
     - resetbanks - Removes all money from Town and Nation banks.
 
 
@@ -615,6 +622,7 @@
         -   forceexplosion - Force explosions on in that world.
         -   fire - Turn on/off whether firespread is on in the wilderness/towns in the world.
         -   forcefire - Force firespread on in that world.
+        -   jailing - Turn on/off jailing in the world.
         -   townmobs - Turn on/off hostile mobspawning in towns in the world.
         -   worldmobs - Turn on/off the mobs listed in the world mobs in the world.
         -   wildernessmobs - Turn on/off the mobs listed in the wilderness mobs in the wilderness.
