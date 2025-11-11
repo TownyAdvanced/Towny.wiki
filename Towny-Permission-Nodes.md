@@ -105,6 +105,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.toggle.wildernessuse
     -   towny.command.townyadmin.eco.* - Allows use of '/ta eco ...'
         -   towny.command.townyadmin.eco.depositall
+        -   towny.command.townyadmin.eco.depositalltowns
+        -   towny.command.townyadmin.eco.depositallnations
         -   towny.command.townyadmin.eco.resetbanks
         -   towny.command.townyadmin.eco.info
         -   towny.command.townyadmin.eco.convert
@@ -231,6 +233,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.resident.toggle.plotborder
         -   towny.command.resident.toggle.district
         -   towny.command.resident.toggle.ignoreplots
+        -   towny.command.resident.toggle.ignoreinvites
         -   towny.command.resident.toggle.ignoreotherchannels
         -   towny.command.resident.toggle.infotool
         -   towny.command.resident.toggle.map
@@ -266,7 +269,10 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 
 - towny.command.town.*
     - towny.command.town.here
+    - towny.command.town.allylist
+    - towny.command.town.enemylist
     - towny.command.town.list.*
+        - towny.command.town.list.forsale
         - towny.command.town.list.residents
         - towny.command.town.list.open
         - towny.command.town.list.balance
@@ -482,6 +488,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyworld.toggle.fire
         -   towny.command.townyworld.toggle.forcefire
         -   towny.command.townyworld.toggle.friendlyfire
+        -   towny.command.townyworld.toggle.jailing
         -   towny.command.townyworld.toggle.townmobs
         -   towny.command.townyworld.toggle.worldmobs
         -   towny.command.townyworld.toggle.wildernessmobs
