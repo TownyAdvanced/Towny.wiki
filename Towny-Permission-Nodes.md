@@ -269,6 +269,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 
 - towny.command.town.*
     - towny.command.town.here
+    - towny.command.town.nearby
     - towny.command.town.allylist
     - towny.command.town.enemylist
     - towny.command.town.list.*
