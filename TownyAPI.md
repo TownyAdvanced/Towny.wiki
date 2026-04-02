@@ -16,7 +16,7 @@
  * [Of use to Economy Plugin developers](#of-use-to-economy-plugin-developers)
  * [Of use to Shop Plugin developers](#of-use-to-shop-plugin-developers)
  * [Deprecation Policy](#deprecation-policy)
- * [# Working with TownyObject MetaData](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI#working-with-townyobject-metadata)
+ * [Working with TownyObject MetaData](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI#working-with-townyobject-metadata)
 
 Using the Towny API in your plugins is quite simple. There are two versions of the API.
 
