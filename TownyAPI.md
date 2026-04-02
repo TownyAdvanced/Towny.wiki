@@ -15,6 +15,7 @@
  * [Towny Action Events](#towny-action-events)
  * [Of use to Economy Plugin developers](#of-use-to-economy-plugin-developers)
  * [Of use to Shop Plugin developers](#of-use-to-shop-plugin-developers)
+ * [Deprecation Policy](#deprecation-policy)
  * [# Working with TownyObject MetaData](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI#working-with-townyobject-metadata)
 
 Using the Towny API in your plugins is quite simple. There are two versions of the API.
@@ -512,6 +513,11 @@ Of note: event.setMessage() will use Towny's internal messaging to send your can
 # Of use to Shop Plugin developers:
 
 -   Our [ShopPlotUtil](https://github.com/TownyAdvanced/Towny/blob/master/Towny/src/main/java/com/palmergames/bukkit/towny/utils/ShopPlotUtil.java) provides easy-to-use tests to query if a player can make a shop at a location.
+
+# Deprecation Policy:
+
+- Towny's code base is very old but we don't mind cleaning out old code. When something is deprecated in Towny's API or codebase, it will remain present for the rest of the current major version and the following major version's release cycles. This means anytime you're using Towny's code you likely won't have to worry about anything breaking for 1-1.5 years. 
+- For example: If a method is deprecated during the 0.99.\*.\* development cycle, it will remain in the code base through the rest of the 0.99.\*.\* and 0.100.\*.\* until just before the release of 0.101.0.0.
 
 # Working with TownyObject MetaData
 
