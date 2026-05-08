@@ -189,6 +189,14 @@ _Introduced as of v0.102.0.0_
 - `%townyadvanced_daily_town_upkeep_unformatted%` - An unformatted town upkeep amount.
 - `%townyadvanced_daily_nation_upkeep_unformatted%` - An unformatted nation upkeep amount.
 
+_Introduced as of v0.103.0.0_
+- `%townyadvanced_player_location_in_homeblock%` - Returns a string TRUE or FALSE if the player is in a homeblock.
+- `%townyadvanced_player_location_in_homeblock_owntown%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to their town.
+- `%townyadvanced_player_location_in_homeblock_ownnation%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town in the player's nation.
+- `%townyadvanced_player_location_in_homeblock_enemy%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town that is enemied with the player's town.
+- `%townyadvanced_player_location_in_homeblock_ally%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town that is allied with the player's town.
+- `%townyadvanced_town_outposts_claimed%` - Displays how many outposts a town has, when the player has a town.
+- `%townyadvanced_top_town_residents_and_open_n%` - (Replace n with a number) Displays the nth Town that is open, arranged by the number of residents.
 </details>
 
 <details open>
@@ -254,6 +262,7 @@ _Introduced as of v0.102.0.0_
 - `%townyadvanced_town_townblocks_bonus%` - Number of bonus blocks given to a resident's town.
 - `%townyadvanced_town_townblocks_maximum%` - Number of townblocks a town has available to claim.
 - `%townyadvanced_town_townblocks_natural_maximum%` - Number of townblocks a town has available to claim, not counting bonus/bought townblocks.
+- `%townyadvanced_town_outposts_claimed%` - Displays how many outposts a town has, when the player has a town.
 - `%townyadvanced_town_mayor%` - A resident's town's mayor's name.
 - `%townyadvanced_town_prefix%` - Display the config-defined prefix of the player's town (ex: ruins, settlement, ...)
 - `%townyadvanced_town_postfix%` - Display the config-defined postfix of the player's nation (ex: ruins, settlement, ...)
@@ -321,6 +330,7 @@ _Introduced as of v0.102.0.0_
 - `%townyadvanced_top_town_balance_n%` - (Replace n with a number) Displays the nth Town by money in the town bank.
 - `%townyadvanced_top_town_residents_n%` - (Replace n with a number) Displays the nth Town by number of residents.
 - `%townyadvanced_top_town_land_n%` - (Replace n with a number) Displays the nth Town by number of townblocks claimed.
+- `%townyadvanced_top_town_residents_and_open_n%` - (Replace n with a number) Displays the nth Town that is open, arranged by the number of residents.
 
 #### Location:
 - `%townyadvanced_player_plot_type%` - Display the townblock's type at the resident's location (ex: shop), or "" if none.
@@ -340,6 +350,11 @@ _Introduced as of v0.102.0.0_
 - `%townyadvanced_player_location_plotgroup_name%`- Shows the PlotGroup name if the player location has a PlotGroup.
 - `%townyadvanced_player_location_plot_forsale%` - Shows For Sale lang string when a plot is for sale.
 - `%townyadvanced_player_location_town_forsale_cost%` - Displays the cost of the town at the player's location, or "Not for sale." if it is not for sale.
+- `%townyadvanced_player_location_in_homeblock%` - Returns a string TRUE or FALSE if the player is in a homeblock.
+- `%townyadvanced_player_location_in_homeblock_owntown%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to their town.
+- `%townyadvanced_player_location_in_homeblock_ownnation%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town in the player's nation.
+- `%townyadvanced_player_location_in_homeblock_enemy%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town that is enemied with the player's town.
+- `%townyadvanced_player_location_in_homeblock_ally%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town that is allied with the player's town.
 - `%townyadvanced_player_town_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the town.
 - `%townyadvanced_player_plot_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the plot.
 - `%townyadvanced_number_of_towns_in_server%` - Shows the number of Towns on the server.
