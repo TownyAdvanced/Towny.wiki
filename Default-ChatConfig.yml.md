@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny.  Please do not edit.
-  version: '0.119'
+  version: '0.121'
   # This is for showing the changelog on updates.  Please do not edit.
-  last_run_version: '0.119'
+  last_run_version: '0.121'
   
 ############################################################
 # +------------------------------------------------------+ #
