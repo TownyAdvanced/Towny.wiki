@@ -91,6 +91,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
         -   towny.command.townyadmin.nation.sanctiontown
         -   towny.command.townyadmin.nation.set.*
             - towny.command.townyadmin.nation.set.foundingdate
+        -   towny.command.townyadmin.nation.setnationlevel
         -   towny.command.townyadmin.nation.transfer
         -   towny.command.townyadmin.nation.withdraw
     -   towny.command.townyadmin.toggle.* - Allows use of '/ta toggle ...'
@@ -249,11 +250,12 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     -   towny.town.resident : User is able to join a town.
     -   towny.town.spawn.* : Grants all Spawn travel nodes
         -   towny.town.spawn.town : Ability to spawn to your own town.
+            -   towny.town.spawn.outpost : Ability to spawn to your own town's outposts. This is a child node of towny.town.spawn.town and must be negated if you do not want players to teleport to their outposts (ex in Groupmanager: - -towny.town.spawn.outpost)
         -   towny.town.spawn.nation : Ability to spawn to other towns in your nation.
+            -   towny.town.spawn.nation.outpost : Ability to spawn to your own nation's town's outposts. This is a child node of towny.town.spawn.nation and must be negated if you do not want players to teleport to their outposts (ex in Groupmanager: - -towny.town.spawn.nation.outpost)
         -   towny.town.spawn.ally : Ability to spawn to towns in nations allied with yours.
         -   towny.town.spawn.public : Ability to spawn to unaffilated public towns.
-        -   towny.town.spawn.outpost : Ability to spawn to your own town's outposts. This is a child node of towny.town.spawn.town and must be negated if you do not want players to teleport to their outposts (ex in Groupmanager: - -towny.town.spawn.outpost)
-    -   towny.town.spawn.nation.bypass_public:
+        -   towny.town.spawn.nation.bypass_public:
         - description: User is permitted to use /town spawn when:
             - they are a member of the same nation and, 
             - the town isn't public and,
@@ -300,6 +302,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     - towny.command.town.jail.list
     - towny.command.town.unjail
     - towny.command.town.merge
+    - towny.command.town.nearby
     - towny.command.town.outlaw : Allows outlawing players in your town.
     - towny.command.town.outpost.list : Child node of towny.town.spawn.town
     - towny.command.town.plotgrouplist
@@ -429,6 +432,8 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
 	    -   towny.command.nation.toggle.open
 	    -   towny.command.nation.toggle.public
 	    -   towny.command.nation.toggle.taxpercent
+        -   towny.command.nation.outpost.listall
+        -   towny.command.nation.outpost.list
 	-   towny.command.nation.invite.*
 	    -   towny.command.nation.invite.manage.* : Ability to manage nation town invites.
 	        -   towny.command.nation.add : User can add towns to nations.
@@ -641,5 +646,8 @@ town_extraplots: {number}
 -   Used to give players who have the town_maplots permission node, but who are also a mayor or assistant.
 -   Giving these extra plots, allows them to claim their maxplot amount plus the extra plot amount
 
+towny_teleport_warmup_seconds.N
 
+-   A node that will override a player's teleport warmup time.
+-   Replace N with the number of seconds.
  
