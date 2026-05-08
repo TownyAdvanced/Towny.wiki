@@ -37,6 +37,14 @@
 #    - towny.rankpriority.100                                                               #
 #    - towny.rankprefix.&a<&2Sheriff&a>                                                     #
 #                                                                                           #
+# The towns.ranks and nations.ranks sections support adding limits to how many times a town #
+# or nation can assign each rank to their residents. This is done using the                 #
+# towny.ranklimit.# node. When added to a rank, with a number replacing pound/hashtag       #
+# symbol, that rank will only be able to be assigned that number of times. In the below     #
+# example the rank will only be able to be used by a town twice.                            #
+# Ex:                                                                                       #
+#    - towny.ranklimit.2                                                                    #
+#                                                                                           #
 # The towns.ranks and nations.ranks sections support requiring their town or nation to have #
 # a minimum town_level or nation_level. This means that you can lock ranks behind a town or #
 # nation's population. By adding a permission node to a rank you will set this requirement: #
@@ -69,6 +77,7 @@ nomad:
 - towny.command.towny.war
 - towny.command.town.online
 - towny.command.town.here
+- towny.command.town.nearby
 - towny.command.town.new
 - towny.command.town.join
 - towny.command.town.list.*
