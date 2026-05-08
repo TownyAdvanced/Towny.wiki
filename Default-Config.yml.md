@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.102.0.0
+  version: 0.103.0.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.102.0.0
+  last_run_version: 0.103.0.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -677,6 +677,9 @@ global_town_settings:
   # Commands an outlawed player cannot use while in the town they are outlawed in.
   outlaw_blacklisted_commands: somecommandhere,othercommandhere
   
+  # If set to true, players who's town or nation is enemied by a town or nation, will be treated as outlaws by that town or nation.
+  consider_enemies_outlaws: 'false'
+  
   # Commands that cannot be run by players who have an active war.
   war_blacklisted_commands: somecommandhere,othercommandhere
   
@@ -782,6 +785,10 @@ global_town_settings:
   # For example, to give a `visemayor` preference over an `assistant`, change this parameter to `visemayor,assistant`.
   order_of_mayoral_succession: assistant
   
+  # The ranks to be given special priviledges, for instance when messages would be shown to only VIP town members.
+  # All ranks should be as defined in `townyperms.yml`.
+  rank_names_to_be_treated_as_assistants: assistant
+  
   # When enabled, blocks like lava or water will be unable to flow into other plots, if the owners aren't the same.
   prevent_fluid_griefing: 'true'
   
@@ -839,6 +846,9 @@ global_town_settings:
   # When true any trusted players will get permissions in town owned land, and the personally-owned land in that town.
   # When false, trusted players get permissions only in the town owned land, leaving player-owned plots to their normal plot perms.
   do_trusted_players_get_full_perms_in_personally_owned_land: 'true'
+  
+  # Number of seconds that must pass before a town can send a merge request to the same target.
+  merge_request_cooldown_time: '60'
   
   
 ############################################################
@@ -943,6 +953,9 @@ global_nation_settings:
   # Disabling this option does not affect already created nations.
   allow_numbers_in_nation_name: 'true'
   
+  # Number of seconds that must pass before a nation can send a merge request to the same target.
+  merge_request_cooldown_time: '60'
+  
   
 ############################################################
 # +------------------------------------------------------+ #
@@ -1024,6 +1037,10 @@ claiming:
     # If true, the below settings: min_plot_distance_from_town_plot and min_distance_from_town_homeblock
     # will be ignored for towns that are mutually allied. Setting to false will keep all towns separated the same.
     min_distances_ignored_for_towns_in_allied_nation: 'false'
+  
+    # If true, the below settings: min_plot_distance_from_town_plot and min_distance_from_town_homeblock
+    # will be ignored for towns that are ruined. Setting to false will keep all towns separated the same.
+    min_distances_ignored_for_ruined_towns: 'false'
   
     # Minimum number of plots any towns plot must be from the next town's own plots.
     # Put in other words: the buffer area around every claim that no other town can claim into.
@@ -1137,6 +1154,10 @@ claiming:
   
 spawning:
   
+  # When true, using /res, /t, /n spawn or /t outpost will fail when those spawn points are not in the same world as the player.
+  # Use this feature to require players use special portals to travel between your server's worlds.
+  require_spawn_destination_same_world: 'false'
+  
   # If enabled tries to find a safe location when teleporting to a town spawn/nation spawn/outpost
   # can be used to prevent players from making kill boxes at those locations.
   safe_teleport: 'false'
@@ -1218,7 +1239,7 @@ spawning:
       # Number of seconds that must pass before a player can use /t spawn or /res spawn.
       town_spawn_cooldown_time: '30'
   
-      # Number of seconds that must pass before a player can use /t outpost.
+      # Number of seconds that must pass before a player can use /t outpost or /n townoutposts {townname} {outpost}.
       outpost_cooldown_time: '30'
   
       # Number of seconds that must pass before a player of the same nation can use /t spawn.
@@ -1240,6 +1261,12 @@ spawning:
     # When war or peace is set, it is only possible to teleport to the nation,
     # when there is a war or peace.
     allow_nation_spawn: 'true'
+  
+    # Allow regular residents to use /nation outpost [town] [outpost] (TP to other towns' outposts if they are public).
+    # Valid values are: true, false, war, peace
+    # When war or peace is set, it is only possible to teleport to the nation,
+    # when there is a war or peace.
+    allow_nation_outpost_travel: 'true'
   
     # Allow regular residents to use /nation spawn [nation] (TP to other nations if they are public).
     # Valid values are: true, false, war, peace
@@ -1530,12 +1557,13 @@ protection:
   # These are blocks in the world that will be protected by a town/resident/plot's switch setting.
   # Switches are blocks, that are in the world, which get right-clicked.
   # Towny will tell you the proper name to use in this list if you hit the block while holding a clay brick item in your hand.
-  # Group names you can use in this list: BOATS,MINECARTS,WOOD_DOORS,PRESSURE_PLATES,NON_WOODEN_PRESSURE_PLATES,FENCE_GATES,TRAPDOORS,SHULKER_BOXES,BUTTONS.
+  # Group names you can use in this list: BOATS,MINECARTS,WOOD_DOORS,PRESSURE_PLATES,NON_WOODEN_PRESSURE_PLATES,FENCE_GATES,
+  # CHESTS,CHESTS_WITHOUT_ENDERCHEST,TRAPDOORS,SHULKER_BOXES,BUTTONS,SHELVES.
   # Note: Vehicles like MINECARTS and BOATS can be added here. If you want to treat other rideable mobs like switches add SADDLE
   #       to protect HORSES, DONKEYS, MULES, PIGS, STRIDERS (This is not recommended, unless you want players to not be able to
   #       re-mount their animals in towns they cannot switch in.)
   # A full list of proper names can be found here https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html 
-  switch_ids: CHESTS,SHULKER_BOXES,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,NON_WOODEN_PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT,DECORATED_POT,CRAFTER,SHELVES,COPPER_GOLEM_STATUE
+  switch_ids: CHESTS_WITHOUT_ENDERCHEST,SHULKER_BOXES,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,NON_WOODEN_PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT,DECORATED_POT,CRAFTER,SHELVES,COPPER_GOLEM_STATUE
   
   # Materials which can be lit on fire even when firespread is disabled.
   # Still requires the use of the flint and steel.
@@ -1595,6 +1623,9 @@ protection:
   # This would include withers damaging protected mobs, and can be quite harmful.
   are_mob_types_protected_against_mobs: 'true'
   
+  # Setting this to false will allow block projectile sources, namely dispensers, to harm the above protected mobs (using potions, arrows, etc.), if they're in the same townblock and PvP is enabled.
+  are_mob_types_protected_against_block_projectile_sources: 'true'
+  
   # Permitted Potion Types: https://jd.papermc.io/paper/org/bukkit/potion/PotionEffectType.html
   # ABSORPTION, BAD_OMEN, BLINDNESS, CONDUIT_POWER, DARKNESS, DOLPHINS_GRACE, FIRE_RESISTANCE, GLOWING, HASTE, HEALTH_BOOST, HERO_OF_THE_VILLAGE,
   # HUNGER, INFESTED, INSTANT_DAMAGE, INSTANT_HEALTH, INVISIBILITY, JUMP_BOOST, LEVITATION, LUCK, MINING_FATIGUE, NAUSEA, NIGHT_VISION, OOZING,
@@ -1648,7 +1679,7 @@ unclaimed:
   
   # A list of blocks that will bypass the above settings and do not require the towny.wild.* permission node.
   # These blocks are also used in determining which blocks can be interacted with in Towny Wilds plots in towns.
-  unclaimed_zone_ignore: TORCH,LADDER,ORES,PLANTS,TREES,SAPLINGS
+  unclaimed_zone_ignore: TORCHES,LADDER,ORES,PLANTS,TREES,SAPLINGS
   
   
 ############################################################
@@ -1938,6 +1969,9 @@ resident_settings:
     # When true players will be removed from their town and become a nomad instead of being fully deleted.
     only_remove_town: 'false'
   
+    # When true (and only_remove_town is true) residents are kept and only stop counting toward town claim limits after deleted_after_time.
+    only_remove_claim_count: 'false'
+  
   # The name of the town a resident will automatically join when he first registers.
   default_town_name: ''
   
@@ -1950,6 +1984,9 @@ resident_settings:
   # How long does a resident have to wait to join a town, after joining the server.
   # Set to 0m to disable. 1m = 1 minute, 1h = 1 hour, 1d = 1 day.
   min_time_to_join_town: 0m
+  
+  # How many seconds in between warning messages, to prevent spam.
+  warn_player_on_outlaw_message_cooldown_in_seconds: '30'
   
   
 ############################################################
@@ -1988,6 +2025,9 @@ economy:
   # The cost of renaming a nation.
   nation_rename_cost: '0'
   
+  # The cost of a nation changing its capital
+  nation_capital_change_cost: '0'
+  
   # The cost of setting a town's mapcolour.
   town_set_mapcolour_cost: '0'
   
@@ -2005,9 +2045,14 @@ economy:
     # Cost to use '/town spawn [town]' to another town in a nation that is allied with your nation.
     price_town_ally_spawn_travel: '10.0'
   
-    # Maximum cost to use /town spawn [town] that mayors can set using /t set spawncost.
+    # Default cost to use /town spawn [town].
     # This is paid to the town you goto.
     price_town_public_spawn_travel: '10.0'
+  
+    # Maximum cost to use /town spawn [town] that mayors can set using /t set spawncost.
+    # You can disable this setting by setting price_allow_mayors_to_override_public_spawn_cost to false. This will use the price_town_public_spawn_travel option to set a mandatory price.
+    # This is paid to the town you goto.
+    price_town_public_spawn_travel_maximum: '10.0'
   
     # When false, the price_town_public_spawn_travel will be used for public spawn costs, despite what mayors have their town spawncost set at.
     # When true, the lower of either the town's spawncost or the config's price_town_public_spawn_travel setting will be used.
@@ -2081,6 +2126,20 @@ economy:
     price_purchased_bonus_townblock_max_price: '-1.0'
   
   
+  refund_deleted_new_towns:
+  
+    # Will towns that are recently created allow for a refund when the town is deleted by using the /t delete command?
+    # This allows a player who has founded their town in the wrong place to delete their town and move it.
+    # Towns must be less than the age specified below and have a configuable number of townblocks.
+    allow_refund_on_deletion: 'false'
+  
+    # How many hours old is a town allowed to be in order to get the refund when being deleted.
+    max_town_age_in_hours: '1'
+  
+    # How many townblocks is a town allowed to have in order to qualify for the refund.
+    max_townblocks: '8'
+  
+  
   takeoverclaim:
   
     # The price to use /t takeoverclaim, when it has been enabled in the config at town.being_overclaimed_allows_other_towns_to_steal_land
@@ -2117,6 +2176,16 @@ economy:
     # Use 0 for no limit
     town_bank_cap: '0.0'
   
+    # When true the bank cap is plot-based. The number of townblocks/plots a town has claimed will be multiplied by the above town_bank_cap value.
+    town_bank_cap_is_plotbased: 'false'
+  
+    # The smallest cap that banks can have while using the plotbased bank cap.
+    # If this value is larger than the naturally-derived townblocks * town_bank_cap equation, this minimum will be used instead.
+    plotbased_town_bank_cap_minimum: '0.0'
+  
+    # When true the plot-based bank cap will also be multiplied by the town_levels' bank cap modifiers.
+    plotbased_bank_cap_uses_town_level_modifier: 'false'
+  
     # Set to true to allow withdrawals from town banks
     town_allow_withdrawals: 'true'
   
@@ -2125,6 +2194,12 @@ economy:
   
     # Minimum amount of money players are allowed to withdraw from town bank at a time.
     town_min_withdraw: '0'
+  
+    # When greater than -1, the maximum amount of money players are allowed to deposit in town bank at a time.
+    town_max_deposit: '-1'
+  
+    # When greater than -1, the maximum amount of money players are allowed to withdraw from town bank at a time.
+    town_max_withdraw: '-1'
   
     # Maximum amount of money allowed in nation bank
     # Use 0 for no limit
@@ -2139,6 +2214,12 @@ economy:
     # Minimum amount of money players are allowed to withdraw from nation bank at a time.
     nation_min_withdraw: '0'
   
+    # When greater than -1, the maximum amount of money players are allowed to deposit in nation bank at a time.
+    nation_max_deposit: '-1'
+  
+    # When greater than -1, the maximum amount of money players are allowed to withdraw from nation bank at a time.
+    nation_max_withdraw: '-1'
+  
     # When set to true, players can only use their town withdraw/deposit commands while inside of their own town.
     # Likewise, nation banks can only be withdrawn/deposited to while in the capital city.
     disallow_bank_actions_outside_town: 'false'
@@ -2146,6 +2227,9 @@ economy:
     # When set to true, a town or nation which is deleted will attempt to pay the balance bank balance to the mayor or leader.
     # This will only succeed if the town or nation has a mayor or leader.
     is_deleted_town_and_nation_bank_balances_paid_to_owner: 'true'
+  
+    # When true town and nations with a bank balance of less than or equal to zero will not appear on the town and nation lists.
+    hide_zero_or_under_banks_on_list_outputs: 'false'
   
   closed_economy:
   
@@ -2283,7 +2367,7 @@ economy:
     # The cost of the town's purchased outposts.
     debt_cap:
   
-      # When set to greater than 0.0, this will be used to determine every town''s maximum debt,
+      # When set to greater than 0.0, this will be used to determine every town's maximum debt,
       # overriding the above calculation if the calculation would be larger than the set maximum.
       maximum: '0.0'
   
@@ -2460,7 +2544,7 @@ townblocktypes:
     colour: ''
     itemUseIds: ''
     switchIds: ''
-    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,POTTED_PALE_OAK_SAPLING,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,CLOSED_EYEBLOSSOM,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,PALE_OAK_LOG,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,SHORT_GRASS,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,AZALEA,SPRUCE_SAPLING,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,PALE_OAK_LEAVES,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,PALE_OAK_WOOD,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,CHERRY_LEAVES,JUNGLE_WOOD,PUMPKIN_SEEDS,RED_TULIP,SPORE_BLOSSOM,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WILDFLOWERS,WARPED_STEM,OPEN_EYEBLOSSOM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,PALE_OAK_SAPLING,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,CACTUS_FLOWER,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
+    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,POTTED_PALE_OAK_SAPLING,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,CLOSED_EYEBLOSSOM,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,PALE_OAK_LOG,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,PINK_PETALS,SHORT_GRASS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,AZALEA,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,PALE_OAK_LEAVES,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,PALE_OAK_WOOD,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,CHERRY_LEAVES,JUNGLE_WOOD,PUMPKIN_SEEDS,RED_TULIP,SPORE_BLOSSOM,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WILDFLOWERS,WARPED_STEM,OPEN_EYEBLOSSOM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,PALE_OAK_SAPLING,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CACTUS_FLOWER,CARROTS,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
   - name: bank
     cost: 0.0
     tax: 0.0
@@ -2625,6 +2709,9 @@ town_ruining:
     # plots opening up, ie: 36 claims and 72 max hours = 1 claim every 2 hours.
     # This system is meant to give players across many time zones the chance to loot a town when it falls into ruin.
     do_plots_permissions_change_to_allow_all: 'false'
+  
+  # When enabled, when the last resident is removed from a town and it becomes empty (such as when inactive resident deletion is enabled), the town will turn into a ruin instead of being immediately removed.
+  empty_towns_become_ruins: 'false'
   
   
 ############################################################
