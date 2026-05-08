@@ -48,7 +48,7 @@ The builds of Towny beyond version 0.94.0.12 are available on Maven.
 	<dependency>
 	    <groupId>com.github.TownyAdvanced</groupId>
 	    <artifactId>towny</artifactId>
-	    <version>0.102.0.0</version>
+	    <version>0.103.0.0</version>
 	    <scope>provided</scope>
 	</dependency>
   </dependencies>  
@@ -61,7 +61,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.TownyAdvanced:Towny:0.102.0.0'
+    compileOnly 'com.github.TownyAdvanced:Towny:0.103.0.0'
 }
 
 ```
@@ -83,7 +83,7 @@ As of Towny 0.97.5.7, Towny's has been available at Glare's repo.
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>towny</artifactId>
-      <version>0.102.0.0</version>
+      <version>0.103.0.0</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
@@ -97,7 +97,7 @@ repositories {
     }
 
 dependencies {
-    compileOnly 'com.palmergames.bukkit.towny:towny:0.102.0.0'
+    compileOnly 'com.palmergames.bukkit.towny:towny:0.103.0.0'
 }
 
 ```
@@ -497,7 +497,7 @@ The above example uses event.isInWilderness(), event.getPlayer(), event.getMater
 
 Of note: event.setMessage() will use Towny's internal messaging to send your cancellation message instead of Towny's default cancellation message.
 
-[Check out the javadoc for more information.](https://javadoc.jitpack.io/com/github/TownyAdvanced/Towny/0.96.4.0/javadoc/com/palmergames/bukkit/towny/event/actions/package-summary.html)
+[Check out the javadoc for more information.](https://townyadvanced.github.io/Towny/javadoc/release/com/palmergames/bukkit/towny/event/actions/package-summary.html)
 
 # Of use to Economy Plugin developers:
 
