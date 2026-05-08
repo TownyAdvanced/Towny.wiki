@@ -252,6 +252,7 @@
     -   notforsale|nfs - Removes a town being available for sale.
     -   buytown {townname} - Prompts a player to buy a town which is set for sale.
     -   merge {town name} - {town name} is the town which will be merged into the town owned by the mayor using the command.
+    -   nearby - Shows a list of up to 10 towns which are near the player.
     -   outlawlist {town} - Displays a list of outlaws for a town.
     -   outlaw {add/remove} {name} - Adds or removes an outlaw from a town's outlaw list
     -   outpost
@@ -379,6 +380,10 @@
     -   enemy
         -   add {nation} .. {nation} - Add a nation to your nation's enemy list.
         -   remove {nation} .. {nation} - Removes a nation from your nation's enemy list.
+    -   townoutposts | outpost
+        -   listall - Lists a nation's town's outposts with a clickable teleportation.
+        -   [townname] list - Lists one town in your nation's outposts with clickable teleportation.
+        -   [townname] [outpost] - Teleports you to the outpost of the town in your nation.
     -   rank {add|remove} {playername} {rankname} - Grants or removes a rank to a resident of the nation.
     -   sanctiontown
         -   add [townname] - Adds a town to the sanctioned town list.
@@ -448,6 +453,8 @@
     -   {residentname} friend [add|remove|clear|list] - Allows admins to manipulate a resident's friends list.
     -   {residentname} unjail - Admin command to unjail any resident.
     -   {residentname} about clear - Admin command to remove a resident's About line.
+    -   {residentname} set registered {timestamp} - Sets the resident registered time with the timestamp being a long.
+    -   {residentname} set lastonline {timestamp} - Sets the resident lastonline time with the timestamp being a long.
     -   {residentname} meta
         - set [key] [value] - Sets a meta data key on a resident to the value.
         - [add|remove] [key] - Adds or removes a metadata key to/from a resident.
@@ -516,6 +523,9 @@
     -   set 
         - [any /n set command]... - Use a nation's set command for them.
         - foundingdate [unix timestamp] - Sets a nation's founding date to the given time, use https://www.unixtimestamp.com/ to get a suitable timestamp number.
+    -   setnationlevel 
+        - `#` - Manually overrides a nation's nationlevel to a number, 1 through x, where x is the last nationlevel.
+        - unset - Removes the manual override and returns a nation to using the normal nationlevel based on resident count.
     -   {oldnation} merge {newnation}
         - Command to forcefully merge the oldnation into the newnation.
     -   kick [towns...] - Admin command to remove towns from a nation.
