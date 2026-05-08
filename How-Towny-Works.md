@@ -195,6 +195,13 @@ Likewise, nation ranks support an optional nation_level requirement, Ex:
 When added to a nation rank this rank will only be granted when a nation is of level 4 or greater. When a nation rank does not include this node it will not require any nation_level.
 
 
+As of Towny 0.103.0.0 you can now limit how many times a rank can be given out to town/nation members. By adding a permission node to a town or nation rank you can implement this limitation:
+```
+      - towny.ranklimit.5
+```
+When added to either a town or nation rank, that rank will only be able to be assigned 5 times by the town or nation.
+
+
 []()Configuring Mayor and Nation Leader Titles, Town and Nation Names
 ------------------------------------------------------------
 
@@ -648,6 +655,8 @@ Outposts cannot be claimed too close to other home blocks, just like when a mayo
 You can also configure how close an outpost can get to any other town's plots using `town.min_distance_for_outpost_from_plot`. 
 
 You can also set the cost of claiming an outpost in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `price_outpost: 500.0`. 
+
+As of Towny 0.103.0.0 it is now possible for nation members to use the outposts belonging to the nation's towns. This is done via the `/n outpost` or `/n townoutposts` command. Teleporting is done easily via clicking on the outposts shown to you via `/n outpost listall` but you can manually choose where to go via single command using `/n outpost [townname] [outpost]`.
 
 []()Buying and Selling Land
 ----------------
@@ -1155,6 +1164,8 @@ As of Towny 0.96.6.0 there are bank history commands which open book GUIs showin
 As of Towny 0.98.5.0 the ability to use `/t deposit {$} {townname}` to deposit into other towns has been added. This requires the server admin to give the permission node `towny.command.town.deposit.othertown` in the townyperms.yml file, this permission node is not given by default.
 
 Admins can deposit/withdraw from town banks using `/ta town {townname} deposit|withdraw {$}` and from nation banks using `/ta nation {nationname} deposit|withdraw {$}`.
+
+As of Towny 0.103.0.0 it is possible to make the town bank cap plot-based, allowing players to have higher bank caps when their town owns more land. This is enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) by setting `economy.banks.town_bank_cap_is_plotbased` to true.
 
 []()Town Bankruptcy
 -------------------
