@@ -95,6 +95,7 @@ repositories {
         name = 'glaremasters repo'
         url = 'https://repo.glaremasters.me/repository/towny/'
     }
+}
 
 dependencies {
     compileOnly 'com.palmergames.bukkit.towny:towny:0.103.0.0'
