@@ -56,6 +56,8 @@ The following plugins have used the Towny API to use their features according to
 
 **[TheGoldEconomy](https://www.spigotmc.org/resources/thegoldeconomy-1-18-1-20-6-simple-gold-based-economy.102242/)** - A simple gold based economy plugin.
 
+**[RTP Menu](https://www.spigotmc.org/resources/rtp-menu.135160/)** - A random teleportation, customizable menu which supports blocking teleportation to towns or outposts from Towny as one of its many already existing, and upcoming features.
+
 ## Plugins using Metadata
 
 **[Floristics](https://github.com/JayAvery/floristics)** - A plugin that applies natural plant growth to Minecraft 
