@@ -23,4 +23,4 @@ A: You have lots of options
 >    - **[HellConomy](https://www.spigotmc.org/resources/hellconomy.67355/)**
 >    - **[iConomyUnlocked](https://github.com/LlmDl/iConomyUnlocked) - Requires Towny to be upgraded from the Legacy economy mode.**
 >  - Just about every economy plugin will work. You will still need either Vault or Reserve for Towny to be able to communicate with your economy plugin of choice.
->  - Plugins known to not work: Economy by Scruffyboy12, EssentialsEconomy, Sunlight, LiteEco, WorldServer, Economy by Pro_Nil, PlayerPoints, XConomy by YiC200333, CoinEngine.
+>  - Plugins known to not work: Economy by Scruffyboy12, EssentialsEconomy, Sunlight, LiteEco, WorldServer, Economy by Pro_Nil, PlayerPoints, XConomy by YiC200333, CoinEngine, ExcellentEconomy.
