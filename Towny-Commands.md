@@ -211,6 +211,8 @@
         - by founded {page #} - order by founded date, oldest first.
     -   online - Shows players in your town which are online.
     -   plots {townname} - Shows a helpful list of plots and their types/revenue which are owned by the town.
+        - trustlist [resident] {page #} - Shows a list of plots that the given resident has trust given in.
+        - trustlist {page #} - Shows a list of plots that have had trusted given in, with lists of resident names in the list's hovers.
     -   new {townname} - Creates a new town.
     -   add {resident} .. {resident} - Mayor command to add residents to your town.
     -   kick {resident} .. {resident} - Mayor command to remove residents from your town.
