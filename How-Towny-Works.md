@@ -955,6 +955,8 @@ As of Towny 0.98.5.0 there is the ability to use /t trusttown add {townname}, wh
 
 As of Towny 0.100.2.0 you can choose whether Town-Trusted players are able to use personally-owned town land as well. This is configured at `global_town_settings.do_trusted_players_get_full_perms_in_personally_owned_land` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). When true any trusted players will get permissions in town owned land, and the personally-owned land in that town. When false, trusted players get permissions only in the town-owned land, leaving player-owned plots to their normal plot perms.
 
+As of Towny 0.103.1.0 you can see a list of plots that have trust given to residents. The first method is to use `/town plots [townname] trustlist [residentname] {page #}` which will show you a list of plots that the given resident has trust in. The second method is to use `/town plots [townname] trustlist {page #}` which will show you a list of plots owned by the given town which have trust given, as well as the residents who have trust in those plots.
+
 []()Protection Additions Found in Towny Advanced
 ------------------------------------------------
 
