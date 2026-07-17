@@ -197,6 +197,13 @@ _Introduced as of v0.103.0.0_
 - `%townyadvanced_player_location_in_homeblock_ally%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town that is allied with the player's town.
 - `%townyadvanced_town_outposts_claimed%` - Displays how many outposts a town has, when the player has a town.
 - `%townyadvanced_top_town_residents_and_open_n%` - (Replace n with a number) Displays the nth Town that is open, arranged by the number of residents.
+
+_Introduced as of v0.103.1.0_
+- `%townyadvanced_player_location_district_name%` - Shows the district name if the player location has a district.
+- `%townyadvanced_player_location_town_map_color_hex%` - If there is a town where the player stands, it will return the map color set by that town, if one has been set.
+- `%townyadvanced_player_location_town_map_color_minimessage_hex%` - If there is a town where the player stands, it will return the map color set by that town formatted for MiniMessage, if one has been set.
+- `%townyadvanced_player_location_nation_map_color_hex%` - If there is a town where the player stands, it will return the map color set by the nation of that town, if one has been set.
+- `%townyadvanced_player_location_nation_map_color_minimessage_hex%` - If there is a town where the player stands, it will return the map color set by the nation of that town formatted for MiniMessage, if one has been set.
 </details>
 
 <details open>
@@ -355,6 +362,11 @@ _Introduced as of v0.103.0.0_
 - `%townyadvanced_player_location_in_homeblock_ownnation%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town in the player's nation.
 - `%townyadvanced_player_location_in_homeblock_enemy%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town that is enemied with the player's town.
 - `%townyadvanced_player_location_in_homeblock_ally%` - Returns a string TRUE or FALSE if the player is in a homeblock belonging to a town that is allied with the player's town.
+- `%townyadvanced_player_location_district_name%` - Shows the district name if the player location has a district.
+- `%townyadvanced_player_location_town_map_color_hex%` - If there is a town where the player stands, it will return the map color set by that town, if one has been set.
+- `%townyadvanced_player_location_town_map_color_minimessage_hex%` - If there is a town where the player stands, it will return the map color set by that town formatted for MiniMessage, if one has been set.
+- `%townyadvanced_player_location_nation_map_color_hex%` - If there is a town where the player stands, it will return the map color set by the nation of that town, if one has been set.
+- `%townyadvanced_player_location_nation_map_color_minimessage_hex%` - If there is a town where the player stands, it will return the map color set by the nation of that town formatted for MiniMessage, if one has been set.
 - `%townyadvanced_player_town_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the town.
 - `%townyadvanced_player_plot_is_trusted%` - returns True or False based on whether the player is in a town, and is trusted in the plot.
 - `%townyadvanced_number_of_towns_in_server%` - Shows the number of Towns on the server.
