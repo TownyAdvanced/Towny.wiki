@@ -48,7 +48,9 @@ The following plugins have used the Towny API to use their features according to
 
 **[NotQuests](https://www.spigotmc.org/resources/1-17-x-1-18-x-notquests-%E2%9A%A1-solid-quest-system-%E2%9C%85.95872/)** - Quest plugin with Towny integration (currently, you can require players to be in a certain nation in order to accept a quest. This enables you to create quests for each nation)
 
-**[TownyElections](https://github.com/lofi-enjoyer/TownyElections)** - Elections plugins for Towny if it feels too authoritarian for you
+**[TownyElections](https://github.com/vingaming1113/TownyElections/releases) (updated)** - add elections to your towny server
+
+**[TownyElections](https://github.com/lofi-enjoyer/TownyElections) (not updated)** - Elections plugins for Towny if it feels too authoritarian for you
 
 **[TownyWild](https://www.spigotmc.org/resources/townywild.107829/)** - Timed wilderness protection when exiting a town for the Towny plugin.
 
