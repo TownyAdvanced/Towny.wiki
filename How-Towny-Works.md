@@ -356,6 +356,13 @@ When residents join towns they increase the number of townblocks accessible to t
 []()Plot System of Land Ownership
 =================================
 
+
+***
+> **Community Resource**
+> 
+> MineKai maintains a [nice explanation of how Towny plots work](https://www.minekai.com/news/towny-plots) regarding claiming land for your town or your residents, as well as plot types.
+***
+
 []()Town Blocks
 ---------------
 
