@@ -1,3 +1,13 @@
+This page contains a complete list of all Towny commands, updated every time Towny has a major release.
+
+***
+> **Community Resource**
+> 
+> Looking for a searchable and well-organized reference? MineKai maintains a [complete list of 501 Towny commands](https://www.minekai.com/news/towny-commands) with examples, categories and explanations. A great companion resource for players and server owners.
+***
+
+
+
 -   [/towny](#towny)
 -   [/plot](#plot)
 -   [/resident](#resident)
