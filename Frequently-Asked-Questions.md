@@ -17,7 +17,7 @@ Q: Which economy plugins do you recommend using with Towny?
 A: You have lots of options
 
 >  - Complex:
->    - **[TheNewEconomy](https://www.spigotmc.org/resources/the-new-economy.7805/)**  
+>    - **[TheNewEconomy](https://www.spigotmc.org/resources/the-new-economy-fork.132551/)**  
 >    - **[lightEconomy](https://www.spigotmc.org/resources/%E2%9A%A1-lighteconomy%E2%84%A2-1-20-3-ready-animated-titles-the-must-have-economy-solution-for-your-server.83862/)**
 >  - Simple:
 >    - **[HellConomy](https://www.spigotmc.org/resources/hellconomy.67355/)**
