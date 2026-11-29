@@ -305,6 +305,7 @@ _**Again because so many people seem to have trouble reading the above 2 paragra
     - towny.command.town.nearby
     - towny.command.town.outlaw : Allows outlawing players in your town.
     - towny.command.town.outpost.list : Child node of towny.town.spawn.town
+    - towny.command.town.outpost.list.other: Allows players to use the /t outpost list [page] [othertown] command.
     - towny.command.town.plotgrouplist
     - towny.command.town.purge
     - towny.command.town.reclaim
