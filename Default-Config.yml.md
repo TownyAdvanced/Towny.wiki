@@ -2,9 +2,9 @@
   
 version:
   # This is the current version of Towny. Please do not edit.
-  version: 0.103.1.0
+  version: 0.103.3.0
   # This is for showing the changelog on updates. Please do not edit.
-  last_run_version: 0.103.1.0
+  last_run_version: 0.103.3.0
   
 language:
   # The language file you wish to use for your default locale. Your default locale is what
@@ -846,6 +846,9 @@ global_town_settings:
   # When false, trusted players get permissions only in the town owned land, leaving player-owned plots to their normal plot perms.
   do_trusted_players_get_full_perms_in_personally_owned_land: 'true'
   
+  # When set to above -1, the maximum number of players that a town can trust at the same time. -1 for infinite.
+  max_trusted_players_per_town: '-1'
+  
   # Number of seconds that must pass before a town can send a merge request to the same target.
   merge_request_cooldown_time: '60'
   
@@ -990,6 +993,7 @@ claiming:
   # The minimum adjacent town blocks required to expand.
   # This can prevent long lines and snake-like patterns.
   # Set to -1 to disable. Set to 3 to force wider expansions of towns.
+  # Note that this is simply the default new towny worlds will follow
   min_adjacent_blocks: '-1'
   
   # maximum number used in /town claim/unclaim # commands.
@@ -1104,6 +1108,9 @@ claiming:
     # Setting this value to 0, means a town can claim outposts no matter how many residents.
     # This setting is ignored when limit_outposts_using_town_and_nation_levels is set to true.
     minimum_amount_of_residents_in_town_for_outpost: '0'
+  
+    # Setting this value to true will only allow towns to claim outposts in worlds they don't have claims in
+    limit_outposts_per_world: 'false'
   
   
   overclaiming:
@@ -1400,11 +1407,6 @@ plugin:
   # Info tool for server admins to use to query in game blocks and entities.
   info_tool: BRICK
   
-  # Spams the player named in dev_name with all messages related to towny.
-  dev_mode:
-    enable: 'false'
-    dev_name: LlmDl
-  
   # If true this will cause the log to be wiped at every startup.
   reset_log_on_boot: 'true'
   
@@ -1562,7 +1564,7 @@ protection:
   #       to protect HORSES, DONKEYS, MULES, PIGS, STRIDERS (This is not recommended, unless you want players to not be able to
   #       re-mount their animals in towns they cannot switch in.)
   # A full list of proper names can be found here https://jd.papermc.io/paper/org/bukkit/Material.html 
-  switch_ids: CHESTS_WITHOUT_ENDERCHEST,SHULKER_BOXES,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,NON_WOODEN_PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT,DECORATED_POT,CRAFTER,SHELVES,COPPER_GOLEM_STATUE
+  switch_ids: CHESTS_WITHOUT_ENDERCHEST,SHULKER_BOXES,FURNACE,BLAST_FURNACE,DISPENSER,HOPPER,DROPPER,JUKEBOX,SMOKER,COMPOSTER,BELL,BARREL,BREWING_STAND,LEVER,NON_WOODEN_PRESSURE_PLATES,BUTTONS,WOOD_DOORS,FENCE_GATES,TRAPDOORS,MINECARTS,LODESTONE,RESPAWN_ANCHOR,TARGET,OAK_CHEST_BOAT,DECORATED_POT,CRAFTER,SHELVES,COPPER_GOLEM_STATUE,END_PORTAL_FRAME
   
   # Materials which can be lit on fire even when firespread is disabled.
   # Still requires the use of the flint and steel.
@@ -1629,6 +1631,10 @@ protection:
   
   # Setting this to false will allow block projectile sources, namely dispensers, to harm the above protected mobs (using potions, arrows, etc.), if they're in the same townblock and PvP is enabled.
   are_mob_types_protected_against_block_projectile_sources: 'true'
+  
+  # When set to true, players will be protected from monster damage in locations where mobs are disabled.
+  # Warning: This allows players to abuse mob farms while being invulnerable in a nearby chunk where mob spawns are disabled.
+  prevent_monster_damage_to_players_in_mobless_areas: 'false'
   
   # Permitted Potion Types: https://jd.papermc.io/paper/org/bukkit/potion/PotionEffectType.html
   # ABSORPTION, BAD_OMEN, BLINDNESS, CONDUIT_POWER, DARKNESS, DOLPHINS_GRACE, FIRE_RESISTANCE, GLOWING, HASTE, HEALTH_BOOST, HERO_OF_THE_VILLAGE,
@@ -2098,6 +2104,10 @@ economy:
     # This is based on the price_claim_townblock.
     price_town_merge_per_plot_percentage: '50'
   
+    # The cost of a town transferring a plot using /t cede.
+    # The town offering the plot pays the cost.
+    price_town_cede: ''
+  
     # How much it costs to reclaim a ruined town.
     # This is only applicable if the town-ruins & town-reclaim features are enabled.
     price_reclaim_ruined_town: '500.0'
@@ -2557,7 +2567,7 @@ townblocktypes:
     colour: ''
     itemUseIds: ''
     switchIds: ''
-    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,GOLDEN_DANDELION,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,POTTED_PALE_OAK_SAPLING,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,CLOSED_EYEBLOSSOM,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,PALE_OAK_LOG,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,NETHER_WART_BLOCK,FLOWERING_AZALEA_LEAVES,WHEAT,SHORT_GRASS,PINK_PETALS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,AZALEA,SMALL_DRIPLEAF,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,BAMBOO_BLOCK,SUNFLOWER,CORNFLOWER,PUMPKIN_STEM,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,PALE_OAK_LEAVES,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,PALE_OAK_WOOD,LARGE_FERN,MANGROVE_LOG,BAMBOO,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,CHERRY_LEAVES,JUNGLE_WOOD,PUMPKIN_SEEDS,RED_TULIP,SPORE_BLOSSOM,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WILDFLOWERS,WARPED_STEM,OPEN_EYEBLOSSOM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,PALE_OAK_SAPLING,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CACTUS_FLOWER,CARROTS,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
+    allowedBlocks: BROWN_MUSHROOM,MELON_SEEDS,GOLDEN_DANDELION,SHELF_MUSHROOM,MANGROVE_LEAVES,ATTACHED_PUMPKIN_STEM,POTTED_PALE_OAK_SAPLING,SHEARS,ACACIA_LOG,POTTED_ACACIA_SAPLING,CHERRY_SAPLING,CLOSED_EYEBLOSSOM,TWISTING_VINES_PLANT,MELON_STEM,PINK_TULIP,PALE_OAK_LOG,TORCHFLOWER,JUNGLE_SAPLING,OAK_WOOD,WHITE_TULIP,CACTUS,SPRUCE_WOOD,CRIMSON_ROOTS,BAMBOO_SAPLING,BLUE_ORCHID,PUMPKIN,FLOWERING_AZALEA_LEAVES,NETHER_WART_BLOCK,WHEAT,PINK_PETALS,SHORT_GRASS,SPRUCE_LOG,RED_MUSHROOM,SPRUCE_SAPLING,POTTED_POPLAR_SAPLING,AZALEA,POPLAR_WOOD,SMALL_DRIPLEAF,POPLAR_SAPLING,PITCHER_POD,CRIMSON_FUNGUS,TALL_GRASS,POTTED_BIRCH_SAPLING,DARK_OAK_SAPLING,CHORUS_FLOWER,POTTED_OAK_SAPLING,YELLOW_POPLAR_LEAVES,BAMBOO_BLOCK,SUNFLOWER,PUMPKIN_STEM,CORNFLOWER,POTATOES,TORCHFLOWER_SEEDS,PITCHER_PLANT,WARPED_ROOTS,COCOA_BEANS,POPLAR_LOG,POPPY,DARK_OAK_WOOD,POTTED_JUNGLE_SAPLING,CRIMSON_HYPHAE,DARK_OAK_LOG,KELP,LILAC,POTTED_SPRUCE_SAPLING,VINE,PALE_OAK_LEAVES,CHERRY_WOOD,CRIMSON_STEM,NETHER_SPROUTS,ATTACHED_MELON_STEM,WARPED_WART_BLOCK,ACACIA_LEAVES,CHERRY_LOG,PALE_OAK_WOOD,LARGE_FERN,MANGROVE_LOG,BAMBOO,RED_POPLAR_LEAVES,PITCHER_CROP,SUGAR_CANE,COW_SPAWN_EGG,GOAT_SPAWN_EGG,MOOSHROOM_SPAWN_EGG,JUNGLE_LEAVES,JUNGLE_WOOD,CHERRY_LEAVES,PUMPKIN_SEEDS,SPORE_BLOSSOM,RED_TULIP,POTTED_CHERRY_SAPLING,WARPED_FUNGUS,JUNGLE_LOG,NETHER_WART,WARPED_HYPHAE,FLOWERING_AZALEA,LILY_OF_THE_VALLEY,DANDELION,AZALEA_LEAVES,COCOA,ALLIUM,ACACIA_WOOD,SHROOMLIGHT,WILDFLOWERS,WARPED_STEM,OPEN_EYEBLOSSOM,MANGROVE_WOOD,OAK_SAPLING,PEONY,WEEPING_VINES_PLANT,AZURE_BLUET,OXEYE_DAISY,DARK_OAK_LEAVES,PALE_OAK_SAPLING,MELON,WHEAT_SEEDS,WITHER_ROSE,ACACIA_SAPLING,BIRCH_SAPLING,OAK_LOG,BEETROOTS,BIG_DRIPLEAF,BIRCH_LOG,CARROTS,CACTUS_FLOWER,BIRCH_WOOD,POTTED_DARK_OAK_SAPLING,OAK_LEAVES,SEA_PICKLE,SPRUCE_LEAVES,BEETROOT_SEEDS,ORANGE_POPLAR_LEAVES,SWEET_BERRY_BUSH,CHORUS_FRUIT,BIRCH_LEAVES,ORANGE_TULIP,MANGROVE_PROPAGULE,ROSE_BUSH
   - name: bank
     cost: 0.0
     tax: 0.0
@@ -2582,8 +2592,11 @@ jail:
   # If true attacking players who are considered an outlaw, that are killed inside town land will be placed into the defending town's jail if it exists.
   is_jailing_attacking_outlaws: 'false'
   
-  # How many hours an attacking outlaw will be jailed for.
-  outlaw_jail_hours: '5'
+  # If true, nation leaders can jail any resident of their nation inside of their capital city's jails.
+  can_nation_leaders_jail_nation_residents: 'false'
+  
+  # The duration in dhms format for how long an outlaw will be jailed for. E.g. 15m
+  outlaw_jail_duration: 5h
   
   # How many hours an attacking enemy will be jailed for.
   pow_jail_hours: '5'
@@ -2602,6 +2615,19 @@ jail:
   
   # If false jailed players can use /town leave, and escape a jail.
   jail_denies_town_leave: 'false'
+  bossbar:
+  
+    # If true, jailed residents will be shown a bossbar with their remaining jail time, and bail if available.
+    enabled: 'true'
+  
+    # The bossbar color to use for the jail bossbar.
+    # Valid colors are blue, green, pink, purple, red, white, or yellow.
+    color: red
+  
+    # The text color to use for the jail bossbar.
+    # Valid colors include presets found in https://jd.papermc.io/adventure/5.2.0/net.kyori.adventure.api/net/kyori/adventure/text/format/NamedTextColor.html
+    # As well as any valid hex code. E.g. 'red' or '#34cceb'.
+    text_color: red
   
   bail:
   
@@ -2654,6 +2680,10 @@ jail:
   
   # When enabled, player that can pay their bail will see a title message telling them how to pay their bail.
   show_bail_command_in_title_message: 'false'
+  
+  # When this and jail.show_bail_command_in_title_message are enabled, the title message is displayed permanently to residents.
+  # If this is false and jail.show_bail_command_in_title_message is enabled, the title message is only displayed for 10 seconds.
+  show_bail_command_in_title_message_permanently: 'false'
   
   
 ############################################################
@@ -2710,6 +2740,9 @@ town_ruining:
     # meaning any townless player could join the town and reclaim it.
     # You should expect this to be abused by players who will reclaim a town to prevent someone else reclaiming it.
     ruins_become_open: 'false'
+  
+    # When this is true, players who have no town can also reclaim the ruin. While false, only residents of the Town can reclaim the ruin.
+    ruins_can_be_reclaimed_by_townless_players: 'false'
   
     # If this is true, when a town becomes a ruin, and they are a member of a nation, any money in the town bank will be deposited to the nation bank.
     town_bank_is_sent_to_nation: 'false'
