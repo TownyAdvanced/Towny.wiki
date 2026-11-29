@@ -163,6 +163,7 @@ This page contains a complete list of all Towny commands, updated every time Tow
     -   plotlist
         - {#} - Shows a player their own list of plots, with an optional page number.
         - [name] {#} - Shows a list of plots for the given player name, with an optional page number.
+    -   trustlist {playername} - Shows you or the given playername which towns they are trusted in.
     -   spawn - If deny_bed_use: true and player has a current bed spawn, command will teleport player to their bed.
     -   toggle
         -   pvp - Changes a resident's personally owned plots' PVP status.
@@ -185,6 +186,7 @@ This page contains a complete list of all Towny commands, updated every time Tow
         -   reset - This turns off all modes that are active.
         -   infotool - Allows an admin to use the clay brick tool to determine the Bukkit names/classes of blocks and entities.
         -   adminbypass - Used to make admins play as non-admins.
+        -   devmode {resident} .... {resident} - Turns on and off devmode, when supplied with a list of residents, the devmode-user will only see global dev messages and messages corresponding to the given residents.
     -   set
         -   perm
             -   {on/off} - Edits the perm line on the resident screen. [See here for details.](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms)
@@ -270,6 +272,7 @@ This page contains a complete list of all Towny commands, updated every time Tow
     -   outpost
         -   {# (where # equals the corresponding outpost's number)} - Teleports to an outpost.
         -   {list} - lists your town's outposts.
+    -   outpost list [page] [other town] - Shows you the outposts of other towns.
     -   plotgrouplist {townname} {page #} - Lists a town's plotgroups with forsale and price indicated.
     -   purge {days} - Kicks residents from the town who have been inactive for the given number of days, exempts npcs and mayors.
     -   ranklist {townname} - Displays residents and their ranks, optional townname to view another town's rank list.
@@ -563,7 +566,6 @@ This page contains a complete list of all Towny commands, updated every time Tow
     -   neutral - Turn on/off a nation's ability to declare neutrality.
     -   npc {residentname} - Toggles a player's resident file to isNPC=true, this exempts the player from taxes/upkeep.
     -   debug - Turns on/off debug mode.
-    -   devmode - Turns on/off special devmode for when towny's devs join your server to find a bug.
     -   withdraw - Turns on/off town/nation's ability to withdraw money from their town/nation banks.
     -   wildernessuse (on|off) - Turns on/off the build/destroy/switch/itemuse properties of all worlds.
     -   regenerations (on|off) - Toggles explosion regen and unclaimed revert in the wilderness of each world off or on.
@@ -657,6 +659,7 @@ This page contains a complete list of all Towny commands, updated every time Tow
         -   unclaimentitydelete {on|off} - Toggles a world's unclaiming-deletes-entities feature off and on.
         -   wildernessuse {on|off} - Turns on/off the build/destroy/switch/itemuse properties in the world.
     -   set
+        -   minadjacency - Sets how close towns can be to each other.
         -   wildname {name} - Sets name of the wilderness.
         -   wildperm {perm} .. {perm} - Deprecated.
         -   wildignore {id} .. {id} - Deprecated.
