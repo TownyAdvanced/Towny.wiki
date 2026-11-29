@@ -3,7 +3,7 @@
 database:
   
   # The Database version number. Do not change.
-  version: '2'
+  version: '3'
   
   # Valid load and save types are: flatfile and mysql.
   database_load: flatfile
