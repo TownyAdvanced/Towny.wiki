@@ -159,6 +159,8 @@ As of 0.100.1.0, nations can sanction towns. Doing this allows nations to preven
 
 Nations can grant many perks to their towns which can increase as the nation population increases, these include:
 
+As of 0.103.3.0, new towns will be shown a list of nations that are open to be joined with.
+
 -   Bonus townblocks to be claimed.
 -   Cheaper town upkeep costs.
 -   Larger surrounding NationZones.
@@ -574,15 +576,15 @@ Players can become jailed if:
 -   The player's mayor/sheriffs send them to jail using one of the following commands:
     - **When Bail is Disabled:**
     - `/town jail [name]` - Jails the given player for 1 hour, must be a resident of your own town.
-    - `/town jail [name] {hours}` - Jails the given player for the given hours.
-    - `/town jail [name] {hours} {jail}` - Jails the given player for the given hours, in the given jail plot (which is a number.)
-    - `/town jail [name] {hours} {jail} {cell}` - Jails the given player for the given hours, in the given jail plot and jail cell (which are both numbers.)
+    - `/town jail [name] {duration}` - Jails the given player for the given duration, ie 30m is 30 minutes, 2d is 2 days, 500s is 500 seconds, etc.
+    - `/town jail [name] {duration} {jail}` - Jails the given player for the given duration, in the given jail plot (which is a number.)
+    - `/town jail [name] {duration} {jail} {cell}` - Jails the given player for the given duration, in the given jail plot and jail cell (which are both numbers.)
     - **When Bail is Enabled:**
     - `/town jail [name]` - Jails the given player for 1 hour, must be a resident of your own town, with the default bail amount.
-    - `/town jail [name] {hours}` - Jails the given player for the given hours, with the default bail amount.
-    - `/town jail [name] {hours} {bail}` - Jails the given player for the given hours, with the given bail amount.
-    - `/town jail [name] {hours} {bail} {jail}` - Jails the given player for the given hours, with the given bail amount, in the given jail plot (which is a number.)
-    - `/town jail [name] {hours} {bail} {jail} {cell}` - Jails the given player for the given hours, with the given bail amount, in the given jail plot and jail cell (which are both numbers.)
+    - `/town jail [name] {duration}` - Jails the given player for the given duration, with the default bail amount.
+    - `/town jail [name] {duration} {bail}` - Jails the given player for the given duration, with the given bail amount.
+    - `/town jail [name] {duration} {bail} {jail}` - Jails the given player for the given duration, with the given bail amount, in the given jail plot (which is a number.)
+    - `/town jail [name] {duration} {bail} {jail} {cell}` - Jails the given player for the given duration, with the given bail amount, in the given jail plot and jail cell (which are both numbers.)
 
 -   An attacker who attacks a town which considers him an Enemy (Nation-relationship) dies in that Town. He is sent to the defending town's primaryjail.
 -   An attacker who attacks a town which considers him an Outlaw dies in that Town by a player with the `towny.outlaw.jailer` permission node. He is sent to the defending town's primaryjail. In the config `jail.is_jailing_attacking_outlaws` must be true.
@@ -618,6 +620,10 @@ Players which are jailed will receive a nice book explaining to them how they ca
 The Bail System available to jails is something which must be enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `jail.bail.is_allow_bail`. While enabled players can pay money in order to get released from jail. There are default bail costs for when outlaws and enemies are jailed via being killed, as well as default amounts for mayors and kings which are killed. When a town resident is jailed via the jail command, the bail can be specified in the command used, with player being limited to a maximum value which is configured at `jail.bail.bailmax_amount` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
 
 Players can be prevented from being jailed on a world-by-world basis using the command `/tw toggle jailing`.
+
+As of Towny 0.103.3.0 nation leaders can optionally jail any nation resident in the jail belonging to the capital city. This is enabled/disabled via the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `jail.can_nation_leaders_jail_nation_residents`.
+
+Also as of Towny 0.103.3.0, jail time is no longer fixed to using hours, and any time duration can be supplied, ie: 30d, 30h, 30m, 30s.
 
 ### []()Farm Plots
 <p><a href="https://www.youtube.com/watch?v=gJihLaYeWR4"><img alt="Click here for Major Graft's Video about Plot Types" src="https://img.youtube.com/vi/gJihLaYeWR4/0.jpg" align=right height="200"></a></p>
@@ -963,6 +969,8 @@ As of Towny 0.98.5.0 there is the ability to use /t trusttown add {townname}, wh
 As of Towny 0.100.2.0 you can choose whether Town-Trusted players are able to use personally-owned town land as well. This is configured at `global_town_settings.do_trusted_players_get_full_perms_in_personally_owned_land` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). When true any trusted players will get permissions in town owned land, and the personally-owned land in that town. When false, trusted players get permissions only in the town-owned land, leaving player-owned plots to their normal plot perms.
 
 As of Towny 0.103.1.0 you can see a list of plots that have trust given to residents. The first method is to use `/town plots [townname] trustlist [residentname] {page #}` which will show you a list of plots that the given resident has trust in. The second method is to use `/town plots [townname] trustlist {page #}` which will show you a list of plots owned by the given town which have trust given, as well as the residents who have trust in those plots.
+
+As of Towny 0.103.3.0 you can set a maximum number of trusted residents per town in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_town_settings.max_trusted_players_per_town`.
 
 []()Protection Additions Found in Towny Advanced
 ------------------------------------------------
