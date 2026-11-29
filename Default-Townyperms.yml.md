@@ -100,8 +100,10 @@ nomad:
 - towny.command.resident.set.about
 - towny.command.resident.jail
 - towny.command.resident.outlawlist
+- towny.command.resident.trustlist
 - towny.command.town.allylist
 - towny.command.town.enemylist
+- towny.command.town.outpost.list.other
   
 # This section of permissions covers players who are members of a town.
 towns:
