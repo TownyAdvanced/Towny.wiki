@@ -62,6 +62,8 @@ The following plugins have used the Towny API to use their features according to
 
 **[townyelections-2](https://github.com/mnagingvi/TownyElections-2)** - Updated fork of townyelections.
 
+**[TownyPolitics](https://github.com/adlanrahmat6/TownyPolitics)** - TownyPolitics transforms Towny nations and towns into living political ecosystems.
+
 ## Plugins using Metadata
 
 **[Floristics](https://github.com/JayAvery/floristics)** - A plugin that applies natural plant growth to Minecraft 
